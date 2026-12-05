@@ -1,5 +1,20 @@
 # 开发进度
 
+## 2026-12-05 · Windows 11 沙盒断网验收
+
+| 项目 | 实测结果 |
+|---|---|
+| 测试环境 | 新开的 Windows 沙盒运行 Windows 11 Enterprise 22H2 x64（22621.5472）。通过 `.wsb` 禁用网络，起止检查均没有可用的网络接口或默认网关。未检测到单独安装的 Python、Office、WPS 或 LibreOffice。 |
+| 验收产物 | 沙盒内核对了 0.2.0 的安装包、便携包与随包 `SHA256SUMS.txt` 一致。样张和包通过只读映射提供，应用和样张在沙盒内的中文空格路径运行。 |
+| 便携版 | 解压后启动，先将中英文混排的 DOCX 转成 2 页 PDF，再将 1 页附件移到 2 页正文之前，合并为 3 页。 |
+| 安装版 | 安装到当前用户的自选目录，核对桌面和开始菜单快捷方式、卸载记录以及版本。实际打开安装版，重复 Word 转换和 PDF 合并。 |
+| 输出核对 | 两种包的 5 页输出逐页渲染一致。合并的 3 页与原件按预期顺序逐页一致。Word 的 2 页核对了中英文、表格、插图、页眉页脚和分页。两轮输入文件内容均未变化，关闭应用后临时工作目录为空。 |
+| 卸载 | 卸载正常结束，应用文件、快捷方式和卸载记录已移除。测试生成的 PDF 和独立放入安装目录的文件保留，沙盒网络仍关闭。 |
+
+复验时，在 [Windows 沙盒配置](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file) 中设置 `<Networking>Disable</Networking>`。用同一 DOCX 和两份页数不同的 PDF，先测试解压版，再测试安装版。核对安装位置、页数和顺序、原件校验值以及卸载后留下的文件。本机验收日志和合成样张保存在 `.work/sandbox-v020/`。
+
+本轮覆盖 0.2.0 的干净 Windows 11 断网场景。沙盒使用其自带账户，普通权限安装沿用上一轮本机记录。Windows 10、升级、宏和外部链接样张仍待验证。
+
 ## 2026-12-05 · Windows 安装包本机验收
 
 | 项目 | 实测结果 |
@@ -10,7 +25,7 @@
 | Word 回归 | 安装版使用随包组件，将含中英文、表格和插图的 DOCX 转成 2 页 PDF。核对了页数、文字、插图和页面渲染。 |
 | 卸载 | 测试副本及两种快捷方式按预期卸载，放在安装目录中的独立文件和输出的 PDF 均保留。 |
 
-根据本轮安排先在现有开发机验收。干净 Windows 的断网、升级和正式公开发布验收留待独立环境。
+本轮在现有开发机验收。干净 Windows 11 的断网验收见上方沙盒记录。
 
 ## 2026-12-05 · PDF 合并与 GitHub
 
@@ -42,6 +57,6 @@
 
 ## 下一阶段
 
-1. 在干净 Windows 10/11 x64 中断网复验安装版和便携版，检查字体、宏与外部链接样本。使用 Windows 沙盒时关闭沙盒的网络访问。 [Windows 沙盒配置说明](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file)
-2. 复验安装版升级与旧设置保留，并核对第三方许可和 Windows 签名提示。评估缩减包体积的方案。
-3. 按 [路线图](ROADMAP.md) 实现 PDF 拆分和页面提取，再推进图片工具。
+1. 按 [路线图](ROADMAP.md) 实现 PDF 拆分和页面提取，再推进图片工具。
+2. 在干净 Windows 10 x64 上断网复验两种包，补测安装版升级、旧设置保留、宏和外部链接样张。
+3. 核对第三方许可和 Windows 签名提示，评估缩减包体积的方案。
