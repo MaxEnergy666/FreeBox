@@ -19,7 +19,8 @@ from PySide6.QtWidgets import (
 )
 
 from freebox.core.task_manager import BatchTask, OperationTask, ProgressCallback, TaskResult
-from freebox.tools.pdf.merge import MERGE_TOOL, MergeResult, PdfInfo, inspect_pdf, merge_pdfs
+from freebox.tools.pdf.merge import MERGE_TOOL, MergeResult, merge_pdfs
+from freebox.tools.pdf.source import PdfInfo, inspect_pdf
 from freebox.ui.widgets import DropArea, button, label, picture
 
 PATH_ROLE = Qt.ItemDataRole.UserRole

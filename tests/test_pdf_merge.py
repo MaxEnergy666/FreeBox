@@ -3,7 +3,7 @@ from threading import Event
 from time import monotonic, sleep
 
 import pytest
-from pypdf import PdfReader, PdfWriter
+from pypdf import PdfReader
 from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
@@ -11,18 +11,10 @@ from PySide6.QtWidgets import QApplication
 from freebox.core.errors import TaskCancelled, TaskError
 from freebox.core.output import write_output
 from freebox.main import create_app
-from freebox.tools.pdf.merge import MERGE_TOOL, inspect_pdf, merge_pdfs
+from freebox.tools.pdf.merge import MERGE_TOOL, merge_pdfs
+from freebox.tools.pdf.source import inspect_pdf
 from freebox.ui.main_window import MainWindow
-
-
-def write_pdf(path: Path, widths: tuple[int, ...], *, password: str | None = None) -> None:
-    writer = PdfWriter()
-    for width in widths:
-        writer.add_blank_page(width=width, height=800)
-    if password is not None:
-        writer.encrypt(password)
-    with path.open("wb") as stream:
-        writer.write(stream)
+from tests.sample_documents import write_pdf
 
 
 @pytest.fixture
@@ -61,7 +53,7 @@ def test_pdf_merge_preserves_order_page_count_and_existing_files(samples):
         ("bad", "文件可能已损坏"),
         ("missing", "找不到"),
         ("locked", "有密码保护"),
-        ("empty", "没有可合并的页面"),
+        ("empty", "没有可处理的页面"),
     ],
 )
 def test_cannot_merge_unreadable_pdf(samples, tmp_path, kind, message):

@@ -5,6 +5,17 @@ from docx import Document
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 from PIL import Image, ImageDraw
+from pypdf import PdfWriter
+
+
+def write_pdf(path: Path, widths: tuple[int, ...], *, password: str | None = None) -> None:
+    writer = PdfWriter()
+    for width in widths:
+        writer.add_blank_page(width=width, height=800)
+    if password is not None:
+        writer.encrypt(password)
+    with path.open("wb") as stream:
+        writer.write(stream)
 
 
 def write_sample(path: Path) -> None:

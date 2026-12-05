@@ -17,7 +17,9 @@ from freebox import __version__
 from freebox.core.tool_registry import ToolInfo
 from freebox.tools.document.word_to_pdf import WORD_TOOL, find_engine
 from freebox.tools.pdf.merge import MERGE_TOOL
+from freebox.tools.pdf.pages import PAGES_TOOL
 from freebox.ui.pages.merge import MergePage
+from freebox.ui.pages.pdf_pages import PdfPagesPage
 from freebox.ui.pages.word import WordPage
 from freebox.ui.widgets import button, label, picture
 
@@ -31,7 +33,12 @@ class MainWindow(QMainWindow):
 
         self.word_page = WordPage()
         self.merge_page = MergePage()
-        self.tools = {WORD_TOOL: self.word_page, MERGE_TOOL: self.merge_page}
+        self.pdf_pages_page = PdfPagesPage()
+        self.tools = {
+            WORD_TOOL: self.word_page,
+            MERGE_TOOL: self.merge_page,
+            PAGES_TOOL: self.pdf_pages_page,
+        }
         self.cards: dict[ToolInfo, QFrame] = {}
 
         root = QWidget(objectName="Shell")

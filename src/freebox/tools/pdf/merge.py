@@ -1,17 +1,15 @@
 import errno
-import os
-from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from threading import Event
 
-from pypdf import PdfReader, PdfWriter
-from pypdf.errors import PdfReadError
+from pypdf import PdfWriter
 
 from freebox.core.errors import TaskCancelled, TaskError
 from freebox.core.output import write_output
 from freebox.core.tool_registry import ToolInfo
+from freebox.tools.pdf.source import read_pdf
 
 MERGE_TOOL = ToolInfo(
     id="pdf-merge",
@@ -24,48 +22,9 @@ MERGE_TOOL = ToolInfo(
 
 
 @dataclass(frozen=True)
-class PdfInfo:
-    size: int
-    pages: int
-
-
-@dataclass(frozen=True)
 class MergeResult:
     path: Path
     pages: int
-
-
-@contextmanager
-def _read_pdf(path: Path) -> Iterator[tuple[PdfReader, PdfInfo]]:
-    if path.suffix.lower() not in MERGE_TOOL.formats:
-        raise TaskError("请选择 PDF 文件。")
-    try:
-        with path.open("rb") as stream:
-            if b"%PDF-" not in stream.read(1024):
-                raise PdfReadError("Missing PDF header")
-            stream.seek(0)
-            reader = PdfReader(stream)
-            if reader.is_encrypted:
-                raise TaskError(f"「{path.name}」有密码保护。请先另存为无密码的 PDF。")
-            pages = len(reader.pages)
-            if pages == 0:
-                raise TaskError(f"「{path.name}」没有可合并的页面。")
-            yield reader, PdfInfo(size=os.fstat(stream.fileno()).st_size, pages=pages)
-    except FileNotFoundError as error:
-        raise TaskError(f"找不到「{path.name}」，请重新选择。") from error
-    except (PdfReadError, ValueError, RecursionError, KeyError) as error:
-        raise TaskError(f"「{path.name}」无法读取，文件可能已损坏。") from error
-    except OSError as error:
-        raise TaskError(
-            f"无法读取「{path.name}」。请检查文件权限，或关闭正在使用它的程序。"
-        ) from error
-
-
-def inspect_pdf(path: Path, cancellation: Event) -> PdfInfo:
-    if cancellation.is_set():
-        raise TaskCancelled
-    with _read_pdf(path) as (_, info):
-        return info
 
 
 def merge_pdfs(
@@ -89,7 +48,7 @@ def merge_pdfs(
             raise TaskCancelled
         if report_progress is not None:
             report_progress(path, completed, len(sources))
-        with _read_pdf(path) as (reader, info):
+        with read_pdf(path) as (reader, info):
             writer.append(reader)
             expected_pages += info.pages
     if len(writer.pages) != expected_pages:

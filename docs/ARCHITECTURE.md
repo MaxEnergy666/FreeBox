@@ -8,7 +8,7 @@ FreeBox 采用本地桌面单体。首轮验证 Windows x64，使用 Python 3.12
 |---|---|
 | PySide6 Essentials 6.12.1 | 支持 Windows 10 1809+ 和 Windows 11 的 Qt Widgets，按工具需要使用 Core、Gui、Widgets。实际支持范围以干净系统测试为准。 |
 | LibreOffice 26.8.3.1 | 由上游官方 Windows x64 包提取，使用 Writer 导出 DOC 和 DOCX。体积随上游组件增加，排版与目标机器字体有关。 |
-| pypdf 7.2.0 | 检查 Word 转换输出，读取 PDF 页数并按用户的列表顺序合并。 |
+| pypdf 7.2.0 | 检查 Word 转换输出，读取 PDF 页数，复制指定的 PDF 页面。 |
 | olefile 0.47 | 识别旧版 DOC 容器及 Word 打开密码。 |
 | PyInstaller 6.22.3 | 打包 Windows 独立应用目录，随包带 Python 和所需 Qt 动态库。 |
 | Inno Setup 7.1.1 | 将同一应用目录生成 Windows x64 安装包，按当前用户安装。 |
@@ -18,7 +18,8 @@ FreeBox 采用本地桌面单体。首轮验证 Windows x64，使用 Python 3.12
 ## 应用结构
 
 - `tools/document/word_to_pdf.py` 检查输入，运行转换组件，验证输出。文件处理不依赖界面。
-- `tools/pdf/merge.py` 读取 PDF 大小和页数、检查损坏与密码保护，并按选定顺序复制整份文档的页面。合并通过共享输出逻辑写入新文件。 [pypdf 的 PDF 合并说明](https://pypdf.readthedocs.io/en/stable/user/merging-pdfs.html)
+- `tools/pdf/source.py` 负责 PDF 读取检查。合并按文件顺序复制页面，拆分和提取按页码选择复制页面。 [pypdf 的页面复制说明](https://pypdf.readthedocs.io/en/stable/user/merging-pdfs.html)
+- PDF 提取沿用单文件的保存逻辑。拆分先写齐一组文件，再把整组移到新文件夹，取消或写入失败时清理途中产生的文件。
 - `core/tool_registry.py` 定义工具元数据。主窗口用工具元数据和页面的映射生成首页工具入口与搜索。
 - `core/task_manager.py` 在后台执行批量导入和转换，以及需要多个输入的合并。界面显示实际状态，合并可在读入文件之间取消，保存前再次检查取消。
 - `core/output.py` 将已完成的文件放入用户选定目录。在同目录暂存后一次发布，遇到同名时保留原文件并追加编号。
