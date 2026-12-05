@@ -1,14 +1,16 @@
-"""Build a local Windows x64 preview folder, portable ZIP and checksum."""
+"""Build a Windows x64 portable ZIP and optionally a per-user installer."""
 
+import argparse
 import os
 import platform
 import shutil
 import subprocess
 import sys
-from importlib.metadata import distribution
+from importlib.metadata import distribution, version
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from prepare_inno_setup import COMPILER
 from prepare_libreoffice import ROOT, RUNTIME, sha256, verify_runtime
 
 
@@ -29,9 +31,33 @@ def copy_notices(bundle: Path) -> None:
                 shutil.copy2(info.locate_file(entry), folder / entry.name)
 
 
+def build_installer(dist: Path, build: Path) -> Path:
+    staging = build / "setup"
+    staging.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            str(COMPILER),
+            "/Q",
+            f"/O{staging}",
+            f"/DFreeBoxVersion={version('freebox')}",
+            str(ROOT / "packaging" / "freebox.iss"),
+        ],
+        cwd=ROOT,
+        check=True,
+    )
+    target = dist / "FreeBox-Setup-x64.exe"
+    (staging / target.name).replace(target)
+    return target
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--installer", action="store_true", help="also build a per-user installer")
+    options = parser.parse_args()
     if os.name != "nt" or platform.machine().lower() not in ("amd64", "x86_64"):
         raise SystemExit("Build this preview on Windows x64 with 64-bit Python.")
+    if options.installer and not COMPILER.is_file():
+        raise SystemExit("Run scripts/prepare_inno_setup.py to prepare the installer compiler.")
     verify_runtime(RUNTIME)
     dist = ROOT / "dist"
     bundle = dist / "FreeBox"
@@ -76,8 +102,15 @@ def main() -> None:
         staging.replace(portable)
     finally:
         staging.unlink(missing_ok=True)
-    (dist / "SHA256SUMS.txt").write_text(f"{sha256(portable)}  {portable.name}\n", encoding="ascii")
-    print(f"Ready {portable} ({portable.stat().st_size / 2**20:.1f} MiB)")
+    artifacts = [portable]
+    if options.installer:
+        print("Building the FreeBox installer", flush=True)
+        artifacts.append(build_installer(dist, build))
+    (dist / "SHA256SUMS.txt").write_text(
+        "".join(f"{sha256(path)}  {path.name}\n" for path in artifacts), encoding="ascii"
+    )
+    for path in artifacts:
+        print(f"Ready {path} ({path.stat().st_size / 2**20:.1f} MiB)")
 
 
 if __name__ == "__main__":

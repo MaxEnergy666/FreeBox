@@ -11,7 +11,7 @@ FreeBox 采用本地桌面单体。首轮验证 Windows x64，使用 Python 3.12
 | pypdf 7.2.0 | 检查 Word 转换输出，读取 PDF 页数并按用户的列表顺序合并。 |
 | olefile 0.47 | 识别旧版 DOC 容器及 Word 打开密码。 |
 | PyInstaller 6.22.3 | 打包 Windows 独立应用目录，随包带 Python 和所需 Qt 动态库。 |
-| Inno Setup | 正式版候选。将已验证的应用目录打成当前用户安装包，待验证安装、更新、卸载和 SmartScreen 提示。 |
+| Inno Setup 7.1.1 | 将同一应用目录生成 Windows x64 安装包，按当前用户安装。 |
 
 上游依据见 [Qt Windows 支持范围](https://doc.qt.io/qt-6/windows.html)、[Qt for Python 安装与包内容](https://doc.qt.io/qtforpython-6/gettingstarted.html)、[LibreOffice 命令行参数](https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html) 与 [PyInstaller 单目录打包](https://pyinstaller.org/en/latest/operating-mode.html)。
 
@@ -34,4 +34,4 @@ LibreOffice 读取专用配置，禁用宏执行、Writer 外部链接更新和�
 
 构建机下载并校验官方 MSI，再用 lessmsi 提取文件。预览包将 LibreOffice 程序及配套资料放在 FreeBox 可执行文件旁边。这个方案使用户能从同一目录启动和运行转换，也方便单独更新办公组件。构建脚本输出目录、便携 ZIP 和 SHA-256。更换组件版本时重新做转换、取消、中文路径和打包回归。日常运行不需要下载引擎。
 
-正式安装版计划沿用相同的目录内容，默认按当前用户安装，提供安装路径、开始菜单、桌面快捷方式和卸载。发布前必须完成干净 Windows 环境、断网、体积和许可证复核。Qt 库保持动态链接，FreeBox 代码使用 MIT，办公组件保留上游版权声明、源码获取渠道与许可证。 [LibreOffice 许可证](https://www.libreoffice.org/licenses/) [Qt 许可证](https://doc.qt.io/qt-6/licensing.html) [Inno Setup 安装权限](https://jrsoftware.org/inno-setup/documentation/?topic=setup_privilegesrequired)
+安装版使用相同的应用目录，默认按当前用户安装，提供安装路径、开始菜单、可选桌面快捷方式和卸载。安装包使用 FreeBox 自有标识，只移除安装时登记的文件和快捷方式。发布前在干净 Windows 中验证断网、升级、系统签名提示和第三方许可。Qt 库保持动态链接，FreeBox 代码使用 MIT，转换组件保留上游版权声明、源码获取渠道和许可证。 [LibreOffice 许可证](https://www.libreoffice.org/licenses/) [Qt 许可证](https://doc.qt.io/qt-6/licensing.html) [Inno Setup 安装权限](https://jrsoftware.org/inno-setup/documentation/topic_setup_privilegesrequired.htm)

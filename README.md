@@ -6,7 +6,12 @@
 
 ## Windows 预览版
 
-在本机生成预览包后，从 `dist` 文件夹找到 **FreeBox-Portable-x64.zip**，完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。预览版包含 Word 转 PDF 和 PDF 合并，自带 Word 转换组件。
+在本机生成预览包后，可从 `dist` 文件夹选择安装版或便携版。
+
+- **FreeBox-Setup-x64.exe**。双击后按提示安装。支持选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
+- **FreeBox-Portable-x64.zip**。完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
+
+两个版本都包含 Word 转 PDF 和 PDF 合并，自带 Word 转换组件。
 
 首轮目标为 Windows 10/11 x64。实测系统、样本和正式发布前的待验收项见 [开发进度](docs/PROGRESS.md)。
 
@@ -49,14 +54,15 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m ruff check .
 .\.venv\Scripts\python.exe -m ruff format --check .
 .\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\python.exe scripts/build_windows.py
+.\.venv\Scripts\python.exe scripts/prepare_inno_setup.py
+.\.venv\Scripts\python.exe scripts/build_windows.py --installer
 ```
 
 开发机已有 LibreOffice 时，源码运行也可以用 `FREEBOX_SOFFICE` 指向其 `soffice.com`。打包脚本仍使用已准备好的随包组件。
 
 - `src/freebox` 保存应用界面和文件处理逻辑。
 - `tests` 生成测试样张并验证实际转换。
-- `scripts` 准备转换组件和生成预览包。
+- `scripts` 准备转换组件与安装包编译工具，生成预览包和校验文件。
 - `docs` 保存需求、实现决定、路线图和实测记录。
 
 开始贡献前请读 [AGENTS.md](AGENTS.md) 和 [路线图](docs/ROADMAP.md)。项目代码采用 [MIT](LICENSE)，第三方组件见 [第三方声明](THIRD_PARTY_NOTICES.md)。

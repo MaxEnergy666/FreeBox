@@ -14,4 +14,6 @@ FreeBox 源码使用 MIT。下表记录当前 Windows 预览包的主要第三�
 
 lessmsi 为构建工具，使用 MIT。[源码和许可证](https://github.com/activescott/lessmsi/tree/v2.12.9)
 
+安装包使用 Inno Setup 7.1.1 生成。本轮用上游编译器的非商业模式构建开源预览包。[Inno Setup 发行版](https://github.com/jrsoftware/issrc/releases/tag/is-7_1_1) · [源码许可证](https://github.com/jrsoftware/issrc/blob/is-7_1_1/license.txt)
+
 公开发布前按实物清点 Qt 动态库、插件、微软运行库、办公组件及所带字体。保存与每次发行对应的源码副本或可持续获取路径，以及适用的声明和许可证全文。核对 Qt 动态库的替换方式和微软运行库的分发条件。
