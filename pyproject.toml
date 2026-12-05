@@ -4,13 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "freebox"
-version = "0.2.1"
+version = "0.2.2"
 description = "FreeBox 本地个人效率工具箱"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = [
+    "Pillow==13.0.0",
     "PySide6-Essentials==6.12.1",
     "olefile==0.47",
     "pypdf==7.2.0",
@@ -18,7 +19,6 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "Pillow==13.0.0",
     "PyInstaller==6.22.3",
     "msoffcrypto-tool==6.1.0",
     "pytest==9.2.0",

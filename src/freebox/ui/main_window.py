@@ -1,6 +1,6 @@
 from functools import partial
 
-from PySide6.QtCore import QUrl
+from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QFrame,
@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QMainWindow,
     QMessageBox,
+    QScrollArea,
     QStackedWidget,
     QVBoxLayout,
     QWidget,
@@ -16,8 +17,10 @@ from PySide6.QtWidgets import (
 from freebox import __version__
 from freebox.core.tool_registry import ToolInfo
 from freebox.tools.document.word_to_pdf import WORD_TOOL, find_engine
+from freebox.tools.image.processing import CONVERT_IMAGE_TOOL, RESIZE_IMAGE_TOOL
 from freebox.tools.pdf.merge import MERGE_TOOL
 from freebox.tools.pdf.pages import PAGES_TOOL
+from freebox.ui.pages.image import ConvertSettings, ImagePage, ResizeSettings
 from freebox.ui.pages.merge import MergePage
 from freebox.ui.pages.pdf_pages import PdfPagesPage
 from freebox.ui.pages.word import WordPage
@@ -34,10 +37,14 @@ class MainWindow(QMainWindow):
         self.word_page = WordPage()
         self.merge_page = MergePage()
         self.pdf_pages_page = PdfPagesPage()
+        self.image_convert_page = ImagePage(CONVERT_IMAGE_TOOL, ConvertSettings())
+        self.image_resize_page = ImagePage(RESIZE_IMAGE_TOOL, ResizeSettings())
         self.tools = {
             WORD_TOOL: self.word_page,
             MERGE_TOOL: self.merge_page,
             PAGES_TOOL: self.pdf_pages_page,
+            CONVERT_IMAGE_TOOL: self.image_convert_page,
+            RESIZE_IMAGE_TOOL: self.image_resize_page,
         }
         self.cards: dict[ToolInfo, QFrame] = {}
 
@@ -138,7 +145,9 @@ class MainWindow(QMainWindow):
             details = QVBoxLayout()
             details.setSpacing(3)
             details.addWidget(label(self.tr(info.title), "CardTitle"))
-            details.addWidget(label(self.tr(info.description), "Muted"))
+            description = label(self.tr(info.description), "Muted")
+            description.setWordWrap(True)
+            details.addWidget(description)
             row.addLayout(details, 1)
             use = button(self.tr("打开工具"), "Primary")
             use.clicked.connect(partial(self.open_tool, info))
@@ -150,7 +159,14 @@ class MainWindow(QMainWindow):
         self.empty.hide()
         content.addWidget(self.empty)
         content.addStretch()
-        return home
+        scroll = QScrollArea(objectName="ToolHome")
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll.setWidget(home)
+        scroll.viewport().setAutoFillBackground(False)
+        home.setAutoFillBackground(False)
+        return scroll
 
     def filter_tools(self, query: str) -> None:
         terms = query.casefold().split()

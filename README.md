@@ -11,13 +11,20 @@
 - **FreeBox-Setup-x64.exe**。双击后按提示安装。支持选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
 - **FreeBox-Portable-x64.zip**。完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
 
-两个版本都包含 Word 转 PDF、PDF 合并、PDF 拆分与提取，自带 Word 转换组件。
+两个版本都包含 Word 转 PDF、PDF 合并、PDF 拆分与提取、图片格式转换和图片尺寸调整，自带所需运行组件。
 
 首轮目标为 Windows 10/11 x64。实测系统、样本和正式发布前的待验收项见 [开发进度](docs/PROGRESS.md)。
 
 ![FreeBox PDF 合并界面，按列表顺序合并两个文件后显示三页](docs/images/pdf-merge.png)
 
 [首轮首页](docs/images/home.png) · [Word 转 PDF 实测截图](docs/images/word-to-pdf.png)
+
+## 图片格式转换和尺寸调整
+
+- **图片格式转换**。选择或拖入一批 JPG、JPEG、PNG、WebP 或 BMP，选择输出格式后开始转换。JPG 和 WebP 可调质量，转为 JPG 或 BMP 时可选透明区域的底色。PNG 和 WebP 保留透明区域。
+- **图片尺寸调整**。可指定宽高、按百分比缩放，或限制最大宽高。默认保持比例，填写两边会让图片完整放进指定尺寸。最大尺寸模式会保留已经符合限制的图片尺寸。
+
+图片工具支持单帧图片。原件和已有输出会保留，默认保存到各原图所在的文件夹，也可自选统一的保存位置。选中完成的条目即可打开图片或所在文件夹。
 
 ## PDF 合并
 

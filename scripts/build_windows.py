@@ -20,7 +20,7 @@ def copy_notices(bundle: Path) -> None:
     notices = bundle / "licenses"
     shutil.copytree(ROOT / "packaging" / "licenses", notices / "Qt")
     shutil.copy2(Path(sys.base_prefix) / "LICENSE.txt", notices / "Python-LICENSE.txt")
-    for package in ("PySide6-Essentials", "shiboken6", "pypdf", "olefile"):
+    for package in ("PySide6-Essentials", "shiboken6", "pypdf", "olefile", "Pillow"):
         info = distribution(package)
         folder = notices / package
         folder.mkdir()
@@ -81,7 +81,6 @@ def main() -> None:
             "--copy-metadata=freebox",
             f"--add-data={ROOT / 'src/freebox/ui/assets'}:freebox/ui/assets",
             f"--add-data={ROOT / 'src/freebox/ui/styles'}:freebox/ui/styles",
-            "--exclude-module=PIL",
             "--exclude-module=cryptography",
             "src/freebox/__main__.py",
         ],

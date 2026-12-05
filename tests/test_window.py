@@ -18,7 +18,7 @@ def test_window_drop_batch_and_open_result(tmp_path, word_sample, engine, monkey
     window.show()
     try:
         app.processEvents()
-        window.search.setText("图片")
+        window.search.setText("二维码")
         assert window.empty.isVisible()
         window.search.setText("word pdf")
         assert not window.empty.isVisible()
