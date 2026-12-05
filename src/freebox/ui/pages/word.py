@@ -17,7 +17,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from freebox.core.task_manager import BatchTask, FileResult
+from freebox.core.task_manager import BatchTask, TaskResult
 from freebox.tools.document.word_to_pdf import WORD_TOOL, convert_word, find_engine
 from freebox.ui.widgets import DropArea, button, label, picture
 
@@ -28,8 +28,8 @@ class WordPage(QWidget):
         self.engine = find_engine()
         self.destination: Path | None = None
         self.items: dict[Path, QTreeWidgetItem] = {}
-        self.results: dict[Path, FileResult] = {}
-        self.task: BatchTask | None = None
+        self.results: dict[Path, TaskResult[Path]] = {}
+        self.task: BatchTask[Path] | None = None
         self.closing = False
 
         layout = QVBoxLayout(self)
@@ -221,7 +221,7 @@ class WordPage(QWidget):
         )
         self.refresh_selection()
 
-    def selected_result(self) -> FileResult | None:
+    def selected_result(self) -> TaskResult[Path] | None:
         row = self.files.currentItem()
         if row is None or not row.isSelected():
             return None
@@ -274,7 +274,7 @@ class WordPage(QWidget):
                 )
             )
 
-    def show_result(self, path: Path, result: FileResult) -> None:
+    def show_result(self, path: Path, result: TaskResult[Path]) -> None:
         self.results[path] = result
         row = self.items[path]
         if result.output:

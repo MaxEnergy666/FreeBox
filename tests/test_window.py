@@ -7,6 +7,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 from freebox.main import create_app
+from freebox.tools.document.word_to_pdf import WORD_TOOL
 from freebox.ui.main_window import MainWindow
 
 
@@ -21,7 +22,7 @@ def test_window_drop_batch_and_open_result(tmp_path, word_sample, engine, monkey
         assert window.empty.isVisible()
         window.search.setText("word pdf")
         assert not window.empty.isVisible()
-        QTest.mouseClick(window.word_link, Qt.MouseButton.LeftButton)
+        QTest.mouseClick(window.tool_links[WORD_TOOL], Qt.MouseButton.LeftButton)
         page = window.word_page
         assert page.isVisible()
 

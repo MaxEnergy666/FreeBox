@@ -8,3 +8,4 @@ class ToolInfo:
     category: str
     description: str
     formats: tuple[str, ...]
+    icon: str = "document"

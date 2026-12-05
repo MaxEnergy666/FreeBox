@@ -1,5 +1,7 @@
 from functools import partial
 
+from PySide6.QtCore import QUrl
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -14,6 +16,8 @@ from PySide6.QtWidgets import (
 from freebox import __version__
 from freebox.core.tool_registry import ToolInfo
 from freebox.tools.document.word_to_pdf import WORD_TOOL, find_engine
+from freebox.tools.pdf.merge import MERGE_TOOL
+from freebox.ui.pages.merge import MergePage
 from freebox.ui.pages.word import WordPage
 from freebox.ui.widgets import button, label, picture
 
@@ -26,7 +30,8 @@ class MainWindow(QMainWindow):
         self.resize(1060, 716)
 
         self.word_page = WordPage()
-        self.tools = {WORD_TOOL: self.word_page}
+        self.merge_page = MergePage()
+        self.tools = {WORD_TOOL: self.word_page, MERGE_TOOL: self.merge_page}
         self.cards: dict[ToolInfo, QFrame] = {}
 
         root = QWidget(objectName="Shell")
@@ -51,11 +56,17 @@ class MainWindow(QMainWindow):
         self.home_link.setCheckable(True)
         self.home_link.clicked.connect(self.show_home)
         sidebar.addWidget(self.home_link)
-        self.word_link = button(self.tr("PDF 与文档"), "Nav")
-        self.word_link.setCheckable(True)
-        self.word_link.clicked.connect(partial(self.open_tool, WORD_TOOL))
-        sidebar.addWidget(self.word_link)
+        self.tool_links = {}
+        for info in self.tools:
+            link = button(self.tr(info.title), "Nav")
+            link.setCheckable(True)
+            link.clicked.connect(partial(self.open_tool, info))
+            self.tool_links[info] = link
+            sidebar.addWidget(link)
         sidebar.addStretch()
+        github = button(self.tr("GitHub 项目"), "Nav")
+        github.clicked.connect(self.open_project)
+        sidebar.addWidget(github)
         about = button(self.tr("关于 FreeBox"), "Nav")
         about.clicked.connect(self.show_about)
         sidebar.addWidget(about)
@@ -116,7 +127,7 @@ class MainWindow(QMainWindow):
             row = QHBoxLayout(card)
             row.setContentsMargins(18, 19, 18, 19)
             row.setSpacing(16)
-            row.addWidget(picture("document", 56))
+            row.addWidget(picture(info.icon, 56))
             details = QVBoxLayout()
             details.setSpacing(3)
             details.addWidget(label(self.tr(info.title), "CardTitle"))
@@ -150,17 +161,22 @@ class MainWindow(QMainWindow):
         self.stack.setCurrentWidget(self.home)
         self.breadcrumb.setText(self.tr("首页"))
         self.home_link.setChecked(True)
-        self.word_link.setChecked(False)
+        for link in self.tool_links.values():
+            link.setChecked(False)
 
     def open_tool(self, info: ToolInfo) -> None:
         page = self.tools[info]
-        if page.task is None:
+        if isinstance(page, WordPage) and page.task is None:
             page.engine = find_engine()
             page.refresh_controls()
         self.stack.setCurrentWidget(page)
         self.breadcrumb.setText(f"{self.tr(info.category)}  /  {self.tr(info.title)}")
         self.home_link.setChecked(False)
-        self.word_link.setChecked(True)
+        for tool, link in self.tool_links.items():
+            link.setChecked(tool == info)
+
+    def open_project(self) -> None:
+        QDesktopServices.openUrl(QUrl("https://github.com/MaxEnergy666/FreeBox"))
 
     def show_about(self) -> None:
         QMessageBox.about(
@@ -172,9 +188,11 @@ class MainWindow(QMainWindow):
         )
 
     def closeEvent(self, event) -> None:
-        if self.word_page.task is None:
+        running = [page for page in self.tools.values() if page.task is not None]
+        if not running:
             super().closeEvent(event)
             return
-        self.word_page.closing = True
-        self.word_page.cancel_conversion()
+        for page in running:
+            page.closing = True
+            page.cancel_conversion()
         event.ignore()

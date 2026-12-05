@@ -6,13 +6,21 @@
 
 ## Windows 预览版
 
-在本机生成预览包后，从 `dist` 文件夹找到 **FreeBox-Portable-x64.zip**，完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。此预览版随包提供 Word 转换组件，使用时无需安装 Python、Office 或 LibreOffice。
+在本机生成预览包后，从 `dist` 文件夹找到 **FreeBox-Portable-x64.zip**，完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。预览版包含 Word 转 PDF 和 PDF 合并，自带 Word 转换组件。
 
 首轮目标为 Windows 10/11 x64。实测系统、样本和正式发布前的待验收项见 [开发进度](docs/PROGRESS.md)。
 
-![FreeBox 实际转换界面，批量处理 DOCX 与 DOC 后显示成功](docs/images/word-to-pdf.png)
+![FreeBox PDF 合并界面，按列表顺序合并两个文件后显示三页](docs/images/pdf-merge.png)
 
-[查看首页截图](docs/images/home.png)
+[首轮首页](docs/images/home.png) · [Word 转 PDF 实测截图](docs/images/word-to-pdf.png)
+
+## PDF 合并
+
+1. 打开 **PDF 合并**，拖入或选择两个以上的 PDF。
+2. 查看每份文件的大小和页数，拖动文件或点 **上移**、**下移** 来调整合并顺序。可选文件名和保存位置。
+3. 点击 **开始合并**，打开生成的 PDF 或所在文件夹。
+
+默认保存到列表中第一份 PDF 所在的文件夹。同名输出会追加编号。遇到损坏或有打开密码的文件，选中条目可查看原因。
 
 ## Word 转 PDF
 
