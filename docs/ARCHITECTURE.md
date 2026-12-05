@@ -1,0 +1,36 @@
+# FreeBox 技术架构
+
+## 方案与选型
+
+FreeBox 采用本地桌面单体。首轮验证 Windows x64，使用 Python 3.12、PySide6 Essentials（Qt Widgets）、LibreOffice Headless 和 PyInstaller。后续 PDF 工具复用 pypdf，图片工具使用 Pillow。
+
+| 组件 | 首轮用途和约束 |
+|---|---|
+| PySide6 Essentials 6.12.1 | 支持 Windows 10 1809+ 和 Windows 11 的 Qt Widgets，按工具需要使用 Core、Gui、Widgets。实际支持范围以干净系统测试为准。 |
+| LibreOffice 26.8.3.1 | 由上游官方 Windows x64 包提取，使用 Writer 导出 DOC 和 DOCX。体积随上游组件增加，排版与目标机器字体有关。 |
+| pypdf 7.2.0 | 检查转换输出是否包含可读取的 PDF 页面，供后续合并与拆分使用。 |
+| olefile 0.47 | 识别旧版 DOC 容器及 Word 打开密码。 |
+| PyInstaller 6.22.3 | 打包 Windows 独立应用目录，随包带 Python 和所需 Qt 动态库。 |
+| Inno Setup | 正式版候选。将已验证的应用目录打成当前用户安装包，待验证安装、更新、卸载和 SmartScreen 提示。 |
+
+上游依据见 [Qt Windows 支持范围](https://doc.qt.io/qt-6/windows.html)、[Qt for Python 安装与包内容](https://doc.qt.io/qtforpython-6/gettingstarted.html)、[LibreOffice 命令行参数](https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html) 与 [PyInstaller 单目录打包](https://pyinstaller.org/en/latest/operating-mode.html)。
+
+## 应用结构
+
+- `tools/document/word_to_pdf.py` 检查输入，运行转换组件，验证输出。文件处理不依赖界面。
+- `core/tool_registry.py` 定义工具元数据。主窗口用工具元数据和页面的映射生成首页工具入口与搜索。
+- `core/task_manager.py` 顺序处理批次中的文件，向界面报告真实的状态和结果。每个文件独立报错，文件开始前及转换期间可以取消。
+- `core/output.py` 将已完成的文件放入用户选定目录。在同目录暂存后一次发布，遇到同名时保留原文件并追加编号。
+- `ui` 负责首页、文件导入、保存位置、状态和打开结果。界面字符串预留 Qt 翻译入口，默认使用简体中文。
+
+## 文件处理和隐私
+
+每次转换使用独立的临时目录及 LibreOffice 用户配置，避免与已经开启的办公软件共享状态。FreeBox 以参数列表启动转换，限制每个文档的转换时间，取消时停止所属转换进程。应用日志只记录错误种类、退出状态等排查信息。
+
+LibreOffice 读取专用配置，禁用宏执行、Writer 外部链接更新和自动更新。发行前需要用含链接、宏的样本和断网环境独立验证这些约束，并继续跟踪文档引擎安全更新。配置依据见 [LibreOffice 批量加载实现](https://github.com/LibreOffice/core/blob/libreoffice-26-8/desktop/source/app/dispatchwatcher.cxx)、[宏安全设置](https://github.com/LibreOffice/core/blob/libreoffice-26-8/officecfg/registry/schema/org/openoffice/Office/Common.xcs) 与 [Writer 链接设置](https://github.com/LibreOffice/core/blob/libreoffice-26-8/officecfg/registry/schema/org/openoffice/Office/Writer.xcs)。
+
+## Windows 分发
+
+构建机下载并校验官方 MSI，再用 lessmsi 提取文件。预览包将 LibreOffice 程序及配套资料放在 FreeBox 可执行文件旁边。这个方案使用户能从同一目录启动和运行转换，也方便单独更新办公组件。构建脚本输出目录、便携 ZIP 和 SHA-256。更换组件版本时重新做转换、取消、中文路径和打包回归。日常运行不需要下载引擎。
+
+正式安装版计划沿用相同的目录内容，默认按当前用户安装，提供安装路径、开始菜单、桌面快捷方式和卸载。发布前必须完成干净 Windows 环境、断网、体积和许可证复核。Qt 库保持动态链接，FreeBox 代码使用 MIT，办公组件保留上游版权声明、源码获取渠道与许可证。 [LibreOffice 许可证](https://www.libreoffice.org/licenses/) [Qt 许可证](https://doc.qt.io/qt-6/licensing.html) [Inno Setup 安装权限](https://jrsoftware.org/inno-setup/documentation/?topic=setup_privilegesrequired)

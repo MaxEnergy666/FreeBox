@@ -1,0 +1,239 @@
+QWidget#Shell {
+    background: #f5f8f8;
+    color: #172f36;
+}
+
+QFrame#Rail {
+    background: #142a33;
+}
+
+QLabel#Brand {
+    color: #ffffff;
+    font-family: "Segoe UI";
+    font-size: 25px;
+    font-weight: 700;
+}
+
+QPushButton#Nav {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #c9dade;
+    background: transparent;
+    text-align: left;
+    padding: 11px 12px;
+    font-size: 14px;
+}
+
+QPushButton#Nav:hover {
+    background: #213c45;
+}
+
+QPushButton#Nav:checked {
+    color: #e6fff6;
+    border-color: #3b665f;
+    background: #254a48;
+    font-weight: 600;
+}
+
+QPushButton#Nav:focus {
+    border-color: #95c7ba;
+}
+
+QFrame#RailFooter {
+    border-top: 1px solid #304851;
+}
+
+QLabel#Offline {
+    color: #a9ded0;
+    font-size: 12px;
+}
+
+QLabel#Version {
+    color: #a9bbc1;
+    font-size: 12px;
+}
+
+QFrame#TopBar {
+    background: #ffffff;
+    border-bottom: 1px solid #e0e9e9;
+}
+
+QLabel#Breadcrumb {
+    color: #466067;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QFrame#Intro {
+    background: #e7f4ef;
+    border: 1px solid #cfe7de;
+    border-radius: 14px;
+}
+
+QLabel#PageTitle {
+    color: #133038;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+QLabel#CardTitle {
+    color: #19333b;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+QLabel#SectionTitle {
+    color: #19333b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QLabel#Muted {
+    color: #4d656c;
+    font-size: 13px;
+}
+
+QLabel#StatusPill {
+    color: #365e57;
+    background: #e8f2ef;
+    border: 1px solid #d5e5e0;
+    border-radius: 12px;
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+QFrame#Panel {
+    background: #ffffff;
+    border: 1px solid #dce7e7;
+    border-radius: 10px;
+}
+
+QFrame#DropArea {
+    background: #eef7f4;
+    border: 1px dashed #7eb2a7;
+    border-radius: 12px;
+}
+
+QFrame#DropArea[dragging="true"] {
+    background: #d6efe7;
+    border: 2px solid #117d72;
+}
+
+QLineEdit {
+    color: #19333b;
+    background: #ffffff;
+    border: 1px solid #cbdcdb;
+    border-radius: 7px;
+    padding: 8px 10px;
+    selection-background-color: #0e8276;
+    font-size: 13px;
+}
+
+QLineEdit:focus {
+    border-color: #117d72;
+}
+
+QLineEdit:read-only {
+    color: #4d656c;
+    background: #f6f9f9;
+    border-color: #e0e8e8;
+}
+
+QLineEdit#ToolSearch {
+    padding: 11px 12px;
+}
+
+QPushButton#Primary, QPushButton#Secondary, QPushButton#Quiet {
+    padding: 8px 13px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#Primary {
+    background: #08796e;
+    border-color: #08796e;
+    color: #ffffff;
+    padding: 10px 20px;
+}
+
+QPushButton#Primary:hover {
+    background: #09685f;
+}
+
+QPushButton#Primary:focus {
+    border-color: #163c37;
+}
+
+QPushButton#Primary:disabled {
+    background: #e0ebea;
+    border-color: #d7e5e3;
+    color: #546c70;
+}
+
+QPushButton#Secondary {
+    color: #21564e;
+    background: #ffffff;
+    border-color: #b7d4cb;
+}
+
+QPushButton#Quiet {
+    color: #23685e;
+    background: transparent;
+}
+
+QPushButton#Secondary:hover, QPushButton#Quiet:hover {
+    background: #e7f4ef;
+}
+
+QPushButton#Secondary:focus, QPushButton#Quiet:focus {
+    border-color: #117d72;
+}
+
+QPushButton#Secondary:disabled, QPushButton#Quiet:disabled {
+    color: #829394;
+}
+
+QTreeWidget#FileList {
+    color: #233d44;
+    background: #ffffff;
+    border: 1px solid #dce7e7;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+QTreeWidget#FileList:focus {
+    border-color: #7eb2a7;
+}
+
+QTreeWidget::item {
+    padding-left: 9px;
+    border-bottom: 1px solid #edf2f2;
+}
+
+QTreeWidget::item:selected {
+    background: #dcefe9;
+    color: #183833;
+}
+
+QHeaderView::section {
+    color: #486168;
+    background: #f0f5f5;
+    border: none;
+    border-bottom: 1px solid #dce7e7;
+    padding: 8px 9px;
+    font-size: 12px;
+}
+
+QProgressBar {
+    background: #dcebe7;
+    border: none;
+    border-radius: 2px;
+}
+
+QProgressBar::chunk {
+    background: #0e8276;
+    border-radius: 2px;
+}

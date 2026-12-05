@@ -1,0 +1,180 @@
+from functools import partial
+
+from PySide6.QtWidgets import (
+    QFrame,
+    QHBoxLayout,
+    QLineEdit,
+    QMainWindow,
+    QMessageBox,
+    QStackedWidget,
+    QVBoxLayout,
+    QWidget,
+)
+
+from freebox import __version__
+from freebox.core.tool_registry import ToolInfo
+from freebox.tools.document.word_to_pdf import WORD_TOOL, find_engine
+from freebox.ui.pages.word import WordPage
+from freebox.ui.widgets import button, label, picture
+
+
+class MainWindow(QMainWindow):
+    def __init__(self) -> None:
+        super().__init__()
+        self.setWindowTitle("FreeBox")
+        self.setMinimumSize(820, 605)
+        self.resize(1060, 716)
+
+        self.word_page = WordPage()
+        self.tools = {WORD_TOOL: self.word_page}
+        self.cards: dict[ToolInfo, QFrame] = {}
+
+        root = QWidget(objectName="Shell")
+        shell = QHBoxLayout(root)
+        shell.setContentsMargins(0, 0, 0, 0)
+        shell.setSpacing(0)
+        self.setCentralWidget(root)
+
+        rail = QFrame(objectName="Rail")
+        rail.setFixedWidth(204)
+        sidebar = QVBoxLayout(rail)
+        sidebar.setContentsMargins(16, 24, 16, 16)
+        sidebar.setSpacing(9)
+        logo = QHBoxLayout()
+        logo.setContentsMargins(6, 0, 0, 0)
+        logo.setSpacing(10)
+        logo.addWidget(picture("freebox", 37))
+        logo.addWidget(label("FreeBox", "Brand"), 1)
+        sidebar.addLayout(logo)
+        sidebar.addSpacing(26)
+        self.home_link = button(self.tr("首页"), "Nav")
+        self.home_link.setCheckable(True)
+        self.home_link.clicked.connect(self.show_home)
+        sidebar.addWidget(self.home_link)
+        self.word_link = button(self.tr("PDF 与文档"), "Nav")
+        self.word_link.setCheckable(True)
+        self.word_link.clicked.connect(partial(self.open_tool, WORD_TOOL))
+        sidebar.addWidget(self.word_link)
+        sidebar.addStretch()
+        about = button(self.tr("关于 FreeBox"), "Nav")
+        about.clicked.connect(self.show_about)
+        sidebar.addWidget(about)
+        foot = QFrame(objectName="RailFooter")
+        foot_layout = QHBoxLayout(foot)
+        foot_layout.setContentsMargins(8, 12, 4, 0)
+        foot_layout.addWidget(label(self.tr("本地运行"), "Offline"), 1)
+        foot_layout.addWidget(label(f"v{__version__}", "Version"))
+        sidebar.addWidget(foot)
+        shell.addWidget(rail)
+
+        workspace = QWidget()
+        workspace_layout = QVBoxLayout(workspace)
+        workspace_layout.setContentsMargins(0, 0, 0, 0)
+        workspace_layout.setSpacing(0)
+        header = QFrame(objectName="TopBar")
+        header_layout = QHBoxLayout(header)
+        header_layout.setContentsMargins(34, 13, 34, 13)
+        self.breadcrumb = label("", "Breadcrumb")
+        header_layout.addWidget(self.breadcrumb)
+        header_layout.addStretch()
+        workspace_layout.addWidget(header)
+
+        self.stack = QStackedWidget()
+        self.home = self.build_home()
+        self.stack.addWidget(self.home)
+        for page in self.tools.values():
+            self.stack.addWidget(page)
+        workspace_layout.addWidget(self.stack, 1)
+        shell.addWidget(workspace, 1)
+        self.show_home()
+
+    def build_home(self) -> QWidget:
+        home = QWidget()
+        content = QVBoxLayout(home)
+        content.setContentsMargins(34, 28, 34, 28)
+        content.setSpacing(16)
+
+        intro = QFrame(objectName="Intro")
+        intro_layout = QVBoxLayout(intro)
+        intro_layout.setContentsMargins(24, 21, 24, 24)
+        intro_layout.setSpacing(10)
+        intro_layout.addWidget(label(self.tr("个人效率工具箱"), "PageTitle"))
+        intro_layout.addWidget(label(self.tr("文档在本机处理，原文件会保留。"), "Muted"))
+        self.search = QLineEdit()
+        self.search.setObjectName("ToolSearch")
+        self.search.setAccessibleName(self.tr("搜索工具"))
+        self.search.setPlaceholderText(self.tr("搜索工具，例如 Word 或 PDF"))
+        self.search.setClearButtonEnabled(True)
+        self.search.textChanged.connect(self.filter_tools)
+        intro_layout.addWidget(self.search)
+        content.addWidget(intro)
+
+        content.addSpacing(10)
+        content.addWidget(label(self.tr("常用工具"), "SectionTitle"))
+        for info in self.tools:
+            card = QFrame(objectName="Panel")
+            row = QHBoxLayout(card)
+            row.setContentsMargins(18, 19, 18, 19)
+            row.setSpacing(16)
+            row.addWidget(picture("document", 56))
+            details = QVBoxLayout()
+            details.setSpacing(3)
+            details.addWidget(label(self.tr(info.title), "CardTitle"))
+            details.addWidget(label(self.tr(info.description), "Muted"))
+            row.addLayout(details, 1)
+            use = button(self.tr("打开工具"), "Primary")
+            use.clicked.connect(partial(self.open_tool, info))
+            row.addWidget(use)
+            self.cards[info] = card
+            content.addWidget(card)
+
+        self.empty = label(self.tr("没有找到匹配的工具。"), "Muted")
+        self.empty.hide()
+        content.addWidget(self.empty)
+        content.addStretch()
+        return home
+
+    def filter_tools(self, query: str) -> None:
+        terms = query.casefold().split()
+        found = False
+        for info, card in self.cards.items():
+            searchable = " ".join(
+                (info.title, info.category, info.description, *info.formats)
+            ).casefold()
+            visible = all(term in searchable for term in terms)
+            card.setVisible(visible)
+            found = found or visible
+        self.empty.setVisible(not found)
+
+    def show_home(self) -> None:
+        self.stack.setCurrentWidget(self.home)
+        self.breadcrumb.setText(self.tr("首页"))
+        self.home_link.setChecked(True)
+        self.word_link.setChecked(False)
+
+    def open_tool(self, info: ToolInfo) -> None:
+        page = self.tools[info]
+        if page.task is None:
+            page.engine = find_engine()
+            page.refresh_controls()
+        self.stack.setCurrentWidget(page)
+        self.breadcrumb.setText(f"{self.tr(info.category)}  /  {self.tr(info.title)}")
+        self.home_link.setChecked(False)
+        self.word_link.setChecked(True)
+
+    def show_about(self) -> None:
+        QMessageBox.about(
+            self,
+            self.tr("关于 FreeBox"),
+            f"<h3>FreeBox {__version__}</h3>"
+            f"<p>{self.tr('免费、开源的本地个人效率工具箱。')}</p>"
+            f"<p>{self.tr('项目代码采用 MIT 许可证。')}</p>",
+        )
+
+    def closeEvent(self, event) -> None:
+        if self.word_page.task is None:
+            super().closeEvent(event)
+            return
+        self.word_page.closing = True
+        self.word_page.cancel_conversion()
+        event.ignore()
