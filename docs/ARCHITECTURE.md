@@ -2,7 +2,7 @@
 
 ## 方案与选型
 
-FreeBox 采用本地桌面单体。0.2.3 使用 Python 3.12、PySide6 Essentials（Qt Widgets）、LibreOffice Headless 和 PyInstaller。PDF 工具使用 pypdf，图片工具使用 Pillow。本轮新增的二维码工具使用 qrcode 生成，不调用网络服务。
+FreeBox 采用本地桌面单体。0.2.3 使用 Python 3.12、PySide6 Essentials（Qt Widgets）、LibreOffice Headless 和 PyInstaller。PDF 工具使用 pypdf，图片工具使用 Pillow。二维码生成使用 qrcode，Excel 转 CSV 使用 openpyxl，均不调用网络服务。
 
 | 组件 | 0.2.3 的用途和约束 |
 |---|---|
@@ -12,6 +12,7 @@ FreeBox 采用本地桌面单体。0.2.3 使用 Python 3.12、PySide6 Essentials
 | Pillow 13.0.0 | 使用本地编解码器读写 JPG、JPEG、PNG、WebP 和 BMP，按像素尺寸或比例调整图片。Windows 包携带实际使用的组件和许可证。 |
 | olefile 0.47 | 识别旧版 DOC 容器及 Word 打开密码。 |
 | qrcode 8.2 | 用纯本地编码生成二维码 PNG。界面用同一图像显示预览和导出；最大输入按 2953 字节 UTF-8 拦截，编码器溢出另给中文提示。Windows 传递依赖 colorama 的许可证随包复制。 [实测](PROGRESS.md#2026-12-06--二维码生成) |
+| openpyxl 3.1.5 | 本地读取 `.xlsx`。以 `read_only=True`、`data_only=True`、`keep_links=False` 导出已有缓存值，不执行宏、不更新外部链接；无缓存公式按空白导出并提示。CSV 用带 BOM 的 UTF-8 兼容 Excel。传递依赖 et-xmlfile 的许可证随包复制。 [实测](PROGRESS.md#2026-12-06--excel-转-csv与断网沙盒验收) |
 | PyInstaller 6.22.3 | 打包 Windows 独立应用目录，随包带 Python 和所需 Qt 动态库。 |
 | Inno Setup 7.1.1 | 将同一应用目录生成 Windows x64 安装包，按当前用户安装。 |
 
@@ -25,6 +26,7 @@ FreeBox 采用本地桌面单体。0.2.3 使用 Python 3.12、PySide6 Essentials
 - `tools/image/processing.py` 根据图片内容识别格式，应用图片的显示方向，处理透明区域，并复用单文件安全保存。图片工具共用后台批处理，每次只处理一张，单个文件失败后继续处理。 [Pillow 格式说明](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html) · [Pillow 方向调整说明](https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose)
 - `tools/image/compression.py` 复用图片读取和编码设置。目标模式先尝试在原尺寸下选择质量，允许后才等比缩小。以实际编码字节数验收，只有文件体积减小且满足所选目标时才保存。
 - `tools/text/qrcode.py` 将内容校验、二维码图像生成和 PNG 保存与界面分离。生成过程复用 `core/output.py` 的同名保护，`ui/pages/qrcode.py` 用 `OperationTask` 在后台执行并展示真实预览和状态。
+- `tools/file/excel_to_csv.py` 将工作簿检查与逐表导出分离。检查阶段统计行列和缺失公式缓存，导出阶段流式写入 CSV 并复用安全保存；`ui/pages/excel_to_csv.py` 用 `OperationTask` 读取工作簿、用 `BatchTask` 逐工作表导出，进度按实际完成数更新。
 - `core/tool_registry.py` 定义工具元数据。主窗口用工具元数据和页面的映射生成首页工具入口与搜索。
 - `core/task_manager.py` 在后台执行批量导入和转换，以及需要多个输入的合并。界面显示实际状态，合并可在读入文件之间取消，保存前再次检查取消。
 - `core/output.py` 将已完成的文件放入用户选定目录。在同目录暂存后一次发布，遇到同名时保留原文件并追加编号。
@@ -46,4 +48,4 @@ LibreOffice 读取专用配置，禁用宏执行、Writer 外部链接更新和�
 
 - 新工具沿用注册与搜索，耗时处理沿用可取消的后台任务，复用已有结果保存和同名保护。批量重命名需要预览、确认与冲突检测，文件改名与普通输出保存分别处理。
 - 图片转文字和去背景的运行库、模型和权重尚待选型。分别核对许可证、包体积和 Windows 离线部署，首发完整包应带齐所需文件。
-- Excel 转 CSV、PDF 压缩和证件照裁剪的实现选型在各轮验证后记录。二维码生成已完成源码窗口和独立扫码验收，完整包的断网首用仍待验证。先验证输出正确性，再纳入 Windows 打包验收。 [首发路线图](ROADMAP.md#首发接续顺序)
+- PDF 压缩和证件照裁剪的实现选型在各轮验证后记录。二维码生成与 Excel 转 CSV 已完成源码窗口和断网沙盒验收。后续新增工具先在真实文件上验证输出正确性，再纳入 Windows 打包与沙盒多场景验收。 [首发路线图](ROADMAP.md#首发接续顺序)

@@ -30,6 +30,8 @@ def copy_notices(bundle: Path) -> None:
         "Pillow",
         "qrcode",
         "colorama",
+        "openpyxl",
+        "et-xmlfile",
     ):
         info = distribution(package)
         folder = notices / package
@@ -92,6 +94,8 @@ def main() -> None:
             f"--add-data={ROOT / 'src/freebox/ui/assets'}:freebox/ui/assets",
             f"--add-data={ROOT / 'src/freebox/ui/styles'}:freebox/ui/styles",
             "--exclude-module=cryptography",
+            "--exclude-module=cv2",
+            "--exclude-module=numpy",
             "src/freebox/__main__.py",
         ],
         cwd=ROOT,

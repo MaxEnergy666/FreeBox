@@ -14,6 +14,8 @@ FreeBox 源码使用 MIT。下表记录 Windows 包内的第三方组件。打�
 | olefile 0.47 | BSD-style，原始版权和条款随包保留。[源码和许可证](https://github.com/decalage2/olefile/tree/v0.47) |
 | qrcode 8.2 | BSD-3-Clause，包含从 pyqrnative 继承的原始声明，随包保留 `qrcode` 的许可证全文。[源码](https://github.com/lincolnloop/python-qrcode/tree/v8.2) |
 | colorama 0.4.6 | BSD-3-Clause，作为 qrcode 的 Windows 传递依赖随包保留许可证。[源码](https://github.com/tartley/colorama/tree/0.4.6) |
+| openpyxl 3.1.5 | MIT，读取工作簿与导出 CSV，不执行宏或更新外部链接。随包保留许可证全文。[源码](https://foss.heptapod.net/openpyxl/openpyxl/-/tree/3.1.5) |
+| et-xmlfile 2.0.0 | MIT，作为 openpyxl 的传递依赖随包保留许可证。[源码](https://foss.heptapod.net/openpyxl/et-xmlfile/-/tree/2.0.0) |
 | LibreOffice 26.8.3.1（Windows x64） | MPL 2.0 及随包列出的第三方条款。办公组件独立运行，随其保留 OpenSymbol 字体、词典和版权声明。 [项目许可证](https://www.libreoffice.org/licenses/) · [对应源码目录](https://download.documentfoundation.org/libreoffice/src/26.8.3/) |
 | Microsoft Visual C++ 和 Universal CRT 运行库 | 随 CPython、Qt 和 LibreOffice 提供的 x64 文件。分发者须用当前产物清单核对 Visual Studio 许可及允许分发的文件。 [微软分发说明](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170) · [Visual Studio 2022 分发清单](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) |
 | PyInstaller 6.22.3 | GPL 及应用打包例外。[上游条款](https://pyinstaller.org/en/stable/license.html) |
