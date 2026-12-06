@@ -2,9 +2,9 @@
 
 ## 方案与选型
 
-FreeBox 采用本地桌面单体。首轮验证 Windows x64，使用 Python 3.12、PySide6 Essentials（Qt Widgets）、LibreOffice Headless 和 PyInstaller。后续 PDF 工具复用 pypdf，图片工具使用 Pillow。
+FreeBox 采用本地桌面单体。0.2.3 使用 Python 3.12、PySide6 Essentials（Qt Widgets）、LibreOffice Headless 和 PyInstaller。PDF 工具使用 pypdf，图片工具使用 Pillow。
 
-| 组件 | 首轮用途和约束 |
+| 组件 | 0.2.3 的用途和约束 |
 |---|---|
 | PySide6 Essentials 6.12.1 | 支持 Windows 10 1809+ 和 Windows 11 的 Qt Widgets，按工具需要使用 Core、Gui、Widgets。实际支持范围以干净系统测试为准。 |
 | LibreOffice 26.8.3.1 | 由上游官方 Windows x64 包提取，使用 Writer 导出 DOC 和 DOCX。体积随上游组件增加，排版与目标机器字体有关。 |
@@ -39,3 +39,9 @@ LibreOffice 读取专用配置，禁用宏执行、Writer 外部链接更新和�
 构建机下载并校验官方 MSI，再用 lessmsi 提取文件。预览包将 LibreOffice 程序及配套资料放在 FreeBox 可执行文件旁边。这个方案使用户能从同一目录启动和运行转换，也方便单独更新办公组件。构建脚本输出目录、便携 ZIP 和 SHA-256。更换组件版本时重新做转换、取消、中文路径和打包回归。日常运行不需要下载引擎。
 
 安装版使用相同的应用目录，默认按当前用户安装，提供安装路径、开始菜单、可选桌面快捷方式和卸载。安装包使用 FreeBox 自有标识，只移除安装时登记的文件和快捷方式。发布前在干净 Windows 中验证断网、升级、系统签名提示和第三方许可。Qt 库保持动态链接，FreeBox 代码使用 MIT，转换组件保留上游版权声明、源码获取渠道和许可证。 [LibreOffice 许可证](https://www.libreoffice.org/licenses/) [Qt 许可证](https://doc.qt.io/qt-6/licensing.html) [Inno Setup 安装权限](https://jrsoftware.org/inno-setup/documentation/topic_setup_privilegesrequired.htm)
+
+## 首发剩余工具的接入
+
+- 新工具沿用注册与搜索，耗时处理沿用可取消的后台任务，复用已有结果保存和同名保护。批量重命名需要预览、确认与冲突检测，文件改名与普通输出保存分别处理。
+- 图片转文字和去背景的运行库、模型和权重尚待选型。分别核对许可证、包体积和 Windows 离线部署，首发完整包应带齐所需文件。
+- Excel 转 CSV、二维码生成、PDF 压缩和证件照裁剪的实现选型在各轮验证后记录。先验证输出正确性，再纳入 Windows 打包验收。 [首发路线图](ROADMAP.md#首发接续顺序)

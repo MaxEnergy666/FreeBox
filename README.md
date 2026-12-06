@@ -4,22 +4,24 @@
 
 **Simple, Free, Private.** 免费、开源的本地个人效率工具箱。
 
-## Windows 预览版
+![FreeBox 0.2.3 首页，显示搜索框和当前可用工具](docs/images/v0.2.3-home.png)
 
-在本机生成预览包后，可从 `dist` 文件夹选择安装版或便携版。
+## 获取 Windows 预览版
+
+当前开发预览为 **0.2.3**，首个正式版正在开发。现阶段可在本机生成预览包，从 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
 
 - **FreeBox-Setup-x64.exe**。双击后按提示安装。支持选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
 - **FreeBox-Portable-x64.zip**。完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
 
-两个版本都包含 Word 转 PDF、PDF 合并、PDF 拆分与提取、图片压缩、格式转换和尺寸调整，自带所需运行组件。
+两个版本均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、图片压缩、图片格式转换和尺寸调整，自带所需运行组件。文件在本机处理，无需登录，原件与已有同名结果默认保留。
 
-已在干净的 Windows 10 22H2 和 Windows 11 22H2 x64 环境断网验证七项工具。 [开发进度](docs/PROGRESS.md)
+已在干净的 Windows 10 22H2 和 Windows 11 22H2 x64 环境断网验证七项操作，其中 PDF 拆分与提取共用一个入口。 [开发进度](docs/PROGRESS.md)
 
 预览安装包尚未签名。Windows 11 在模拟网络下载后显示“无法验证发布者”。 [实测记录](docs/PROGRESS.md)
 
-![FreeBox PDF 合并界面，按列表顺序合并两个文件后显示三页](docs/images/pdf-merge.png)
+## 首发计划
 
-[首轮首页](docs/images/home.png) · [Word 转 PDF 实测截图](docs/images/word-to-pdf.png)
+正式首发按首页原型交付 11 张工具卡片，其中 4 张已实现。还要补齐图片转文字、图片去背景、二维码生成、批量重命名、Excel 转 CSV、PDF 压缩和证件照裁剪。图片格式转换和尺寸调整随首发保留。音频转文字等功能在之后迭代。 [首发范围](docs/PRD.md#30-首发范围) · [接续顺序](docs/ROADMAP.md#首发接续顺序)
 
 ## 图片压缩
 
@@ -28,6 +30,8 @@
 3. 点击**开始压缩**。查看每张图的原始大小、输出大小、体积减少比例和前后尺寸。无法减小体积或达到目标时，选中该行查看原因。
 
 原图和已有结果会保留。压缩结果默认保存在原图旁边，也可选择其他保存位置。
+
+[查看 0.2.3 的图片压缩实测界面](docs/images/v0.2.3-image-compression.png)
 
 ## 图片格式转换和尺寸调整
 
@@ -43,6 +47,8 @@
 3. 点击 **开始合并**，打开生成的 PDF 或所在文件夹。
 
 默认保存到列表中第一份 PDF 所在的文件夹。同名输出会追加编号。遇到损坏或有打开密码的文件，选中条目可查看原因。
+
+![FreeBox 0.2.3 PDF 合并实测界面，合并两份文件后输出三页](docs/images/v0.2.3-pdf-merge.png)
 
 ## PDF 拆分与提取
 
@@ -61,7 +67,7 @@
 
 原 Word 文件会保留。已有同名 PDF 时会自动追加编号。转换时关闭宏和外部链接更新。只通过外部链接引用、且文件中没有缓存的图片可能无法显示。复杂排版遇到缺失字体时，转换后可能略有差异。
 
-处理在本机完成。FreeBox 无需登录，不上传文件，也不收集使用数据。
+[查看 0.2.3 的 Word 转 PDF 实测界面](docs/images/v0.2.3-word-to-pdf.png)
 
 ## 从源码开发
 
@@ -91,4 +97,4 @@ py -3.12 -m venv .venv
 - `scripts` 准备转换组件与安装包编译工具，生成预览包和校验文件。
 - `docs` 保存需求、实现决定、路线图和实测记录。
 
-开始贡献前请读 [AGENTS.md](AGENTS.md) 和 [路线图](docs/ROADMAP.md)。项目代码采用 [MIT](LICENSE)，第三方组件见 [第三方声明](THIRD_PARTY_NOTICES.md)。
+FreeBox 不上传文件，也不收集使用数据。开发接续前请读 [开发约定](AGENTS.md)、[路线图](docs/ROADMAP.md) 和 [交接文档](docs/HANDOFF.md)。项目代码采用 MIT。 [项目许可证](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)

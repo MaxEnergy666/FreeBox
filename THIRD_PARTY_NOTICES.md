@@ -2,6 +2,8 @@
 
 FreeBox 源码使用 MIT。下表记录 Windows 包内的第三方组件。打包时将声明和许可证放入 `licenses`，并保留 LibreOffice 目录原有的 `license.txt`、`LICENSE.html`、`NOTICE` 和扩展组件的声明。
 
+清单对应 0.2.3 预览包。首发新增运行库和模型时，按实际装包内容补录组件与版本、许可证、版权声明和对应源码或模型来源。图片转文字和图片去背景需分别核对运行库与权重的分发许可。 [首发分发要求](docs/PRD.md#73-外部依赖管理)
+
 | 组件 | 使用的许可及对应源码 |
 |---|---|
 | CPython 3.12.10 | Python Software Foundation 许可证。单独提供随包 OpenSSL 3.0.16、zlib 1.3.1 和 XZ Utils 5.2.5 的条款。bzip2 与 libffi 的声明见 Python 许可证文件。 [Python 源码](https://www.python.org/downloads/release/python-31210/) · [OpenSSL 源码](https://github.com/openssl/openssl/tree/openssl-3.0.16) · [Python 所用源码版本](https://github.com/python/cpython/blob/v3.12.10/PCbuild/get_externals.bat) |
