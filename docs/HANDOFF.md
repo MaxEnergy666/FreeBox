@@ -21,7 +21,7 @@
 | 0.2.1 | PDF 拆分和提取。Windows 11 断网沙盒验证两种包、结果顺序与卸载。 |
 | 0.2.2 | 图片格式转换和尺寸调整。82 项测试通过，断网沙盒由便携版实测格式转换、安装版实测批量缩放和卸载。 |
 | 0.2.3 | 图片压缩。96 项测试通过。便携版在断网沙盒测试质量模式和批量异常，安装版测试 100 KB 目标，保留尺寸时显示未达目标，允许缩小后生成可打开的 99,596 字节图片。卸载通过。 |
-| 0.2.3 之后（未重建包） | 二维码生成。108 项测试通过。源码窗口导出中文、英文和带参数网址 PNG，OpenCV 独立扫码逐字一致，中文空格路径、空白与超长输入和同名保护通过。 [实测](PROGRESS.md#2026-12-06--二维码生成) |
+| 0.2.3 之后（新预览包） | 二维码生成。108 项测试通过。源码窗口导出中文、英文和带参数网址 PNG，OpenCV 独立扫码逐字一致；中文空格路径、空白与超长输入和同名保护通过。新预览包的断网沙盒中再次由便携版生成，独立扫码核对一致。 [实测](PROGRESS.md#2026-12-06--二维码生成) |
 | 0.2.3 之后（新预览包） | Excel 转 CSV。118 项测试通过。真实窗口导出多工作表 CSV，中文空格路径、特殊字符、公式缓存说明、损坏文件和同名保护通过。重建便携版与安装版；断网沙盒验证二维码、Excel、Word、PDF 合并和图片转换，安装版启动、安装位置和卸载通过。 [实测](PROGRESS.md#2026-12-06--excel-转-csv与断网沙盒验收) |
 
 0.2.3 两种原包已在同一个干净 Windows 11 断网沙盒内集中验收当时已实现的七项操作。两种包各导出 21 份可重新打开的文件，均验证了异常输入、中文空格路径、同名保护与取消。安装版为当前用户安装，卸载通过。 [集中验收记录](PROGRESS.md)
@@ -61,13 +61,13 @@ git log -5 --oneline
 
 本机按用户批准清理历史大文件后的记录见 `.work/cleanup-approved-20261206.txt`。保留了当前包、所有 evidence/attempt、源码、构建环境和许可证材料；历史虚拟机、旧完整构建、重复包副本和构建中间目录已删除。
 
-补齐第三方声明后的本机复验包在 `.work/release-qa/notice-build/dist/`，两个版本同为 0.2.3，原 `dist` 内容保留。两种复验包在断网 Windows 11 沙盒中打开，核对了 16 份声明和许可证，安装版卸载通过。复验包校验值在 `notice-build-verified.json` 和其自带的 `SHA256SUMS.txt`。
+补齐第三方声明后的 0.2.3 历史复验包已按用户批准的清理删除。两种复验包当时在断网 Windows 11 沙盒中打开，核对了 16 份声明和许可证，安装版卸载通过。结论和校验值保留在 `.work/release-qa/evidence/notice-build-verified.json`。当前 `dist` 只保存本轮重建的交付包。
 
-保存权限修复后的 0.2.3 便携包和安装包在 `.work/release-qa/storage-final-build/dist/`，校验值见 `.work/release-qa/evidence/storage-final-build-verified.json`。Windows 11 的实际操作、启动及卸载记录在 `.work/release-qa/evidence/win11-storage-final/`。
+保存权限修复后的 0.2.3 历史包已按用户批准的清理删除，校验值见 `.work/release-qa/evidence/storage-final-build-verified.json`。Windows 11 的实际操作、启动及卸载记录在 `.work/release-qa/evidence/win11-storage-final/`。
 
-Windows 10 复验记录在 `.work/release-qa/evidence/win10-22h2-resume-whpx/`，两种包的输出比对记录在 `win10-22h2-verified/`。上次中断的原测试盘与校验记录仍在 `.work/release-qa/win10/` 和 `.work/release-qa/evidence/win10-22h2/`。
+Windows 10 复验记录在 `.work/release-qa/evidence/win10-22h2-resume-whpx/`，两种包的输出比对记录在 `.work/release-qa/evidence/win10-22h2-verified/`。原虚拟机、测试盘镜像和测试系统 ISO 已按用户批准的清理删除；结论、截图和导出文件仍在 evidence 中。
 
-各轮实测的包和证据保存在 `.work/sandbox-v020` 至 `.work/sandbox-v023` 的 `payload` 与验收目录内。图片压缩专项的沙盒证据在 `.work/sandbox-v023/evidence`，本机合成样张及界面检查在 `.work/第五轮 验收`。这些本机材料、安装包、用户输入和密钥不进入 Git。
+各轮实测的脚本、配置和 evidence 保留在 `.work/sandbox-v020` 至 `.work/sandbox-v023` 及 `.work/p0-v023`，其中重复的安装包与便携包副本已按用户批准的清理删除；需要复跑时可用保留的脚本重新准备 payload。图片压缩专项的沙盒证据在 `.work/sandbox-v023/evidence`，本机合成样张及界面检查在 `.work/第五轮 验收`。这些本机材料、用户输入和密钥不进入 Git。
 
 P0 集中验收留在 `.work/p0-v023/attempt-03/`。优先看 `verification.json`、`events.jsonl` 和两种包各自的截图和导出文件。复验可以用 `.work/p0-v023/prepare_stress.py` 和 `prepare.py` 准备样张与断网配置，给 `prepare.py` 传入新的验收目录名。沙盒完成后用 `verify.py` 和同一个目录名重新核对输出。
 
@@ -79,11 +79,15 @@ P0 集中验收留在 `.work/p0-v023/attempt-03/`。优先看 `verification.json
 
 Excel 转 CSV 的核心代码在 `src/freebox/tools/file/excel_to_csv.py`，工作表选择与后台导出界面在 `src/freebox/ui/pages/excel_to_csv.py`。应用依赖 `openpyxl==3.1.5` 及传递依赖 `et-xmlfile==2.0.0`。本机窗口材料在 `.work/excel-acceptance/`；断网沙盒汇总、便携版结果与安装版记录在 `.work/excel-sandbox/verification.json`、`.work/excel-sandbox/attempt-02/` 和 `.work/excel-sandbox-installed/attempt-04/`。构建脚本排除本机验收用的 OpenCV 与 numpy。
 
+## 文档一致性检查
+
+2026-12-06 复核了 `AGENTS.md`、`README.md`、`docs/PRD.md`、`docs/ROADMAP.md`、`docs/PROGRESS.md`、`docs/ARCHITECTURE.md`、`THIRD_PARTY_NOTICES.md` 与本文。所有相对 Markdown 链接目标存在；README 截图、当前 `dist` 交付包、evidence 汇总和安装版最终状态文件均可访问。本机清理后已删除的旧构建目录、旧虚拟机、旧 ISO 和重复包副本不再被写成仍存在；保留的脚本、evidence 和许可证材料位置已逐项核对。当前工作区与远端 `main` 一致后再进入下一轮。
+
 ## 下一轮
 
 1. 从批量重命名开始，按路线图补齐其余五项首发工具，尽早查明 OCR 和抠图模型的分发条件及离线打包可行性。补测高分屏、键盘主要流程和设置重开保留。二维码和 Excel 已完成断网沙盒验收。 [首发接续顺序](ROADMAP.md#首发接续顺序)
 2. 批量重命名必须展示原名和新名、经确认后执行，并验证中文名、同名冲突、取消与文件内容一致。之后依次推进 PDF 压缩、证件照裁剪、图片转文字和去背景；每个新增工具都应在 Windows 沙盒断网环境中从用户角度多场景实测。 [首发接续顺序](ROADMAP.md#首发接续顺序)
-3. 确认微软运行库分发许可，准备对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。本轮重建了预览包但未发布，旧包已保留在本机。 [产品需求](PRD.md)
+3. 确认微软运行库分发许可，准备对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。本轮重建了预览包但未发布；旧 0.2.3 包文件已按用户批准清理删除，历史校验值保留在文档中。 [产品需求](PRD.md)
 
 ## 可粘贴给 CodeBuddy
 
