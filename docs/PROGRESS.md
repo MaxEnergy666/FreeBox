@@ -14,7 +14,7 @@
 | 未验证范围 | 本轮未在 Windows 10 新包、高分屏、键盘全流程或完整首发工具集上重跑；安装版只做启动与安装卸载路径，未再次驱动所有工具。图片取消复用旧脚本时遇到“清空”按钮状态不符，属于验收脚本问题，相关输出已在脚本失败前复制并核对。 |
 | 临时脚本失败 | 首轮把二维码“打开文件夹”放在输入异常之后，结果按钮按设计隐藏；第二轮复用旧图片取消脚本时按钮状态不符；第三轮沙盒 UI 自动化出现焦点或截图句柄异常。失败日志分别保留在对应 attempt 目录，未把这些脚本异常算作应用通过项。 |
 
-汇总证据在 `.work/excel-sandbox/verification.json`。便携版有效输出与截图在 `.work/excel-sandbox/attempt-02/portable/`，安装版最终通过记录在 `.work/excel-sandbox-installed/attempt-04/`。旧 0.2.3 包保存在 `.work/release-qa/dist-v023-before-excel/`，本轮构建排除了本机扫码验收用的 OpenCV 与 numpy，交付包仅带应用运行所需组件。 [第三方声明](../THIRD_PARTY_NOTICES.md)
+汇总证据在 `.work/excel-sandbox/verification.json`。便携版有效输出与截图在 `.work/excel-sandbox/attempt-02/portable/`，安装版最终通过记录在 `.work/excel-sandbox-installed/attempt-04/`。旧 0.2.3 包已按用户批准的本机清理删除，历史校验值仍保留在交接记录中，回归证据与截图目录保留。本轮构建排除了本机扫码验收用的 OpenCV 与 numpy，交付包仅带应用运行所需组件。 [第三方声明](../THIRD_PARTY_NOTICES.md)
 
 ## 2026-12-06 · 二维码生成
 
