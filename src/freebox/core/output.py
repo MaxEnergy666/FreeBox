@@ -3,7 +3,7 @@ import shutil
 from collections.abc import Callable
 from itertools import count
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from secrets import token_urlsafe
 from threading import Event
 from typing import BinaryIO
 from uuid import uuid4
@@ -25,13 +25,17 @@ def write_output(
     """Write to a temporary file before publishing under an unused name."""
     if cancellation.is_set():
         raise TaskCancelled
-    staged = None
     expected = Path(name)
+    # Keep the original staging name length and retry only if that name is taken.
+    while True:
+        staged = destination / f".freebox-{token_urlsafe(6)}.tmp"
+        try:
+            stream = open(staged, "x+b", opener=lambda path, flags: os.open(path, flags, 0o600))
+        except FileExistsError:
+            continue
+        break
     try:
-        with NamedTemporaryFile(
-            dir=destination, prefix=".freebox-", suffix=".tmp", delete=False
-        ) as stream:
-            staged = Path(stream.name)
+        with stream:
             write(stream)
 
         for number in count(1):
@@ -51,8 +55,7 @@ def write_output(
                 continue
             return candidate
     finally:
-        if staged is not None:
-            staged.unlink(missing_ok=True)
+        staged.unlink(missing_ok=True)
 
 
 def write_directory(

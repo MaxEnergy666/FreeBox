@@ -48,6 +48,8 @@ git log -5 --oneline
 
 补齐第三方声明后的本机复验包在 `.work/release-qa/notice-build/dist/`，两个版本同为 0.2.3，原 `dist` 内容保留。两种复验包在断网 Windows 11 沙盒中打开，核对了 16 份声明和许可证，安装版卸载通过。复验包校验值在 `notice-build-verified.json` 和其自带的 `SHA256SUMS.txt`。
 
+保存权限修复后的 0.2.3 便携包和安装包在 `.work/release-qa/storage-final-build/dist/`，校验值见 `.work/release-qa/evidence/storage-final-build-verified.json`。Windows 11 的实际操作、启动及卸载记录在 `.work/release-qa/evidence/win11-storage-final/`。
+
 各轮实测的包和证据保存在 `.work/sandbox-v020` 至 `.work/sandbox-v023` 的 `payload` 与验收目录内。图片压缩专项的沙盒证据在 `.work/sandbox-v023/evidence`，本机合成样张及界面检查在 `.work/第五轮 验收`。这些本机材料、安装包、用户输入和密钥不进入 Git。
 
 P0 集中验收留在 `.work/p0-v023/attempt-03/`。优先看 `verification.json`、`events.jsonl` 和两种包各自的截图和导出文件。复验可以用 `.work/p0-v023/prepare_stress.py` 和 `prepare.py` 准备样张与断网配置，给 `prepare.py` 传入新的验收目录名。沙盒完成后用 `verify.py` 和同一个目录名重新核对输出。
@@ -58,7 +60,7 @@ P0 集中验收留在 `.work/p0-v023/attempt-03/`。优先看 `verification.json
 
 ## 下一轮
 
-1. 在干净 Windows 10 x64 上用两种原包断网复验七项工具，补齐路线图中的异常场景。
+1. 在干净 Windows 10 x64 上用两种修复包断网复验七项工具，实测磁盘空间不足。
 2. 按路线图第 4 阶段验证高分屏、键盘导航，准备跨启动的应用设置并验证设置保留。0.2.3 已验证安装位置和快捷方式选项。
 3. 确认微软运行库分发许可，针对正式产物准备对应源码下载。按 PRD 第 7、8 节推进 GitHub 自动构建、下载入口及发布说明。正式包的下载提示在发布地址上线后实测。 [产品需求](PRD.md)
 

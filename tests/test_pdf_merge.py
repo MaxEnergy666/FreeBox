@@ -1,3 +1,6 @@
+import errno
+import os
+import tempfile
 from pathlib import Path
 from threading import Event
 from time import monotonic, sleep
@@ -100,6 +103,23 @@ def test_cancel_while_staging_preserves_original_output(tmp_path):
         write_output(tmp_path, original.name, cancellation, prepare)
     assert set(tmp_path.iterdir()) == {original}
     assert original.read_bytes() == b"existing"
+
+
+def test_output_creation_reports_permission_denied_without_retry(tmp_path, monkeypatch):
+    attempts = []
+
+    def deny_creation(path, *_args, **_kwargs):
+        attempts.append(Path(path))
+        raise PermissionError(errno.EACCES, "test directory denies file creation", path)
+
+    with monkeypatch.context() as patches:
+        patches.setattr(os, "open", deny_creation)
+        patches.setattr(tempfile, "TMP_MAX", 2)
+        with pytest.raises(PermissionError):
+            write_output(tmp_path, "结果.pdf", Event(), lambda stream: stream.write(b"result"))
+
+    assert len(attempts) == 1
+    assert not list(tmp_path.iterdir())
 
 
 def test_pdf_merge_window_reorders_then_writes_expected_pages(samples, tmp_path):
