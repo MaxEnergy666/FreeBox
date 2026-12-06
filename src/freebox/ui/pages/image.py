@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 from freebox.core.errors import TaskError
 from freebox.core.task_manager import BatchTask, TaskResult
 from freebox.core.tool_registry import ToolInfo
+from freebox.tools.image.compression import CompressionOptions, CompressionResult, compress_image
 from freebox.tools.image.processing import (
     DEFAULT_QUALITY,
     MAX_PIXELS,
@@ -35,9 +36,18 @@ from freebox.tools.image.processing import (
     ResizeOptions,
     process_image,
 )
+from freebox.ui.pages.compression import KILOBYTE, MEGABYTE, CompressionSettings
 from freebox.ui.widgets import DropArea, button, label, picture
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
+
+
+def _file_size_text(bytes_count: int) -> str:
+    if bytes_count >= MEGABYTE:
+        return f"{bytes_count / MEGABYTE:.2f} MB"
+    if bytes_count >= KILOBYTE:
+        return f"{bytes_count / KILOBYTE:.2f} KB"
+    return f"{bytes_count} B"
 
 
 class ConvertSettings(QWidget):
@@ -227,13 +237,15 @@ class ResizeSettings(QWidget):
 
 
 class ImagePage(QWidget):
-    def __init__(self, tool: ToolInfo, settings: ConvertSettings | ResizeSettings) -> None:
+    def __init__(
+        self, tool: ToolInfo, settings: ConvertSettings | ResizeSettings | CompressionSettings
+    ) -> None:
         super().__init__()
         self.settings = settings
         self.destination: Path | None = None
         self.items: dict[Path, QTreeWidgetItem] = {}
-        self.results: dict[Path, TaskResult[ImageResult]] = {}
-        self.task: BatchTask[ImageResult] | None = None
+        self.results: dict[Path, TaskResult[ImageResult | CompressionResult]] = {}
+        self.task: BatchTask[ImageResult | CompressionResult] | None = None
         self.closing = False
 
         layout = QVBoxLayout(self)
@@ -301,9 +313,11 @@ class ImagePage(QWidget):
         self.files.setRootIsDecorated(False)
         self.files.setUniformRowHeights(True)
         self.files.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
-        self.files.setHeaderLabels(
-            [self.tr("文件名"), self.tr("原尺寸"), self.tr("输出尺寸"), self.tr("状态")]
-        )
+        if isinstance(settings, CompressionSettings):
+            columns = (self.tr("原大小"), self.tr("输出大小"))
+        else:
+            columns = (self.tr("原尺寸"), self.tr("输出尺寸"))
+        self.files.setHeaderLabels([self.tr("文件名"), *columns, self.tr("状态")])
         self.files.header().setStretchLastSection(False)
         self.files.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         for column, width in ((1, 104), (2, 104), (3, 104)):
@@ -324,10 +338,13 @@ class ImagePage(QWidget):
         self.cancel = button(self.tr("取消"))
         self.cancel.clicked.connect(self.cancel_conversion)
         footer.addWidget(self.cancel)
-        self.start = button(
-            self.tr("开始转换") if isinstance(settings, ConvertSettings) else self.tr("开始调整"),
-            "Primary",
-        )
+        if isinstance(settings, CompressionSettings):
+            action = self.tr("开始压缩")
+        elif isinstance(settings, ConvertSettings):
+            action = self.tr("开始转换")
+        else:
+            action = self.tr("开始调整")
+        self.start = button(action, "Primary")
         self.start.clicked.connect(self.start_processing)
         footer.addWidget(self.start)
         layout.addLayout(footer)
@@ -418,10 +435,14 @@ class ImagePage(QWidget):
             return
         self.results.clear()
         for row in self.items.values():
-            row.setText(1, "")
-            row.setText(2, "")
+            for column in (1, 2):
+                row.setText(column, "")
+                row.setToolTip(column, "")
             self.set_status(row, self.tr("等待处理"), "#50656c")
-        process = partial(process_image, options=options, output_dir=self.destination)
+        if isinstance(options, CompressionOptions):
+            process = partial(compress_image, options=options, output_dir=self.destination)
+        else:
+            process = partial(process_image, options=options, output_dir=self.destination)
         self.task = BatchTask(tuple(self.items), process, self)
         self.task.file_started.connect(self.show_current_file)
         self.task.file_finished.connect(self.show_result)
@@ -443,20 +464,37 @@ class ImagePage(QWidget):
         self.set_status(self.items[path], self.tr("正在处理"), "#116d63")
         if self.task is not None and not self.task.cancellation.is_set():
             self.summary.setText(
-                self.tr("正在处理 {} · 已完成 {}/{} · 失败 {}").format(
-                    path.name, len(self.results), len(self.items), self.failure_count()
+                self.tr("正在处理 {} · 已完成 {}/{} · {} {}").format(
+                    path.name,
+                    len(self.results),
+                    len(self.items),
+                    self.failure_label(),
+                    self.failure_count(),
                 )
             )
 
-    def show_result(self, path: Path, result: TaskResult[ImageResult]) -> None:
+    def show_result(self, path: Path, result: TaskResult[ImageResult | CompressionResult]) -> None:
         self.results[path] = result
         row = self.items[path]
         if result.output:
-            row.setText(1, "{} × {}".format(*result.output.original_size))
-            row.setText(2, "{} × {}".format(*result.output.output_size))
+            if isinstance(result.output, CompressionResult):
+                for column, count in (
+                    (1, result.output.original_bytes),
+                    (2, result.output.output_bytes),
+                ):
+                    row.setText(column, _file_size_text(count))
+                    row.setToolTip(column, self.tr("{:,} 字节").format(count))
+            else:
+                row.setText(1, "{} × {}".format(*result.output.original_size))
+                row.setText(2, "{} × {}".format(*result.output.output_size))
             self.set_status(row, self.tr("已完成"), "#116d63", str(result.output.path))
         elif result.error:
-            self.set_status(row, self.tr("处理失败"), "#a13935", result.error)
+            status = (
+                self.tr("未压缩")
+                if isinstance(self.settings, CompressionSettings)
+                else self.tr("处理失败")
+            )
+            self.set_status(row, status, "#a13935", result.error)
         else:
             self.set_status(row, self.tr("已取消"), "#50656c")
         self.progress.setValue(len(self.results))
@@ -479,12 +517,18 @@ class ImagePage(QWidget):
     def failure_count(self) -> int:
         return sum(result.error is not None for result in self.results.values())
 
+    def failure_label(self) -> str:
+        return (
+            self.tr("未压缩") if isinstance(self.settings, CompressionSettings) else self.tr("失败")
+        )
+
     def show_summary(self) -> None:
         if self.results:
             self.summary.setText(
-                self.tr("成功 {} / {} · 失败 {} · 取消 {}").format(
+                self.tr("成功 {} / {} · {} {} · 取消 {}").format(
                     sum(result.output is not None for result in self.results.values()),
                     len(self.items),
+                    self.failure_label(),
                     self.failure_count(),
                     sum(result.cancelled for result in self.results.values()),
                 )
@@ -506,7 +550,7 @@ class ImagePage(QWidget):
         self.file_count.setText(self.tr("图片（{}）").format(len(self.items)))
         self.refresh_selection()
 
-    def selected_result(self) -> TaskResult[ImageResult] | None:
+    def selected_result(self) -> TaskResult[ImageResult | CompressionResult] | None:
         row = self.files.currentItem()
         if row is not None and row.isSelected():
             return self.results.get(Path(row.data(0, PATH_ROLE)))
@@ -518,11 +562,15 @@ class ImagePage(QWidget):
         output = result.output if result else None
         self.open_file.setVisible(output is not None)
         self.open_folder.setVisible(output is not None)
-        self.detail.setText(
-            self.tr("已保存为 {}").format(output.path.name)
-            if output
-            else (result and result.error) or ""
-        )
+        if isinstance(output, CompressionResult):
+            description = self.tr("体积减少 {:.2f}% · {} × {} → {} × {} 像素").format(
+                output.reduction_percent, *output.original_size, *output.output_size
+            )
+        elif output:
+            description = self.tr("已保存为 {}").format(output.path.name)
+        else:
+            description = (result and result.error) or ""
+        self.detail.setText(description)
         self.detail.setToolTip(str(output.path) if output else "")
 
     def open_result(self, folder: bool) -> None:

@@ -1,4 +1,5 @@
 import errno
+import os
 from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
@@ -51,6 +52,10 @@ class ImageFormat(Enum):
     @property
     def supports_quality(self) -> bool:
         return self in (ImageFormat.JPEG, ImageFormat.WEBP)
+
+    @property
+    def max_dimension(self) -> int | None:
+        return {ImageFormat.WEBP: 16_383, ImageFormat.JPEG: 65_500}.get(self)
 
 
 IMAGE_ENCODERS = tuple(format.value for format in ImageFormat)
@@ -123,15 +128,15 @@ def _check_size(size: tuple[int, int], format: ImageFormat, *, output: bool = Fa
         raise TaskError(
             "目标尺寸过大，请减小宽高或缩放比例。" if output else "图片过大，无法处理。"
         )
-    if output and format == ImageFormat.WEBP and max(size) > 16_383:
-        raise TaskError("WebP 的宽度和高度最多为 16,383 像素。")
-    if output and format == ImageFormat.JPEG and max(size) > 65_500:
-        raise TaskError("JPG/JPEG 的宽度和高度最多为 65,500 像素。")
+    if output and format.max_dimension is not None and max(size) > format.max_dimension:
+        title = "WebP" if format == ImageFormat.WEBP else "JPG/JPEG"
+        raise TaskError(f"{title} 的宽度和高度最多为 {format.max_dimension:,} 像素。")
 
 
-def _read_image(path: Path, cancellation: Event) -> tuple[Image.Image, ImageFormat]:
+def _read_image(path: Path, cancellation: Event) -> tuple[Image.Image, ImageFormat, int]:
     try:
         with path.open("rb") as stream:
+            file_size = os.fstat(stream.fileno()).st_size
             image = Image.open(stream, formats=IMAGE_ENCODERS)
             if image.format not in IMAGE_ENCODERS:
                 raise TaskError("请选择 JPG、JPEG、PNG、WebP 或 BMP 图片。")
@@ -142,7 +147,7 @@ def _read_image(path: Path, cancellation: Event) -> tuple[Image.Image, ImageForm
             if cancellation.is_set():
                 raise TaskCancelled
             ImageOps.exif_transpose(image, in_place=True)
-            return image, format
+            return image, format, file_size
     except FileNotFoundError as error:
         raise TaskError(f"找不到「{path.name}」，请重新选择。") from error
     except PermissionError as error:
@@ -195,6 +200,25 @@ def _output_image(
     return image.convert("RGB")
 
 
+def _encoding_parameters(
+    original: Image.Image, encoded: Image.Image, format: ImageFormat, quality: int
+) -> dict:
+    parameters = {}
+    if format.supports_quality:
+        parameters["quality"] = quality
+    if format != ImageFormat.BMP:
+        source_space = (
+            original.mode if original.mode == "CMYK" else Image.getmodebase(original.mode)
+        )
+        output_space = encoded.mode if encoded.mode == "CMYK" else Image.getmodebase(encoded.mode)
+        parameters["icc_profile"] = (
+            original.info.get("icc_profile") if source_space == output_space else None
+        )
+        if exif := original.info.get("exif"):
+            parameters["exif"] = exif
+    return parameters
+
+
 def process_image(
     source: Path,
     cancellation: Event,
@@ -209,7 +233,7 @@ def process_image(
     if not destination.is_dir():
         raise TaskError("找不到保存文件夹，请重新选择。")
 
-    original, source_format = _read_image(source, cancellation)
+    original, source_format, _ = _read_image(source, cancellation)
     original_size = original.size
     if isinstance(options, ConvertOptions):
         size = original_size
@@ -228,20 +252,7 @@ def process_image(
         raise TaskCancelled
 
     encoded = _output_image(_resize(original, size), format, background)
-    parameters = {}
-    if format.supports_quality:
-        parameters["quality"] = quality
-    if format != ImageFormat.BMP:
-        source_space = (
-            original.mode if original.mode == "CMYK" else Image.getmodebase(original.mode)
-        )
-        output_space = encoded.mode if encoded.mode == "CMYK" else Image.getmodebase(encoded.mode)
-        if source_space == output_space:
-            parameters["icc_profile"] = original.info.get("icc_profile")
-        else:
-            parameters["icc_profile"] = None
-        if exif := original.info.get("exif"):
-            parameters["exif"] = exif
+    parameters = _encoding_parameters(original, encoded, format, quality)
     try:
         result = write_output(
             destination,

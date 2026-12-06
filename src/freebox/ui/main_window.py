@@ -17,9 +17,11 @@ from PySide6.QtWidgets import (
 from freebox import __version__
 from freebox.core.tool_registry import ToolInfo
 from freebox.tools.document.word_to_pdf import WORD_TOOL, find_engine
+from freebox.tools.image.compression import COMPRESS_IMAGE_TOOL
 from freebox.tools.image.processing import CONVERT_IMAGE_TOOL, RESIZE_IMAGE_TOOL
 from freebox.tools.pdf.merge import MERGE_TOOL
 from freebox.tools.pdf.pages import PAGES_TOOL
+from freebox.ui.pages.compression import CompressionSettings
 from freebox.ui.pages.image import ConvertSettings, ImagePage, ResizeSettings
 from freebox.ui.pages.merge import MergePage
 from freebox.ui.pages.pdf_pages import PdfPagesPage
@@ -39,12 +41,14 @@ class MainWindow(QMainWindow):
         self.pdf_pages_page = PdfPagesPage()
         self.image_convert_page = ImagePage(CONVERT_IMAGE_TOOL, ConvertSettings())
         self.image_resize_page = ImagePage(RESIZE_IMAGE_TOOL, ResizeSettings())
+        self.image_compress_page = ImagePage(COMPRESS_IMAGE_TOOL, CompressionSettings())
         self.tools = {
             WORD_TOOL: self.word_page,
             MERGE_TOOL: self.merge_page,
             PAGES_TOOL: self.pdf_pages_page,
             CONVERT_IMAGE_TOOL: self.image_convert_page,
             RESIZE_IMAGE_TOOL: self.image_resize_page,
+            COMPRESS_IMAGE_TOOL: self.image_compress_page,
         }
         self.cards: dict[ToolInfo, QFrame] = {}
 

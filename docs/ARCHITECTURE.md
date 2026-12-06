@@ -21,7 +21,8 @@ FreeBox 采用本地桌面单体。首轮验证 Windows x64，使用 Python 3.12
 - `tools/document/word_to_pdf.py` 检查输入，运行转换组件，验证输出。文件处理不依赖界面。
 - `tools/pdf/source.py` 负责 PDF 读取检查。合并按文件顺序复制页面，拆分和提取按页码选择复制页面。 [pypdf 的页面复制说明](https://pypdf.readthedocs.io/en/stable/user/merging-pdfs.html)
 - PDF 提取沿用单文件的保存逻辑。拆分先写齐一组文件，再把整组移到新文件夹，取消或写入失败时清理途中产生的文件。
-- `tools/image/processing.py` 根据图片内容识别格式，应用图片的显示方向，处理透明区域，并复用单文件安全保存。两个图片工具通过同一后台批处理，每次只处理一张，单个文件失败后继续处理。 [Pillow 格式说明](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html) · [Pillow 方向调整说明](https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose)
+- `tools/image/processing.py` 根据图片内容识别格式，应用图片的显示方向，处理透明区域，并复用单文件安全保存。图片工具共用后台批处理，每次只处理一张，单个文件失败后继续处理。 [Pillow 格式说明](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html) · [Pillow 方向调整说明](https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose)
+- `tools/image/compression.py` 复用图片读取和编码设置。目标模式先尝试在原尺寸下选择质量，允许后才等比缩小。以实际编码字节数验收，只有文件体积减小且满足所选目标时才保存。
 - `core/tool_registry.py` 定义工具元数据。主窗口用工具元数据和页面的映射生成首页工具入口与搜索。
 - `core/task_manager.py` 在后台执行批量导入和转换，以及需要多个输入的合并。界面显示实际状态，合并可在读入文件之间取消，保存前再次检查取消。
 - `core/output.py` 将已完成的文件放入用户选定目录。在同目录暂存后一次发布，遇到同名时保留原文件并追加编号。
