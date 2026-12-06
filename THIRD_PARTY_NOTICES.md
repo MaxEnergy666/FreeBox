@@ -1,20 +1,25 @@
 # 第三方组件声明
 
-FreeBox 源码使用 MIT。下表记录当前 Windows 预览包的主要第三方组件及对应上游。构建时复制 Python、Qt for Python、olefile、pypdf 和 Pillow 的许可证文件，并保留 LibreOffice 组件目录所带的 `license.txt`、`LICENSE.html`、`NOTICE` 和版权声明。
+FreeBox 源码使用 MIT。下表记录 Windows 包内的第三方组件。打包时将声明和许可证放入 `licenses`，并保留 LibreOffice 目录原有的 `license.txt`、`LICENSE.html`、`NOTICE` 和扩展组件的声明。
 
 | 组件 | 使用的许可及对应源码 |
 |---|---|
-| CPython 3.12 | Python Software Foundation 许可证。[源码与许可证](https://www.python.org/downloads/source/) |
-| PySide6 Essentials / Shiboken6 6.12.1 | 按 LGPLv3 使用，Qt 及其第三方部分的条款以对应源代码和声明为准。[Qt for Python 许可证](https://doc.qt.io/qtforpython-6/licenses.html) · [Qt 6.12.1 源码](https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/) · [PySide 源码](https://code.qt.io/cgit/pyside/pyside-setup.git/tag/?h=v6.12.1) |
+| CPython 3.12.10 | Python Software Foundation 许可证。单独提供随包 OpenSSL 3.0.16、zlib 1.3.1 和 XZ Utils 5.2.5 的条款。bzip2 与 libffi 的声明见 Python 许可证文件。 [Python 源码](https://www.python.org/downloads/release/python-31210/) · [OpenSSL 源码](https://github.com/openssl/openssl/tree/openssl-3.0.16) · [Python 所用源码版本](https://github.com/python/cpython/blob/v3.12.10/PCbuild/get_externals.bat) |
+| Qt、PySide6 Essentials 和 Shiboken6 6.12.1 | 按 LGPLv3 使用。包内含 Qt Core、Gui、Widgets、Network、SVG 和 Windows 平台、图片格式、网络等插件。Qt 及绑定的第三方声明在 `licenses/Qt`。 [Qt 许可证](https://doc.qt.io/qt-6.12/licensing.html) · [Qt 源码](https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/) · [PySide 和 Shiboken 源码](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/) |
+| Mesa llvmpipe 11.2.2 和 LLVM 3.6 系列 | Qt 随附的 Windows 软件绘图组件 `opengl32sw.dll`。随包提供 Mesa 及 LLVM 的声明。 [Qt 的组件说明](https://wiki.qt.io/MesaLlvmpipe) · [Mesa 源码](https://archive.mesa3d.org/older-versions/11.x/11.2.2/) · [LLVM 源码](https://releases.llvm.org/download.html#3.6.2) |
 | pypdf 7.2.0 | BSD-3-Clause。[源码](https://github.com/py-pdf/pypdf/tree/7.2.0) |
 | Pillow 13.0.0 | MIT-CMU。Windows 安装包保留对应 Pillow 文件中的许可证全文，包括 libjpeg-turbo、libwebp、zlib-ng、FreeType 等随附组件的声明。[源码](https://github.com/python-pillow/Pillow/tree/13.0.0) · [预编译包](https://pypi.org/project/pillow/13.0.0/#files) |
 | olefile 0.47 | BSD-style，原始版权和条款随包保留。[源码和许可证](https://github.com/decalage2/olefile/tree/v0.47) |
-| LibreOffice 26.8.3.1（Windows x64） | MPL 2.0 及随包列出的第三方条款。办公组件以独立可执行程序运行。[项目许可证](https://www.libreoffice.org/licenses/) · [对应源码目录](https://download.documentfoundation.org/libreoffice/src/26.8.3/) |
-| Microsoft Visual C++ 运行库 | 本机预览使用官方 MSI 所带的 x64 文件。公开分发前核对适用的再分发许可。[微软分发说明](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170) |
+| LibreOffice 26.8.3.1（Windows x64） | MPL 2.0 及随包列出的第三方条款。办公组件独立运行，随其保留 OpenSymbol 字体、词典和版权声明。 [项目许可证](https://www.libreoffice.org/licenses/) · [对应源码目录](https://download.documentfoundation.org/libreoffice/src/26.8.3/) |
+| Microsoft Visual C++ 和 Universal CRT 运行库 | 随 CPython、Qt 和 LibreOffice 提供的 x64 文件。分发者须用当前产物清单核对 Visual Studio 许可及允许分发的文件。 [微软分发说明](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170) · [Visual Studio 2022 分发清单](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) |
 | PyInstaller 6.22.3 | GPL 及应用打包例外。[上游条款](https://pyinstaller.org/en/stable/license.html) |
 
 lessmsi 为构建工具，使用 MIT。[源码和许可证](https://github.com/activescott/lessmsi/tree/v2.12.9)
 
 安装包使用 Inno Setup 7.1.1 生成。本轮用上游编译器的非商业模式构建开源预览包。[Inno Setup 发行版](https://github.com/jrsoftware/issrc/releases/tag/is-7_1_1) · [源码许可证](https://github.com/jrsoftware/issrc/blob/is-7_1_1/license.txt)
 
-公开发布前按实物清点 Qt 动态库与插件、Pillow 所带组件、微软运行库、办公组件及所带字体。保存与每次发行对应的源码副本或可持续获取路径，以及适用的声明和许可证全文。核对 Qt 动态库的替换方式和微软运行库的分发条件。
+## 获取源码和替换 Qt
+
+正式发行时随包提供由项目维护的对应源码下载入口。当前对应 Qt 的 `qtbase`、`qtsvg`、`qtimageformats`，PySide 的 `pyside-setup`，以及 LibreOffice 的主体、词典、帮助和翻译源码归档。上游链接也供核对版本。 [Qt 开源分发要求](https://www.qt.io/development/open-source-lgpl-obligations) · [MPL 2.0 第 3 节](https://www.mozilla.org/en-US/MPL/2.0/#distribution-of-executable-form)
+
+便携版解压后，可在应用关闭时替换 `_internal/PySide6` 和 `_internal/shiboken6` 下的兼容库与插件。安装版可备份应用目录后使用同样的方式替换。保留对应的文件名、目录层次、x64 架构和二进制接口。用户可为调试对 LGPL 组件的修改而检查这部分程序。

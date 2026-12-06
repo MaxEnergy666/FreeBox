@@ -17,8 +17,10 @@ from prepare_libreoffice import ROOT, RUNTIME, sha256, verify_runtime
 def copy_notices(bundle: Path) -> None:
     for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
         shutil.copy2(ROOT / name, bundle / name)
+    license_sources = ROOT / "packaging" / "licenses"
     notices = bundle / "licenses"
-    shutil.copytree(ROOT / "packaging" / "licenses", notices / "Qt")
+    shutil.copytree(license_sources, notices / "Qt", ignore=shutil.ignore_patterns("Python"))
+    shutil.copytree(license_sources / "Python", notices / "Python")
     shutil.copy2(Path(sys.base_prefix) / "LICENSE.txt", notices / "Python-LICENSE.txt")
     for package in ("PySide6-Essentials", "shiboken6", "pypdf", "olefile", "Pillow"):
         info = distribution(package)

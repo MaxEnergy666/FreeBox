@@ -32,7 +32,7 @@ FreeBox 采用本地桌面单体。首轮验证 Windows x64，使用 Python 3.12
 
 每次转换使用独立的临时目录及 LibreOffice 用户配置，避免与已经开启的办公软件共享状态。FreeBox 以参数列表启动转换，限制每个文档的转换时间，取消时停止所属转换进程。应用日志只记录错误种类、退出状态等排查信息。
 
-LibreOffice 读取专用配置，禁用宏执行、Writer 外部链接更新和自动更新。发行前需要用含链接、宏的样本和断网环境独立验证这些约束，并继续跟踪文档引擎安全更新。配置依据见 [LibreOffice 批量加载实现](https://github.com/LibreOffice/core/blob/libreoffice-26-8/desktop/source/app/dispatchwatcher.cxx)、[宏安全设置](https://github.com/LibreOffice/core/blob/libreoffice-26-8/officecfg/registry/schema/org/openoffice/Office/Common.xcs) 与 [Writer 链接设置](https://github.com/LibreOffice/core/blob/libreoffice-26-8/officecfg/registry/schema/org/openoffice/Office/Writer.xcs)。
+LibreOffice 读取专用配置，禁用宏执行、Writer 外部链接更新和自动更新。0.2.3 便携包用含宏和外链的四份样张完成断网对照验证。更新文档组件时，重跑这些样张。 [实测结果](PROGRESS.md) · [LibreOffice 批量加载](https://github.com/LibreOffice/core/blob/libreoffice-26-8/desktop/source/app/dispatchwatcher.cxx) · [宏安全设置](https://github.com/LibreOffice/core/blob/libreoffice-26-8/officecfg/registry/schema/org/openoffice/Office/Common.xcs) · [Writer 链接设置](https://github.com/LibreOffice/core/blob/libreoffice-26-8/officecfg/registry/schema/org/openoffice/Office/Writer.xcs)
 
 ## Windows 分发
 

@@ -22,6 +22,8 @@
 
 0.2.3 两种原包已在同一个干净 Windows 11 断网沙盒内集中验收七项 P0。两种包各导出 21 份可重新打开的文件，均验证了异常输入、中文空格路径、同名保护与取消。安装版为当前用户安装，卸载通过。 [集中验收记录](PROGRESS.md)
 
+Windows 11 另用普通账户复验 0.2.2 升级 0.2.3、0.2.3 全新安装和卸载，保留安装位置、桌面快捷方式选项及用户文件。含自动宏和外部链接的四份 Word 样张验证了转换默认不执行宏和不更新外部链接。测试副本触发了 Windows 的未知发布者提示。 [专项复验记录](PROGRESS.md#2026-12-06--首发前专项复验)
+
 开发机是 Windows 11 Pro 23H2 x64。用户已启用 Windows 沙盒并重启，实测沙盒为 Windows 11 Enterprise 22H2 x64。以带 `<Networking>Disable</Networking>` 的配置启动，每次只映射测试所需的合成样张和包，以及独立的验收目录。以前的逐项验收范围见[进度记录](PROGRESS.md)。
 
 ## 本机复验和构建
@@ -37,25 +39,29 @@ git log -5 --oneline
 .\.venv\Scripts\python.exe scripts/build_windows.py --installer
 ```
 
-改版本号后，先按 README 重新安装本项目，再构建。构建后的本机交付位于 `dist`，包括 `FreeBox-Setup-x64.exe`、`FreeBox-Portable-x64.zip` 和 `SHA256SUMS.txt`。0.2.3 的实际校验值如下。
+改版本号后，先按 README 重新安装本项目，再构建。构建后的本机交付位于 `dist`，包括 `FreeBox-Setup-x64.exe`、`FreeBox-Portable-x64.zip` 和 `SHA256SUMS.txt`。0.2.3 原包的实际校验值如下。
 
 | 文件 | SHA-256 |
 |---|---|
 | 安装包 | `3a5abe5ad072e58a869c76919624b3b046d65bda7cc1afe9a6b8f2bc0902ab31` |
 | 便携包 | `8cb249b33541806b9714671db31f7533606b2296399011ee14ab713fc2520050` |
 
+补齐第三方声明后的本机复验包在 `.work/release-qa/notice-build/dist/`，两个版本同为 0.2.3，原 `dist` 内容保留。两种复验包在断网 Windows 11 沙盒中打开，核对了 16 份声明和许可证，安装版卸载通过。复验包校验值在 `notice-build-verified.json` 和其自带的 `SHA256SUMS.txt`。
+
 各轮实测的包和证据保存在 `.work/sandbox-v020` 至 `.work/sandbox-v023` 的 `payload` 与验收目录内。图片压缩专项的沙盒证据在 `.work/sandbox-v023/evidence`，本机合成样张及界面检查在 `.work/第五轮 验收`。这些本机材料、安装包、用户输入和密钥不进入 Git。
 
 P0 集中验收留在 `.work/p0-v023/attempt-03/`。优先看 `verification.json`、`events.jsonl` 和两种包各自的截图和导出文件。复验可以用 `.work/p0-v023/prepare_stress.py` 和 `prepare.py` 准备样张与断网配置，给 `prepare.py` 传入新的验收目录名。沙盒完成后用 `verify.py` 和同一个目录名重新核对输出。
+
+首发前专项复验留在 `.work/release-qa/evidence/`。用 `win11-upgrade-03/upgrade-events.jsonl` 检查安装，`win11-word-01/word-verified.json` 对照 Word 输出，`win11-warning-04/screen-5.png` 查看下载标记触发的提示。对应源码归档位于 `.work/release-qa/downloads/`。
 
 图片工具复用 `src/freebox/ui/pages/image.py` 的文件列表、后台批处理和保存方式。图片压缩的处理代码在 `src/freebox/tools/image/compression.py`，压缩设置界面在 `src/freebox/ui/pages/compression.py`。对应测试为 `tests/test_image_compression.py` 与 `tests/test_compression_window.py`。
 
 ## 下一轮
 
-1. 在干净 Windows 10 x64 上断网复验两种包，补测普通账户安装、升级、卸载和设置保留。集中验收使用的是 Windows 11 沙盒默认账户。
-2. 用含宏和外部链接的 Word 样张实测。核对 Windows 下载提示和第三方分发材料，补齐路线图中的异常场景。当前安装程序与便携应用均未签名。
-3. 按 PRD 第 7、8 节推进首发准备，包括 GitHub 自动构建、下载入口和发布说明。发布前更新兼容性与已知问题。 [产品需求](PRD.md)
+1. 在干净 Windows 10 x64 上用两种原包断网复验七项工具，补齐路线图中的异常场景。
+2. 按路线图第 4 阶段验证高分屏、键盘导航，准备跨启动的应用设置并验证设置保留。0.2.3 已验证安装位置和快捷方式选项。
+3. 确认微软运行库分发许可，针对正式产物准备对应源码下载。按 PRD 第 7、8 节推进 GitHub 自动构建、下载入口及发布说明。正式包的下载提示在发布地址上线后实测。 [产品需求](PRD.md)
 
 ## 可粘贴到新对话
 
-> 请在 `D:\Desktop\FreeBox` 接续。先读 `AGENTS.md`、`docs/HANDOFF.md`、`docs/PRD.md`、`docs/ROADMAP.md` 和 `docs/PROGRESS.md`，核对工作区、Git 状态、实际可用工具和 0.2.3 的集中验收记录。按路线图补齐 Windows 10 断网、普通账户升级与卸载、设置保留及 Word 宏和外部链接的实测。保留现有文件和改动。每轮验收后更新进度，写清提交说明，推送到 `MaxEnergy666/FreeBox` 并核对远端提交。向我用中文直接汇报实际结果和待验证项。
+> 请在 `D:\Desktop\FreeBox` 接续。先读 `AGENTS.md`、`docs/HANDOFF.md`、`docs/PRD.md`、`docs/ARCHITECTURE.md`、`docs/ROADMAP.md` 和 `docs/PROGRESS.md`，核对工作区、Git 状态、实际可用工具及专项复验记录。按路线图从下一轮继续。保留现有文件和改动。每轮验收后更新进度，写清提交说明，推送到 `MaxEnergy666/FreeBox` 并核对远端提交。向我用中文直接汇报实际结果和待验证项。
