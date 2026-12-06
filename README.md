@@ -13,7 +13,7 @@
 
 两个版本都包含 Word 转 PDF、PDF 合并、PDF 拆分与提取、图片压缩、格式转换和尺寸调整，自带所需运行组件。
 
-首轮目标为 Windows 10/11 x64。实测系统、样本和正式发布前的待验收项见 [开发进度](docs/PROGRESS.md)。
+已在干净的 Windows 10 22H2 和 Windows 11 22H2 x64 环境断网验证七项工具。 [开发进度](docs/PROGRESS.md)
 
 预览安装包尚未签名。Windows 11 在模拟网络下载后显示“无法验证发布者”。 [实测记录](docs/PROGRESS.md)
 

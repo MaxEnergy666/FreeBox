@@ -24,6 +24,8 @@
 
 Windows 11 另用普通账户复验 0.2.2 升级 0.2.3、0.2.3 全新安装和卸载，保留安装位置、桌面快捷方式选项及用户文件。含自动宏和外部链接的四份 Word 样张验证了转换默认不执行宏和不更新外部链接。测试副本触发了 Windows 的未知发布者提示。 [专项复验记录](PROGRESS.md#2026-12-06--首发前专项复验)
 
+Windows 10 Enterprise 22H2 x64 在干净断网系统验收了两种 0.2.3 修复包，七项工具各跑一遍，共核对 42 份新文件和 46 页 PDF。便携包完整解压后正常启动。安装版卸载后保留了验证文件。独立测试盘验证了空间不足时的提示、清理和重试。 [Windows 10 实测](PROGRESS.md#2026-12-06--windows-10-断网集中验收)
+
 开发机是 Windows 11 Pro 23H2 x64。用户已启用 Windows 沙盒并重启，实测沙盒为 Windows 11 Enterprise 22H2 x64。以带 `<Networking>Disable</Networking>` 的配置启动，每次只映射测试所需的合成样张和包，以及独立的验收目录。以前的逐项验收范围见[进度记录](PROGRESS.md)。
 
 ## 本机复验和构建
@@ -50,6 +52,8 @@ git log -5 --oneline
 
 保存权限修复后的 0.2.3 便携包和安装包在 `.work/release-qa/storage-final-build/dist/`，校验值见 `.work/release-qa/evidence/storage-final-build-verified.json`。Windows 11 的实际操作、启动及卸载记录在 `.work/release-qa/evidence/win11-storage-final/`。
 
+Windows 10 复验记录在 `.work/release-qa/evidence/win10-22h2-resume-whpx/`，两种包的输出比对记录在 `win10-22h2-verified/`。上次中断的原测试盘与校验记录仍在 `.work/release-qa/win10/` 和 `.work/release-qa/evidence/win10-22h2/`。
+
 各轮实测的包和证据保存在 `.work/sandbox-v020` 至 `.work/sandbox-v023` 的 `payload` 与验收目录内。图片压缩专项的沙盒证据在 `.work/sandbox-v023/evidence`，本机合成样张及界面检查在 `.work/第五轮 验收`。这些本机材料、安装包、用户输入和密钥不进入 Git。
 
 P0 集中验收留在 `.work/p0-v023/attempt-03/`。优先看 `verification.json`、`events.jsonl` 和两种包各自的截图和导出文件。复验可以用 `.work/p0-v023/prepare_stress.py` 和 `prepare.py` 准备样张与断网配置，给 `prepare.py` 传入新的验收目录名。沙盒完成后用 `verify.py` 和同一个目录名重新核对输出。
@@ -60,9 +64,8 @@ P0 集中验收留在 `.work/p0-v023/attempt-03/`。优先看 `verification.json
 
 ## 下一轮
 
-1. 在干净 Windows 10 x64 上用两种修复包断网复验七项工具，实测磁盘空间不足。
-2. 按路线图第 4 阶段验证高分屏、键盘导航，准备跨启动的应用设置并验证设置保留。0.2.3 已验证安装位置和快捷方式选项。
-3. 确认微软运行库分发许可，针对正式产物准备对应源码下载。按 PRD 第 7、8 节推进 GitHub 自动构建、下载入口及发布说明。正式包的下载提示在发布地址上线后实测。 [产品需求](PRD.md)
+1. 按路线图第 4 阶段验证高分屏、键盘导航，准备跨启动的应用设置并验证设置保留。0.2.3 已验证安装位置和快捷方式选项。
+2. 确认微软运行库分发许可，针对正式产物准备对应源码下载。按 PRD 第 7、8 节推进 GitHub 自动构建、下载入口及发布说明。正式包的下载提示在发布地址上线后实测。 [产品需求](PRD.md)
 
 ## 可粘贴到新对话
 
