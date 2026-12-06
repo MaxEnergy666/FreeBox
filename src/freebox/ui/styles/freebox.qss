@@ -7,6 +7,32 @@ QFrame#Rail {
     background: #142a33;
 }
 
+QScrollArea#ToolNavigation,
+QScrollArea#ToolNavigation .QWidget {
+    background: #142a33;
+}
+
+QScrollArea#ToolNavigation QScrollBar:vertical {
+    background: #142a33;
+    width: 7px;
+}
+
+QScrollArea#ToolNavigation QScrollBar::handle:vertical {
+    background: #5f8688;
+    min-height: 22px;
+    border-radius: 3px;
+}
+
+QScrollArea#ToolNavigation QScrollBar::add-line:vertical,
+QScrollArea#ToolNavigation QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollArea#ToolNavigation QScrollBar::add-page:vertical,
+QScrollArea#ToolNavigation QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+
 QLabel#Brand {
     color: #ffffff;
     font-family: "Segoe UI";

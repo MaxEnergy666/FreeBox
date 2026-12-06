@@ -12,7 +12,7 @@ FreeBox 采用本地桌面单体。0.2.3 使用 Python 3.12、PySide6 Essentials
 | Pillow 13.0.0 | 使用本地编解码器读写 JPG、JPEG、PNG、WebP 和 BMP，按像素尺寸或比例调整图片。Windows 包携带实际使用的组件和许可证。 |
 | olefile 0.47 | 识别旧版 DOC 容器及 Word 打开密码。 |
 | qrcode 8.2 | 用纯本地编码生成二维码 PNG。界面用同一图像显示预览和导出；最大输入按 2953 字节 UTF-8 拦截，编码器溢出另给中文提示。Windows 传递依赖 colorama 的许可证随包复制。 [实测](PROGRESS.md#2026-12-06--二维码生成) |
-| openpyxl 3.1.5 | 本地读取 `.xlsx`。以 `read_only=True`、`data_only=True`、`keep_links=False` 导出已有缓存值，不执行宏、不更新外部链接；无缓存公式按空白导出并提示。CSV 用带 BOM 的 UTF-8 兼容 Excel。传递依赖 et-xmlfile 的许可证随包复制。 [实测](PROGRESS.md#2026-12-06--excel-转-csv与断网沙盒验收) |
+| openpyxl 3.1.5 | 本地读取 `.xlsx`。以 `read_only=True`、`data_only=True`、`keep_links=False` 导出已有缓存值，不执行宏、不更新外部链接；无缓存公式按空白导出并提示。CSV 用带 BOM 的 UTF-8 兼容 Excel。传递依赖 et-xmlfile 的许可证随包复制。 [实测](PROGRESS.md#2026-12-06--excel-转-csv-与断网沙盒验收) |
 | PyInstaller 6.22.3 | 打包 Windows 独立应用目录，随包带 Python 和所需 Qt 动态库。 |
 | Inno Setup 7.1.1 | 将同一应用目录生成 Windows x64 安装包，按当前用户安装。 |
 
@@ -46,6 +46,7 @@ LibreOffice 读取专用配置，禁用宏执行、Writer 外部链接更新和�
 
 ## 首发剩余工具的接入
 
-- 新工具沿用注册与搜索，耗时处理沿用可取消的后台任务，复用已有结果保存和同名保护。批量重命名需要预览、确认与冲突检测，文件改名与普通输出保存分别处理。
+- 新工具沿用注册与搜索，耗时处理沿用可取消的后台任务，复用已有结果保存和同名保护。
+- 批量重命名在后台检查文件身份、名称规则和冲突，按确认时的预览逐项执行。使用 Windows 不覆盖目标的改名操作，保留扩展名和内容。运行时的同名冲突单项失败，停止只影响剩余文件。该工具不新增依赖。
 - 图片转文字和去背景的运行库、模型和权重尚待选型。分别核对许可证、包体积和 Windows 离线部署，首发完整包应带齐所需文件。
 - PDF 压缩和证件照裁剪的实现选型在各轮验证后记录。二维码生成与 Excel 转 CSV 已完成源码窗口和断网沙盒验收。后续新增工具先在真实文件上验证输出正确性，再纳入 Windows 打包与沙盒多场景验收。 [首发路线图](ROADMAP.md#首发接续顺序)

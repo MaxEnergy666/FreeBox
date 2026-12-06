@@ -18,6 +18,7 @@ from freebox import __version__
 from freebox.core.tool_registry import ToolInfo
 from freebox.tools.document.word_to_pdf import WORD_TOOL, find_engine
 from freebox.tools.file.excel_to_csv import EXCEL_TO_CSV_TOOL
+from freebox.tools.file.rename import RENAME_TOOL
 from freebox.tools.image.compression import COMPRESS_IMAGE_TOOL
 from freebox.tools.image.processing import CONVERT_IMAGE_TOOL, RESIZE_IMAGE_TOOL
 from freebox.tools.pdf.merge import MERGE_TOOL
@@ -29,6 +30,7 @@ from freebox.ui.pages.image import ConvertSettings, ImagePage, ResizeSettings
 from freebox.ui.pages.merge import MergePage
 from freebox.ui.pages.pdf_pages import PdfPagesPage
 from freebox.ui.pages.qrcode import QrcodePage
+from freebox.ui.pages.rename import RenamePage
 from freebox.ui.pages.word import WordPage
 from freebox.ui.widgets import button, label, picture
 
@@ -48,6 +50,7 @@ class MainWindow(QMainWindow):
         self.image_compress_page = ImagePage(COMPRESS_IMAGE_TOOL, CompressionSettings())
         self.qrcode_page = QrcodePage()
         self.excel_page = ExcelToCsvPage()
+        self.rename_page = RenamePage()
         self.tools = {
             WORD_TOOL: self.word_page,
             MERGE_TOOL: self.merge_page,
@@ -57,6 +60,7 @@ class MainWindow(QMainWindow):
             COMPRESS_IMAGE_TOOL: self.image_compress_page,
             QRCODE_TOOL: self.qrcode_page,
             EXCEL_TO_CSV_TOOL: self.excel_page,
+            RENAME_TOOL: self.rename_page,
         }
         self.cards: dict[ToolInfo, QFrame] = {}
 
@@ -78,18 +82,31 @@ class MainWindow(QMainWindow):
         logo.addWidget(label("FreeBox", "Brand"), 1)
         sidebar.addLayout(logo)
         sidebar.addSpacing(26)
+
+        self.navigation = QScrollArea(objectName="ToolNavigation")
+        self.navigation.setFrameShape(QFrame.Shape.NoFrame)
+        self.navigation.setWidgetResizable(True)
+        self.navigation.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        nav_content = QWidget()
+        nav_content.setAutoFillBackground(False)
+        nav_links = QVBoxLayout(nav_content)
+        nav_links.setContentsMargins(0, 0, 0, 0)
+        nav_links.setSpacing(9)
         self.home_link = button(self.tr("首页"), "Nav")
         self.home_link.setCheckable(True)
         self.home_link.clicked.connect(self.show_home)
-        sidebar.addWidget(self.home_link)
+        nav_links.addWidget(self.home_link)
         self.tool_links = {}
         for info in self.tools:
             link = button(self.tr(info.title), "Nav")
             link.setCheckable(True)
             link.clicked.connect(partial(self.open_tool, info))
             self.tool_links[info] = link
-            sidebar.addWidget(link)
-        sidebar.addStretch()
+            nav_links.addWidget(link)
+        nav_links.addStretch()
+        self.navigation.setWidget(nav_content)
+        self.navigation.viewport().setAutoFillBackground(False)
+        sidebar.addWidget(self.navigation, 1)
         github = button(self.tr("GitHub 项目"), "Nav")
         github.clicked.connect(self.open_project)
         sidebar.addWidget(github)
@@ -136,7 +153,7 @@ class MainWindow(QMainWindow):
         intro_layout.setContentsMargins(24, 21, 24, 24)
         intro_layout.setSpacing(10)
         intro_layout.addWidget(label(self.tr("个人效率工具箱"), "PageTitle"))
-        intro_layout.addWidget(label(self.tr("文档在本机处理，原文件会保留。"), "Muted"))
+        intro_layout.addWidget(label(self.tr("文件在本机处理，无需上传。"), "Muted"))
         self.search = QLineEdit()
         self.search.setObjectName("ToolSearch")
         self.search.setAccessibleName(self.tr("搜索工具"))
@@ -198,6 +215,7 @@ class MainWindow(QMainWindow):
         self.home_link.setChecked(True)
         for link in self.tool_links.values():
             link.setChecked(False)
+        self.navigation.ensureWidgetVisible(self.home_link, 0, 0)
 
     def open_tool(self, info: ToolInfo) -> None:
         page = self.tools[info]
@@ -209,6 +227,7 @@ class MainWindow(QMainWindow):
         self.home_link.setChecked(False)
         for tool, link in self.tool_links.items():
             link.setChecked(tool == info)
+        self.navigation.ensureWidgetVisible(self.tool_links[info], 0, 0)
 
     def open_project(self) -> None:
         QDesktopServices.openUrl(QUrl("https://github.com/MaxEnergy666/FreeBox"))
