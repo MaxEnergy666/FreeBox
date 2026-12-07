@@ -9,3 +9,4 @@ class ToolInfo:
     description: str
     formats: tuple[str, ...]
     icon: str = "document"
+    aliases: tuple[str, ...] = ()

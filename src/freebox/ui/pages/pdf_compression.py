@@ -23,6 +23,7 @@ from freebox.tools.pdf.compression import (
     compress_pdf,
 )
 from freebox.tools.pdf.source import PdfInfo, inspect_pdf
+from freebox.ui.preferences import preferred_output
 from freebox.ui.widgets import DropArea, button, label, picture
 
 
@@ -179,7 +180,9 @@ class PdfCompressionPage(QWidget):
         self.summary.setText(self.tr("选好压缩程度后即可开始。"))
 
     def choose_output(self) -> None:
-        directory = self.destination or (self.source.parent if self.source else Path.home())
+        directory = self.destination or preferred_output(
+            self, self.source.parent if self.source else Path.home()
+        )
         chosen = QFileDialog.getExistingDirectory(self, self.tr("选择保存文件夹"), str(directory))
         if chosen:
             self.destination = Path(chosen)
@@ -205,7 +208,7 @@ class PdfCompressionPage(QWidget):
     def start_processing(self) -> None:
         if self.task is not None or self.source is None or self.info is None:
             return
-        destination = self.destination or self.source.parent
+        destination = self.destination or preferred_output(self, self.source.parent)
         self.result = None
         self.metrics.clear()
         self.summary.setText(self.tr("正在准备压缩…"))
@@ -268,7 +271,9 @@ class PdfCompressionPage(QWidget):
 
     def refresh_controls(self) -> None:
         active = self.task is not None
-        directory = self.destination or (self.source.parent if self.source else None)
+        directory = self.destination or preferred_output(
+            self, self.source.parent if self.source else None
+        )
         location = str(directory) if directory is not None else ""
         self.output_location.setText(location)
         self.output_location.setCursorPosition(0)

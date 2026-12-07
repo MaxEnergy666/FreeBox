@@ -24,6 +24,7 @@ from freebox.tools.file.excel_to_csv import (
     convert_sheet,
     inspect_workbook,
 )
+from freebox.ui.preferences import preferred_output
 from freebox.ui.widgets import button, label, picture
 
 
@@ -156,7 +157,7 @@ class ExcelToCsvPage(QWidget):
     def add_file(self, path: Path) -> None:
         self.source = path.absolute()
         self.info = None
-        self.destination = self.source.parent
+        self.destination = None
         self.results = []
         self.sheets.clear()
         self.results_list.clear()
@@ -201,7 +202,9 @@ class ExcelToCsvPage(QWidget):
     def choose_output(self) -> None:
         if self.task is not None:
             return
-        default = self.destination or self.source.parent if self.source else Path.home() / "Desktop"
+        default = self.destination or preferred_output(
+            self, self.source.parent if self.source else Path.home() / "Desktop"
+        )
         chosen = QFileDialog.getExistingDirectory(self, self.tr("选择保存文件夹"), str(default))
         if chosen:
             self.destination = Path(chosen)
@@ -223,7 +226,7 @@ class ExcelToCsvPage(QWidget):
         if not selected:
             self.summary.setText(self.tr("请至少选择一张工作表。"))
             return
-        destination = self.destination or self.source.parent
+        destination = self.destination or preferred_output(self, self.source.parent)
         source, info = self.source, self.info
 
         def convert(sheet: str, cancellation: Event) -> CsvResult:
@@ -295,8 +298,8 @@ class ExcelToCsvPage(QWidget):
 
     def refresh_controls(self) -> None:
         active = self.task is not None
-        directory = self.destination or (
-            self.source.parent if self.source else Path.home() / "Desktop"
+        directory = self.destination or preferred_output(
+            self, self.source.parent if self.source else Path.home() / "Desktop"
         )
         self.output_location.setText(str(directory))
         self.output_location.setToolTip(str(directory))

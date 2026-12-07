@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
 from freebox.core.task_manager import BatchTask, OperationTask, ProgressCallback, TaskResult
 from freebox.tools.pdf.merge import MERGE_TOOL, MergeResult, merge_pdfs
 from freebox.tools.pdf.source import PdfInfo, inspect_pdf
+from freebox.ui.preferences import preferred_output
 from freebox.ui.widgets import DropArea, button, label, picture
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
@@ -223,8 +224,8 @@ class MergePage(QWidget):
             self.refresh_selection()
 
     def choose_output(self) -> None:
-        directory = self.destination or (
-            self.ordered_sources()[0].parent if self.items else Path.home()
+        directory = self.destination or preferred_output(
+            self, self.ordered_sources()[0].parent if self.items else Path.home()
         )
         selected, _ = QFileDialog.getSaveFileName(
             self,
@@ -237,8 +238,7 @@ class MergePage(QWidget):
             path = Path(selected)
             self.destination = path.parent
             self.filename.setText(path.name)
-            self.destination_hint.setText(str(path.parent))
-            self.destination_hint.setToolTip(str(path.parent))
+            self.refresh_controls()
 
     def ordered_sources(self) -> tuple[Path, ...]:
         return tuple(
@@ -255,7 +255,7 @@ class MergePage(QWidget):
         if not filename.lower().endswith(".pdf"):
             filename += ".pdf"
         sources = self.ordered_sources()
-        destination = self.destination or sources[0].parent
+        destination = self.destination or preferred_output(self, sources[0].parent)
 
         def merge(cancellation: Event, report_progress: ProgressCallback) -> MergeResult:
             return merge_pdfs(sources, destination, filename, cancellation, report_progress)
@@ -306,6 +306,10 @@ class MergePage(QWidget):
             self.summary.setText(self.tr("请至少添加两个 PDF 文件"))
 
     def refresh_controls(self) -> None:
+        folder = self.destination or preferred_output(self)
+        path = str(folder) if folder is not None else ""
+        self.destination_hint.setText(path or self.tr("保存到列表中第一个文件所在的文件夹"))
+        self.destination_hint.setToolTip(path)
         active = self.task is not None
         self.drop.setEnabled(not active)
         self.files.setDragEnabled(not active)

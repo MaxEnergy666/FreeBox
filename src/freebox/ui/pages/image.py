@@ -37,6 +37,7 @@ from freebox.tools.image.processing import (
     process_image,
 )
 from freebox.ui.pages.compression import KILOBYTE, MEGABYTE, CompressionSettings
+from freebox.ui.preferences import preferred_output
 from freebox.ui.widgets import DropArea, button, label, picture
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
@@ -411,17 +412,15 @@ class ImagePage(QWidget):
 
     def choose_output(self) -> None:
         first = next(iter(self.items), None)
-        directory = self.destination or (first.parent if first else Path.home())
+        directory = self.destination or preferred_output(
+            self, first.parent if first else Path.home()
+        )
         chosen = QFileDialog.getExistingDirectory(self, self.tr("选择保存文件夹"), str(directory))
         if chosen:
             self.set_output(Path(chosen))
 
     def set_output(self, destination: Path | None) -> None:
         self.destination = destination
-        path = str(destination) if destination is not None else ""
-        self.folder_text.setText(path or self.tr("原图片所在文件夹"))
-        self.folder_text.setToolTip(path)
-        self.folder_text.setCursorPosition(0)
         self.refresh_controls()
 
     def start_processing(self) -> None:
@@ -439,10 +438,11 @@ class ImagePage(QWidget):
                 row.setText(column, "")
                 row.setToolTip(column, "")
             self.set_status(row, self.tr("等待处理"), "#50656c")
+        destination = self.destination or preferred_output(self)
         if isinstance(options, CompressionOptions):
-            process = partial(compress_image, options=options, output_dir=self.destination)
+            process = partial(compress_image, options=options, output_dir=destination)
         else:
-            process = partial(process_image, options=options, output_dir=self.destination)
+            process = partial(process_image, options=options, output_dir=destination)
         self.task = BatchTask(tuple(self.items), process, self)
         self.task.file_started.connect(self.show_current_file)
         self.task.file_finished.connect(self.show_result)
@@ -537,6 +537,11 @@ class ImagePage(QWidget):
             self.summary.setText(self.tr("等待处理") if self.items else self.tr("等待添加图片"))
 
     def refresh_controls(self) -> None:
+        directory = self.destination or preferred_output(self)
+        path = str(directory) if directory is not None else ""
+        self.folder_text.setText(path or self.tr("原图片所在文件夹"))
+        self.folder_text.setToolTip(path)
+        self.folder_text.setCursorPosition(0)
         active = self.task is not None
         self.drop.setEnabled(not active)
         self.settings.setEnabled(not active)

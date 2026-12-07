@@ -4,24 +4,31 @@
 
 **Simple, Free, Private.** 免费、开源的本地个人效率工具箱。
 
-![FreeBox 0.2.3 最新预览的首页，通过搜索找到图片去背景](docs/images/v0.2.3-home-background.png)
+![FreeBox 0.2.3 当前首页，左侧有工具导航和设置，右侧可搜索并打开工具](docs/images/v0.2.3-release-home.png)
 
 ## 获取 Windows 预览版
 
-当前开发预览为 **0.2.3**，首个正式版正在开发。现阶段可在本机生成预览包，从 `dist` 选择安装版或便携版。新预览加入了图片去背景。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
+当前开发预览为 **0.2.3**，首个正式版正在开发。现阶段可在本机生成预览包，从 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
 
 - **FreeBox-Setup-x64.exe**。双击后按提示安装。支持选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
 - **FreeBox-Portable-x64.zip**。完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
 
 从当前源码生成的两个版本均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、PDF 压缩、图片压缩、图片格式转换、尺寸调整、证件照裁剪、图片转文字、图片去背景、二维码生成、Excel 转 CSV 和批量重命名，自带所需运行组件。文件在本机处理，无需登录。转换和导出保留原件，批量重命名经确认后修改原文件的名称。
 
-早期预览包已在干净的 Windows 10 和 Windows 11 22H2 x64 环境断网验证七项操作。Windows 11 后续复验覆盖二维码生成、Excel 转 CSV、批量重命名、PDF 压缩、证件照裁剪、图片转文字和图片去背景。 [开发进度](docs/PROGRESS.md)
+最新候选包已在 Windows 11 22H2 x64 断网验证设置保留、缩放时的键盘导出，以及普通账户下的安装、升级和卸载。Windows 10 和全部首发工具的进度见集中验收记录。 [首发前实测](docs/PROGRESS.md#2026-12-07--首发前集中验收)
 
 预览安装包尚未签名。Windows 11 在模拟网络下载后显示“无法验证发布者”。 [实测记录](docs/PROGRESS.md)
 
 ## 首发计划
 
-首页原型中的 11 张首发工具卡片均已实现，图片格式转换和尺寸调整也随首发提供。正式上线前安排系统兼容性及完整首发验收。音频转文字等功能在之后迭代。 [首发范围](docs/PRD.md#30-首发范围) · [路线图](docs/ROADMAP.md)
+首页原型中的 11 张首发工具卡片均已实现，图片格式转换和尺寸调整也随首发提供。当前处于正式上线前的系统兼容性与整包验收阶段。音频转文字等功能在首发后迭代。 [首发范围](docs/PRD.md#30-首发范围) · [路线图](docs/ROADMAP.md)
+
+## 设置与键盘操作
+
+- 在左侧打开 **设置**，选择 **默认保存位置**。关闭后重新打开，软件会记住这个文件夹。导出时仍可以为本次任务另选位置。
+- 按 **Ctrl+F** 搜索工具，按 **Enter** 打开第一项匹配结果。按 **Tab** 移到下一个输入框或按钮，按 **空格** 操作有焦点的按钮。
+
+![FreeBox 当前设置页，已记住用户选中的默认保存文件夹](docs/images/v0.2.3-release-settings.png)
 
 ## 图片去背景
 
@@ -31,7 +38,7 @@
 
 安装版和便携版自带所需组件，首次使用也可断网。建议选主体清楚、和背景容易区分的照片，保存前先检查轮廓。
 
-![图片去背景实测窗口，左右对照原图与透明背景的咖啡杯](docs/images/v0.2.3-background-removal.png)
+![图片去背景实测窗口，左右对照原图与透明背景的咖啡杯](docs/images/v0.2.3-release-background.png)
 
 咖啡杯样张由 Rachel Michetti 提供，采用 CC0。 [样张来源](https://scikit-image.org/docs/0.26.x/api/skimage.data.html#skimage.data.coffee)
 
@@ -43,7 +50,7 @@
 
 识别期间可以取消。安装版和便携版自带识别组件和语言文件，首次使用也无需联网。清晰、正向的印刷文字更容易识别，保存前可先核对结果。
 
-![图片转文字实测窗口，按原顺序显示三行中英文](docs/images/v0.2.3-image-ocr.png)
+![图片转文字实测窗口，按原顺序显示三行中英文](docs/images/v0.2.3-release-ocr.png)
 
 ## 证件照裁剪
 
@@ -93,7 +100,7 @@
 
 原图和已有结果会保留。压缩结果默认保存在原图旁边，也可选择其他保存位置。
 
-[查看 0.2.3 的图片压缩实测界面](docs/images/v0.2.3-image-compression.png)
+[查看 0.2.3 的图片压缩实测界面](docs/images/v0.2.3-release-image-compression.png)
 
 ## 图片格式转换和尺寸调整
 
@@ -110,7 +117,7 @@
 
 默认保存到列表中第一份 PDF 所在的文件夹。同名输出会追加编号。遇到损坏或有打开密码的文件，选中条目可查看原因。
 
-![FreeBox 0.2.3 PDF 合并实测界面，合并两份文件后输出三页](docs/images/v0.2.3-pdf-merge.png)
+![FreeBox 0.2.3 PDF 合并实测界面，合并两份文件后输出三页](docs/images/v0.2.3-release-pdf-merge.png)
 
 ## PDF 拆分与提取
 
@@ -129,7 +136,7 @@
 
 原 Word 文件会保留。已有同名 PDF 时会自动追加编号。转换时关闭宏和外部链接更新。只通过外部链接引用、且文件中没有缓存的图片可能无法显示。复杂排版遇到缺失字体时，转换后可能略有差异。
 
-[查看 0.2.3 的 Word 转 PDF 实测界面](docs/images/v0.2.3-word-to-pdf.png)
+[查看 0.2.3 的 Word 转 PDF 实测界面](docs/images/v0.2.3-release-word-to-pdf.png)
 
 ## 从源码开发
 

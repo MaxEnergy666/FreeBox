@@ -16,6 +16,7 @@ from freebox.core.errors import TaskError
 from freebox.core.task_manager import OperationTask, TaskResult
 from freebox.tools.image.ocr import OCR_TOOL, recognize_text, save_text
 from freebox.tools.image.processing import IMAGE_SUFFIXES
+from freebox.ui.preferences import preferred_output
 from freebox.ui.widgets import DropArea, button, label, picture
 
 
@@ -67,6 +68,7 @@ class OcrPage(QWidget):
         result_row.addWidget(self.save)
         layout.addLayout(result_row)
         self.result = QPlainTextEdit()
+        self.result.setTabChangesFocus(True)
         self.result.setAccessibleName(self.tr("识别结果"))
         self.result.setReadOnly(True)
         self.result.setTextInteractionFlags(
@@ -175,7 +177,8 @@ class OcrPage(QWidget):
         text = self.result.toPlainText()
         if self.source is None or not text:
             return
-        default = self.source.with_name(f"{self.source.stem} - 识别文字.txt")
+        directory = preferred_output(self, self.source.parent)
+        default = directory / f"{self.source.stem} - 识别文字.txt"
         chosen, _ = QFileDialog.getSaveFileName(
             self,
             self.tr("保存识别文字"),

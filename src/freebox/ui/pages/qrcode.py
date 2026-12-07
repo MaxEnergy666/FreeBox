@@ -22,6 +22,7 @@ from freebox.tools.text.qrcode import (
     create_qrcode,
     generate_qrcode,
 )
+from freebox.ui.preferences import preferred_output
 from freebox.ui.widgets import button, label, picture
 
 
@@ -54,6 +55,7 @@ class QrcodePage(QWidget):
         form.addWidget(label(self.tr("内容"), "SectionTitle"))
         self.content = QPlainTextEdit()
         self.content.setAccessibleName(self.tr("二维码内容"))
+        self.content.setTabChangesFocus(True)
         self.content.setPlaceholderText(self.tr("输入文字或网址"))
         self.content.setMinimumHeight(108)
         self.content.textChanged.connect(self.clear_result)
@@ -62,7 +64,7 @@ class QrcodePage(QWidget):
         self.filename.setAccessibleName(self.tr("文件名"))
         self.filename.textChanged.connect(self.clear_result)
         form.addWidget(self.filename)
-        form.addWidget(label(self.tr("默认保存为桌面，可更换文件夹。"), "Muted"))
+        form.addWidget(label(self.tr("可在设置中指定默认保存位置。"), "Muted"))
         content.addLayout(form, 1)
 
         preview_panel = QFrame(objectName="Panel")
@@ -146,7 +148,7 @@ class QrcodePage(QWidget):
         self.preview_hint.setText(self.tr("预览 · {} × {} 像素").format(image.width, image.height))
 
     def choose_output(self) -> None:
-        directory = self.destination or Path.home() / "Desktop"
+        directory = self.destination or preferred_output(self, Path.home() / "Desktop")
         chosen = QFileDialog.getExistingDirectory(self, self.tr("选择保存文件夹"), str(directory))
         if chosen:
             self.destination = Path(chosen)
@@ -161,7 +163,7 @@ class QrcodePage(QWidget):
                 self.summary.setText(self.tr("请先输入要生成二维码的文字或网址。"))
                 return
             filename = self.filename.text().strip() or "二维码.png"
-            destination = self.destination or Path.home() / "Desktop"
+            destination = self.destination or preferred_output(self, Path.home() / "Desktop")
             if not destination.is_dir():
                 self.summary.setText(self.tr("找不到保存文件夹，请重新选择。"))
                 return
@@ -231,7 +233,7 @@ class QrcodePage(QWidget):
 
     def refresh_controls(self) -> None:
         active = self.task is not None
-        directory = self.destination or (Path.home() / "Desktop")
+        directory = self.destination or preferred_output(self, Path.home() / "Desktop")
         self.output_location.setText(str(directory))
         self.output_location.setToolTip(str(directory))
         self.content.setEnabled(not active)

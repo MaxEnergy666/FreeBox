@@ -19,6 +19,7 @@ OCR_TOOL = ToolInfo(
     description="离线识别图片中的简体中文和英文印刷文字。",
     formats=(*IMAGE_SUFFIXES, "OCR"),
     icon="image",
+    aliases=("识字", "提取文字", "文字识别"),
 )
 TIME_LIMIT_SECONDS = 120
 

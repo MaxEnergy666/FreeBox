@@ -39,7 +39,7 @@ def test_pdf_compression_can_be_opened_from_search_and_saved(tmp_path, monkeypat
         entry = window.cards[PDF_COMPRESS_TOOL].findChild(QPushButton)
         assert entry.isVisible()
         QTest.mouseClick(entry, click)
-        assert window.stack.currentWidget() is page
+        assert page.isVisible()
         QTest.mouseClick(page.choose, click)
         wait_for_task(app, page)
         assert "2 页" in page.source_details.text()

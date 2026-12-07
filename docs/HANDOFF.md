@@ -13,7 +13,7 @@
 
 ## 已有功能与验收
 
-当前版本为开发预览 `0.2.3`。首页原型确定的 11 张首发工具卡片均已实现，PDF 拆分与提取共用一个入口。已实现的图片格式转换和尺寸调整随首发保留。下一阶段是首发前的设置与完整验收。音频转文字安排在首发后。 [首发范围](PRD.md#30-首发范围) · [路线图](ROADMAP.md)
+当前版本为开发预览 `0.2.3`，已进入首发前集中验收。首页原型中的 11 张首发工具卡片均已实现，PDF 拆分与提取共用一个入口。图片格式转换和尺寸调整继续随首发提供。最新候选包加入默认保存位置、键盘搜索和缩放下的滚动。音频转文字安排在首发后。 [首发范围](PRD.md#30-首发范围) · [首发前实测](PROGRESS.md#2026-12-07--首发前集中验收)
 
 | 版本 | 已实现和实测 |
 |---|---|
@@ -100,19 +100,22 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 图片转文字轮的验收汇总在 `.work/ocr/verification.json`。便携包 SHA-256 为 `0a0d7c8a4ba4578c1a5e3a67813cb889667cc9788f8fdca667475acd18e859ed`，安装包为 `13879d090dca1dbcaff8a9f42ea2e087b8a53495baa2128e244eefe6c3a82feb`。对应截图、日志与文本分别保留在 `.work/ocr/attempt-portable-final/` 和 `.work/ocr/attempt-installed-final/`。
 
-图片去背景的处理逻辑在 `src/freebox/tools/image/background.py`，界面在 `src/freebox/ui/pages/background.py`。模型由 `scripts/prepare_background_model.py` 准备，保存在 `.work/BiRefNet/`。最新预览位于 `.work/background/final-build/dist/`，可在其中的 `FreeBox` 文件夹打开 `FreeBox.exe`。 [图片去背景专项](PROGRESS.md#2026-12-07--图片去背景与断网沙盒验收)
+图片去背景的处理逻辑在 `src/freebox/tools/image/background.py`，界面在 `src/freebox/ui/pages/background.py`。模型由 `scripts/prepare_background_model.py` 准备，保存在 `.work/BiRefNet/`。图片去背景专项预览保留在 `.work/background/final-build/dist/`。 [图片去背景专项](PROGRESS.md#2026-12-07--图片去背景与断网沙盒验收)
 
 图片去背景验收汇总在 `.work/background/final-verification.json`。最终便携包 SHA-256 为 `7e4e554e37c0ccf0dddf194e57045e8b42c9e388788ec779dc4e4ea28152fee8`，安装包为 `7e11069de0c8c898313baf0f3175bb6c8ca0f28f92e11c35f722f3ac3846bcd8`。窗口截图、日志和 PNG 分别存放在 `attempt-birefnet-portable/`、`attempt-birefnet-installed-active/`。较早的对照和重试记录一并保留。
 
+首发前集中验收的最新预览位于 `.work/first-release/final-candidate/dist/`。可运行其中的 `FreeBox/FreeBox.exe`，也可使用同目录的安装包或完整解压便携包。校验值见同目录的 `SHA256SUMS.txt`。 [首发前实测](PROGRESS.md#2026-12-07--首发前集中验收)
+
+本机可用 `.work/first-release/candidate-verification.json` 核对构建产物。应用缩放和设置证据在 `win11-dpi-final/`，普通账户安装、升级和卸载在 `win11-standard-final/`。早期运行目录保留原始失败现场，具体复验状态见进度记录。
+
 ## 文档一致性检查
 
-2026-12-06 复核了 `AGENTS.md`、`README.md`、`docs/PRD.md`、`docs/ROADMAP.md`、`docs/PROGRESS.md`、`docs/ARCHITECTURE.md`、`THIRD_PARTY_NOTICES.md` 与本文。相对 Markdown 链接已核对，修正了此前 Excel 验收章节的链接。上轮 `dist` 包和本机验收记录均保留。接续时核对工作区与远端 `main`。
+2026-12-07 复核仓库跟踪的 Markdown 文档和 README 配图。验收进度集中写入进度记录和路线图，构建入口及复验目录写入本交接。旧包、旧截图和本机验收材料保留。接续时核对工作区与远端 `main`。
 
 ## 下一轮
 
-1. 补齐设置并验证重开保留，补测高分屏和主要流程的键盘操作。 [首发接续顺序](ROADMAP.md#首发接续顺序)
-2. 用最新完整包集中验收 Windows 10、Windows 11、普通账户安装、升级和卸载，复查全部首发工具和两个模型在干净系统的断网首用。
-3. 确认微软运行库分发许可，准备对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。 [产品需求](PRD.md)
+1. 从[集中验收记录](PROGRESS.md#2026-12-07--首发前集中验收)核对 Windows 10 和 Windows 11 候选包未完成的断网用例。Windows 11 普通账户安装、升级和卸载，应用缩放及键盘导出已有记录。
+2. 确认微软运行库分发许可，准备对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。 [产品需求](PRD.md)
 
 ## 可粘贴给 CodeBuddy
 
@@ -121,5 +124,5 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 当前是 0.2.3 开发预览。PRD 3.0 中的 11 张首发卡片已实现，图片格式转换和尺寸调整继续提供。音频转文字放在首发后。
 
-下一步按路线图完成设置保留、高分屏和键盘操作，随后用最新完整包集中验收 Windows 10、Windows 11 和普通账户安装，验证全部首发工具、断网首用、升级与卸载。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
+先查看进度文档顶部的首发前集中验收记录。最新候选包在 .work/first-release/final-candidate/dist/，默认保存位置、应用缩放、键盘导出和 Windows 11 普通账户安装已经实测。按路线图补齐剩余的整包验收及发布准备。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
 ```

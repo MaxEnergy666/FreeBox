@@ -33,7 +33,7 @@ def test_compact_window_keeps_tool_navigation_readable() -> None:
         open_button = window.cards[RENAME_TOOL].findChild(QPushButton)
         assert open_button.isVisible()
         QTest.mouseClick(open_button, Qt.MouseButton.LeftButton)
-        assert window.stack.currentWidget() is window.rename_page
+        assert window.rename_page.isVisible()
         link = window.tool_links[RENAME_TOOL]
         viewport = window.navigation.viewport()
         assert link.height() >= link.minimumSizeHint().height()
@@ -79,7 +79,7 @@ def test_rename_window_confirms_preview_and_reports_skipped_and_late_conflicts(
         window.search.setText("改名")
         assert window.cards[RENAME_TOOL].isVisible()
         QTest.mouseClick(window.tool_links[RENAME_TOOL], click)
-        assert window.stack.currentWidget() is page
+        assert page.isVisible()
         QTest.mouseClick(page.choose, click)
         page.affix.setText("归档 ")
         QTest.mouseClick(page.preview, click)

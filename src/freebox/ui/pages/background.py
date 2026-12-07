@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
 from freebox.core.task_manager import OperationTask, TaskResult
 from freebox.tools.image.background import BACKGROUND_TOOL, Cutout, remove_background, save_cutout
 from freebox.tools.image.processing import IMAGE_SUFFIXES
+from freebox.ui.preferences import preferred_output
 from freebox.ui.widgets import DropArea, button, label, picture
 
 
@@ -174,7 +175,8 @@ class BackgroundPage(QWidget):
         cutout = self.cutout
         if cutout is None or self.task is not None:
             return
-        default = cutout.source.with_name(f"{cutout.source.stem} - 去背景.png")
+        directory = preferred_output(self, cutout.source.parent)
+        default = directory / f"{cutout.source.stem} - 去背景.png"
         chosen, _ = QFileDialog.getSaveFileName(
             self,
             self.tr("保存透明 PNG"),

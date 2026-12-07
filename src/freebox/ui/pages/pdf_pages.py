@@ -25,6 +25,7 @@ from freebox.tools.pdf.pages import (
     process_pdf_pages,
 )
 from freebox.tools.pdf.source import PdfInfo, inspect_pdf
+from freebox.ui.preferences import preferred_output
 from freebox.ui.widgets import DropArea, button, label, picture
 
 
@@ -216,7 +217,9 @@ class PdfPagesPage(QWidget):
             self.summary.setText(result.error or self.tr("已取消读取"))
 
     def choose_output(self) -> None:
-        directory = self.destination or (self.source.parent if self.source else Path.home())
+        directory = self.destination or preferred_output(
+            self, self.source.parent if self.source else Path.home()
+        )
         chosen = QFileDialog.getExistingDirectory(self, self.tr("选择保存文件夹"), str(directory))
         if chosen:
             self.destination = Path(chosen)
@@ -228,7 +231,7 @@ class PdfPagesPage(QWidget):
         selection = PageSelection(
             self.mode.currentData(), group_size=self.group_size.value(), ranges=self.ranges.text()
         )
-        destination = self.destination or self.source.parent
+        destination = self.destination or preferred_output(self, self.source.parent)
         self.result = None
         self.summary.setText(self.tr("正在处理 PDF…"))
         self.task = OperationTask(
@@ -297,7 +300,9 @@ class PdfPagesPage(QWidget):
         self.group_size.setEnabled(not active and self.info is not None)
         self.ranges.setEnabled(not active)
         self.change_output.setEnabled(not active)
-        directory = self.destination or (self.source.parent if self.source else None)
+        directory = self.destination or preferred_output(
+            self, self.source.parent if self.source else None
+        )
         location = str(directory) if directory is not None else ""
         self.output_location.setText(location)
         self.output_location.setCursorPosition(0)

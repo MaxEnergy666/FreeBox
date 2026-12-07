@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
 
 from freebox.core.task_manager import BatchTask, TaskResult
 from freebox.tools.document.word_to_pdf import WORD_TOOL, convert_word, find_engine
+from freebox.ui.preferences import preferred_output
 from freebox.ui.widgets import DropArea, button, label, picture
 
 
@@ -191,21 +192,24 @@ class WordPage(QWidget):
 
     def select_folder(self) -> None:
         selected = QFileDialog.getExistingDirectory(
-            self, self.tr("选择 PDF 保存文件夹"), str(self.destination or "")
+            self,
+            self.tr("选择 PDF 保存文件夹"),
+            str(self.destination or preferred_output(self) or ""),
         )
         if selected:
             self.destination = Path(selected)
-            self.folder_text.setText(selected)
-            self.folder_text.setToolTip(selected)
             self.refresh_controls()
 
     def use_original_folder(self) -> None:
         self.destination = None
-        self.folder_text.setText(self.tr("原文件所在文件夹"))
-        self.folder_text.setToolTip("")
         self.refresh_controls()
 
     def refresh_controls(self) -> None:
+        directory = self.destination or preferred_output(self)
+        path = str(directory) if directory is not None else ""
+        self.folder_text.setText(path or self.tr("原文件所在文件夹"))
+        self.folder_text.setToolTip(path)
+        self.folder_text.setCursorPosition(0)
         active = self.task is not None
         self.drop.setEnabled(not active)
         self.clear.setEnabled(bool(self.items) and not active)
@@ -249,7 +253,8 @@ class WordPage(QWidget):
         self.results.clear()
         for row in self.items.values():
             self.set_row_status(row, self.tr("等待处理"), "#50656c")
-        process_file = partial(convert_word, engine=self.engine, output_dir=self.destination)
+        destination = self.destination or preferred_output(self)
+        process_file = partial(convert_word, engine=self.engine, output_dir=destination)
         self.task = BatchTask(tuple(self.items), process_file, self)
         self.task.file_started.connect(self.show_current_file)
         self.task.file_finished.connect(self.show_result)

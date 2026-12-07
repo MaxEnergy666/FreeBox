@@ -1,7 +1,7 @@
 from functools import partial
 
 from PySide6.QtCore import Qt, QUrl
-from PySide6.QtGui import QDesktopServices
+from PySide6.QtGui import QDesktopServices, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMessageBox,
     QScrollArea,
+    QSizePolicy,
     QStackedWidget,
     QVBoxLayout,
     QWidget,
@@ -39,17 +40,21 @@ from freebox.ui.pages.pdf_compression import PdfCompressionPage
 from freebox.ui.pages.pdf_pages import PdfPagesPage
 from freebox.ui.pages.qrcode import QrcodePage
 from freebox.ui.pages.rename import RenamePage
+from freebox.ui.pages.settings import SettingsPage
 from freebox.ui.pages.word import WordPage
+from freebox.ui.preferences import Preferences
 from freebox.ui.widgets import button, label, picture
 
 
 class MainWindow(QMainWindow):
-    def __init__(self) -> None:
+    def __init__(self, preferences: Preferences | None = None) -> None:
         super().__init__()
         self.setWindowTitle("FreeBox")
-        self.setMinimumSize(820, 605)
+        self.setMinimumSize(720, 440)
         self.resize(1060, 716)
 
+        self.preferences = preferences if preferences is not None else Preferences()
+        self.settings_page = SettingsPage(self.preferences)
         self.word_page = WordPage()
         self.merge_page = MergePage()
         self.pdf_pages_page = PdfPagesPage()
@@ -115,6 +120,7 @@ class MainWindow(QMainWindow):
         self.tool_links = {}
         for info in self.tools:
             link = button(self.tr(info.title), "Nav")
+            link.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
             link.setCheckable(True)
             link.clicked.connect(partial(self.open_tool, info))
             self.tool_links[info] = link
@@ -123,6 +129,10 @@ class MainWindow(QMainWindow):
         self.navigation.setWidget(nav_content)
         self.navigation.viewport().setAutoFillBackground(False)
         sidebar.addWidget(self.navigation, 1)
+        self.settings_link = button(self.tr("设置"), "Nav")
+        self.settings_link.setCheckable(True)
+        self.settings_link.clicked.connect(self.show_settings)
+        sidebar.addWidget(self.settings_link)
         github = button(self.tr("GitHub 项目"), "Nav")
         github.clicked.connect(self.open_project)
         sidebar.addWidget(github)
@@ -150,12 +160,25 @@ class MainWindow(QMainWindow):
         workspace_layout.addWidget(header)
 
         self.stack = QStackedWidget()
+        self.stack.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
         self.home = self.build_home()
+        self.page_views = {self.home: self.home}
         self.stack.addWidget(self.home)
         for page in self.tools.values():
-            self.stack.addWidget(page)
+            page.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        for page in (*self.tools.values(), self.settings_page):
+            view = QScrollArea()
+            view.setFrameShape(QFrame.Shape.NoFrame)
+            view.setWidgetResizable(True)
+            view.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+            view.setWidget(page)
+            view.viewport().setAutoFillBackground(False)
+            page.setAutoFillBackground(False)
+            self.page_views[page] = view
+            self.stack.addWidget(view)
         workspace_layout.addWidget(self.stack, 1)
         shell.addWidget(workspace, 1)
+        QShortcut(QKeySequence.StandardKey.Find, self, self.focus_search)
         self.show_home()
 
     def build_home(self) -> QWidget:
@@ -176,6 +199,7 @@ class MainWindow(QMainWindow):
         self.search.setPlaceholderText(self.tr("搜索工具，例如 Word 或 PDF"))
         self.search.setClearButtonEnabled(True)
         self.search.textChanged.connect(self.filter_tools)
+        self.search.returnPressed.connect(self.open_search_result)
         intro_layout.addWidget(self.search)
         content.addWidget(intro)
 
@@ -203,6 +227,9 @@ class MainWindow(QMainWindow):
         self.empty = label(self.tr("没有找到匹配的工具。"), "Muted")
         self.empty.hide()
         content.addWidget(self.empty)
+        self.more = label(self.tr("更多工具（计划） · 音频转文字等功能将在首发后安排。"), "Muted")
+        self.more.setWordWrap(True)
+        content.addWidget(self.more)
         content.addStretch()
         scroll = QScrollArea(objectName="ToolHome")
         scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -218,29 +245,63 @@ class MainWindow(QMainWindow):
         found = False
         for info, card in self.cards.items():
             searchable = " ".join(
-                (info.title, info.category, info.description, *info.formats)
+                (info.title, info.category, info.description, *info.formats, *info.aliases)
             ).casefold()
             visible = all(term in searchable for term in terms)
             card.setVisible(visible)
             found = found or visible
         self.empty.setVisible(not found)
+        self.more.setVisible(not terms)
 
     def show_home(self) -> None:
-        self.stack.setCurrentWidget(self.home)
+        self.show_page(self.home)
         self.breadcrumb.setText(self.tr("首页"))
         self.home_link.setChecked(True)
+        self.settings_link.setChecked(False)
         for link in self.tool_links.values():
             link.setChecked(False)
         self.navigation.ensureWidgetVisible(self.home_link, 0, 0)
 
+    def focus_search(self) -> None:
+        self.show_home()
+        self.home.verticalScrollBar().setValue(0)
+        self.search.setFocus()
+        self.search.selectAll()
+
+    def open_search_result(self) -> None:
+        if self.search.text().strip():
+            for info, card in self.cards.items():
+                if not card.isHidden():
+                    self.open_tool(info)
+                    return
+
+    def show_page(self, page: QWidget) -> None:
+        view = self.page_views[page]
+        self.stack.setCurrentWidget(view)
+        view.horizontalScrollBar().setValue(0)
+        view.verticalScrollBar().setValue(0)
+
+    def show_settings(self) -> None:
+        self.settings_page.refresh_controls()
+        self.show_page(self.settings_page)
+        self.breadcrumb.setText(self.tr("设置"))
+        self.home_link.setChecked(False)
+        self.settings_link.setChecked(True)
+        for link in self.tool_links.values():
+            link.setChecked(False)
+        self.settings_page.choose_folder.setFocus()
+
     def open_tool(self, info: ToolInfo) -> None:
         page = self.tools[info]
-        if isinstance(page, WordPage) and page.task is None:
-            page.engine = find_engine()
+        if page.task is None:
+            if isinstance(page, WordPage):
+                page.engine = find_engine()
             page.refresh_controls()
-        self.stack.setCurrentWidget(page)
+        self.show_page(page)
+        page.setFocus()
         self.breadcrumb.setText(f"{self.tr(info.category)}  /  {self.tr(info.title)}")
         self.home_link.setChecked(False)
+        self.settings_link.setChecked(False)
         for tool, link in self.tool_links.items():
             link.setChecked(tool == info)
         self.navigation.ensureWidgetVisible(self.tool_links[info], 0, 0)

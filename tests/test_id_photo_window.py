@@ -39,7 +39,7 @@ def test_id_photo_preview_drag_and_custom_export(tmp_path, monkeypatch):
         window.search.setText("证件照")
         app.processEvents()
         QTest.mouseClick(window.cards[ID_PHOTO_TOOL].findChild(QPushButton), click)
-        assert window.stack.currentWidget() is page
+        assert page.isVisible()
         QTest.mouseClick(page.choose, click)
         wait(app, page)
         QTest.qWait(120)

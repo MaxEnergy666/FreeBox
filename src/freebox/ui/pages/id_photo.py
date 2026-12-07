@@ -48,6 +48,7 @@ from freebox.tools.image.id_photo import (
     render_photo,
 )
 from freebox.tools.image.processing import ImageFormat
+from freebox.ui.preferences import preferred_output
 from freebox.ui.widgets import DropArea, button, label, picture
 
 
@@ -417,7 +418,9 @@ class IdPhotoPage(QWidget):
         self.refresh_controls()
 
     def choose_output(self) -> None:
-        initial = self.destination or (self.path.parent if self.path else Path.home())
+        initial = self.destination or preferred_output(
+            self, self.path.parent if self.path else Path.home()
+        )
         path = QFileDialog.getExistingDirectory(self, self.tr("选择保存文件夹"), str(initial))
         if path:
             self.destination = Path(path)
@@ -426,7 +429,7 @@ class IdPhotoPage(QWidget):
     def start_processing(self) -> None:
         if self.task is not None or self.source is None:
             return
-        destination = self.destination or self.source.path.parent
+        destination = self.destination or preferred_output(self, self.source.path.parent)
         target = self.target.value() * 1024 if self.limit.isChecked() else None
         self.result = None
         self.summary.setText(self.tr("正在导出证件照…"))
@@ -469,7 +472,7 @@ class IdPhotoPage(QWidget):
 
     def refresh_controls(self) -> None:
         active = self.task is not None
-        folder = self.destination or (self.path.parent if self.path else None)
+        folder = self.destination or preferred_output(self, self.path.parent if self.path else None)
         self.location.setText(str(folder) if folder else "")
         self.location.setCursorPosition(0)
         self.location.setToolTip(self.location.text())

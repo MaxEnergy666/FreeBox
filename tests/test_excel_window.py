@@ -40,7 +40,7 @@ def test_excel_window_exports_selected_sheet_to_chinese_space_path(tmp_path, mon
         window.search.clear()
 
         QTest.mouseClick(window.tool_links[EXCEL_TO_CSV_TOOL], Qt.MouseButton.LeftButton)
-        assert window.stack.currentWidget() is page
+        assert page.isVisible()
         QTest.mouseClick(page.choose, Qt.MouseButton.LeftButton)
         wait_for_task(app, page)
 

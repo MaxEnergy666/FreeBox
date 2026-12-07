@@ -23,6 +23,7 @@ BACKGROUND_TOOL = ToolInfo(
     description="在本机抠出人物或物品，预览并保存透明 PNG。",
     formats=IMAGE_SUFFIXES,
     icon="image",
+    aliases=("抠图", "去背", "去底"),
 )
 NO_SUBJECT = "没有找到清楚的主体。请选择主体明显、与背景容易区分的图片。"
 MODEL_SIZE = (512, 512)
