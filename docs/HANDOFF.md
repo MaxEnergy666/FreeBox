@@ -13,7 +13,7 @@
 
 ## 已有功能与验收
 
-当前版本为开发预览 `0.2.3`。首页原型确定的正式首发包含 11 张工具卡片，现有应用已实现其中 10 张，PDF 拆分与提取共用一个入口。已实现的图片格式转换和尺寸调整随首发保留。下一项是图片去背景。音频转文字安排在首发后。 [首发范围](PRD.md#30-首发范围) · [验收与实现顺序](ROADMAP.md#首发接续顺序)
+当前版本为开发预览 `0.2.3`。首页原型确定的 11 张首发工具卡片均已实现，PDF 拆分与提取共用一个入口。已实现的图片格式转换和尺寸调整随首发保留。下一阶段是首发前的设置与完整验收。音频转文字安排在首发后。 [首发范围](PRD.md#30-首发范围) · [路线图](ROADMAP.md)
 
 | 版本 | 已实现和实测 |
 |---|---|
@@ -27,6 +27,7 @@
 | 0.2.3 之后（新预览包） | PDF 压缩。148 项测试通过。两种最终预览包在 Windows 11 断网沙盒共复核八份输出，覆盖三档压缩、可选文字、签名值、密码保护、损坏、同名保护和取消。安装与卸载通过。 [实测](PROGRESS.md#2026-12-07--pdf-压缩与断网沙盒验收) |
 | 0.2.3 之后（新预览包） | 证件照裁剪。161 项测试通过。两种包在 Windows 11 断网沙盒共复核六份 JPG，逐一检查像素尺寸、底色、文件大小和原件保留。异常与取消通过，安装和卸载保留导出文件。 [实测](PROGRESS.md#2026-12-07--证件照裁剪与断网沙盒验收) |
 | 0.2.3 之后（新预览包） | 图片转文字。169 项测试通过。两种包各在干净 Windows 11 沙盒断网首用，复核了中英文文字及行序、复制、TXT 保存、同名保护、空白、损坏与取消。安装版卸载后保留导出文件。 [实测](PROGRESS.md#2026-12-07--图片转文字与断网沙盒验收) |
+| 0.2.3 之后（新预览包） | 图片去背景。174 项测试通过。两种包均通过干净 Windows 11 断网首用，核对四份人物及物品透明 PNG、原尺寸、同名保护、失败提示、取消和卸载。 [实测](PROGRESS.md#2026-12-07--图片去背景与断网沙盒验收) |
 
 0.2.3 两种原包已在同一个干净 Windows 11 断网沙盒内集中验收当时已实现的七项操作。两种包各导出 21 份可重新打开的文件，均验证了异常输入、中文空格路径、同名保护与取消。安装版为当前用户安装，卸载通过。 [集中验收记录](PROGRESS.md)
 
@@ -38,7 +39,7 @@ Windows 10 Enterprise 22H2 x64 在干净断网系统验收了两种 0.2.3 修复
 
 ## 本机复验和构建
 
-在同一台电脑用 CodeBuddy IDE 的「打开文件夹」选择 `D:\Desktop\FreeBox`，打开项目对话并粘贴本文末尾的接续提示。这样可以使用当前工作区里已有的 `.venv`、LibreOffice、Tesseract、安装包和本机验收记录。另行克隆时，按 README 准备 Python 3.12、文档转换和文字识别组件，以及安装包构建工具。此前的本机验收材料保存在原工作区。 [CodeBuddy 快速开始](https://www.codebuddy.ai/docs/zh/ide/Getting-Started/Quickstart) · [构建说明](../README.md#从源码开发)
+在同一台电脑用 CodeBuddy IDE 的「打开文件夹」选择 `D:\Desktop\FreeBox`，打开项目对话并粘贴本文末尾的接续提示。这样可以使用当前工作区里已有的 `.venv`、LibreOffice、Tesseract、图片去背景模型、安装包和本机验收记录。另行克隆时，按 README 准备 Python 3.12、随包组件和安装包构建工具。 [CodeBuddy 快速开始](https://www.codebuddy.ai/docs/zh/ide/Getting-Started/Quickstart) · [构建说明](../README.md#从源码开发)
 
 ```powershell
 git status --short --branch
@@ -95,9 +96,13 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 证件照裁剪轮的便携包 SHA-256 为 `8cbc77b7556972b07f090c61466287d15f146d3adfb8b73b24367aa2ea971db6`，安装包为 `5b250bcaf6c70975eff173cb38144c8b2f58aa2e5a717fe701747f0eb746c5f2`。验收汇总在 `.work/id-photo/verification.json`，该目录下的 `attempt-portable`、`attempt-installed` 保留可复查的截图和结果。
 
-图片转文字的处理逻辑在 `src/freebox/tools/image/ocr.py`，界面在 `src/freebox/ui/pages/ocr.py`。最新版预览位于 `.work/ocr/build/dist/`，可进入其中的 `FreeBox` 文件夹打开 `FreeBox.exe`。同一目录中的 `SHA256SUMS.txt` 记录两份包的校验值。识别组件和语言模型通过 `scripts/prepare_tesseract.py` 准备，保存在 `.work/Tesseract/`。 [图片转文字专项](PROGRESS.md#2026-12-07--图片转文字与断网沙盒验收)
+图片转文字的处理逻辑在 `src/freebox/tools/image/ocr.py`，界面在 `src/freebox/ui/pages/ocr.py`。该轮预览位于 `.work/ocr/build/dist/`。识别组件和语言模型通过 `scripts/prepare_tesseract.py` 准备，保存在 `.work/Tesseract/`。 [图片转文字专项](PROGRESS.md#2026-12-07--图片转文字与断网沙盒验收)
 
 图片转文字轮的验收汇总在 `.work/ocr/verification.json`。便携包 SHA-256 为 `0a0d7c8a4ba4578c1a5e3a67813cb889667cc9788f8fdca667475acd18e859ed`，安装包为 `13879d090dca1dbcaff8a9f42ea2e087b8a53495baa2128e244eefe6c3a82feb`。对应截图、日志与文本分别保留在 `.work/ocr/attempt-portable-final/` 和 `.work/ocr/attempt-installed-final/`。
+
+图片去背景的处理逻辑在 `src/freebox/tools/image/background.py`，界面在 `src/freebox/ui/pages/background.py`。模型由 `scripts/prepare_background_model.py` 准备，保存在 `.work/BiRefNet/`。最新预览位于 `.work/background/final-build/dist/`，可在其中的 `FreeBox` 文件夹打开 `FreeBox.exe`。 [图片去背景专项](PROGRESS.md#2026-12-07--图片去背景与断网沙盒验收)
+
+图片去背景验收汇总在 `.work/background/final-verification.json`。最终便携包 SHA-256 为 `7e4e554e37c0ccf0dddf194e57045e8b42c9e388788ec779dc4e4ea28152fee8`，安装包为 `7e11069de0c8c898313baf0f3175bb6c8ca0f28f92e11c35f722f3ac3846bcd8`。窗口截图、日志和 PNG 分别存放在 `attempt-birefnet-portable/`、`attempt-birefnet-installed-active/`。较早的对照和重试记录一并保留。
 
 ## 文档一致性检查
 
@@ -105,8 +110,8 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 ## 下一轮
 
-1. 完成图片去背景。核对模型分发条件和打包体积，再用人物、物体、透明边缘和失败样本，从窗口操作验证透明 PNG 和断网首用。 [首发接续顺序](ROADMAP.md#首发接续顺序)
-2. 补测高分屏、键盘主要流程和设置重开保留。最新版的 Windows 10、普通账户安装和完整首发验收统一安排在正式上线前。
+1. 补齐设置并验证重开保留，补测高分屏和主要流程的键盘操作。 [首发接续顺序](ROADMAP.md#首发接续顺序)
+2. 用最新完整包集中验收 Windows 10、Windows 11、普通账户安装、升级和卸载，复查全部首发工具和两个模型在干净系统的断网首用。
 3. 确认微软运行库分发许可，准备对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。 [产品需求](PRD.md)
 
 ## 可粘贴给 CodeBuddy
@@ -114,7 +119,7 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 ```text
 请在 D:\Desktop\FreeBox 接续 FreeBox。先读 AGENTS.md、docs/HANDOFF.md、docs/PRD.md、docs/ROADMAP.md、docs/PROGRESS.md 和 docs/ARCHITECTURE.md。核对工作区、Git 状态、工具和验收记录，保留现有文件、未提交改动及本机验收材料。
 
-当前是 0.2.3 开发预览。首发以 PRD 3.0 的 11 张工具卡片为准，已实现的图片格式转换和尺寸调整继续提供。还缺图片去背景。音频转文字放在首发后。
+当前是 0.2.3 开发预览。PRD 3.0 中的 11 张首发卡片已实现，图片格式转换和尺寸调整继续提供。音频转文字放在首发后。
 
-本轮实现图片去背景，按 PRD 4.8 验证人物及物体、边缘、透明 PNG、失败与取消和断网首用，并核对模型分发许可。新版的 Windows 10、普通账户安装和完整首发验收安排在正式上线前。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
+下一步按路线图完成设置保留、高分屏和键盘操作，随后用最新完整包集中验收 Windows 10、Windows 11 和普通账户安装，验证全部首发工具、断网首用、升级与卸载。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
 ```

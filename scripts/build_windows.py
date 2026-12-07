@@ -10,6 +10,8 @@ from importlib.metadata import distribution, version
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from prepare_background_model import RUNTIME as BACKGROUND_MODEL
+from prepare_background_model import verify_background_model
 from prepare_inno_setup import COMPILER
 from prepare_libreoffice import ROOT, RUNTIME, sha256, verify_runtime
 from prepare_tesseract import RUNTIME as OCR_RUNTIME
@@ -34,15 +36,27 @@ def copy_notices(bundle: Path) -> None:
         "colorama",
         "openpyxl",
         "et-xmlfile",
+        "numpy",
     ):
         info = distribution(package)
         folder = notices / package
         folder.mkdir()
         for entry in info.files or ():
-            if ".dist-info" in str(entry) and (
-                "licenses" in entry.parts or entry.name.lower().startswith("license")
-            ):
-                shutil.copy2(info.locate_file(entry), folder / entry.name)
+            if ".dist-info" not in str(entry):
+                continue
+            if "licenses" in entry.parts:
+                relative = Path(*entry.parts[entry.parts.index("licenses") + 1 :])
+            elif entry.name.lower().startswith("license"):
+                relative = Path(entry.name)
+            else:
+                continue
+            target = folder / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(info.locate_file(entry), target)
+    runtime = distribution("onnxruntime")
+    (notices / "onnxruntime").mkdir()
+    for name in ("LICENSE", "ThirdPartyNotices.txt", "Privacy.md"):
+        shutil.copy2(runtime.locate_file(f"onnxruntime/{name}"), notices / "onnxruntime" / name)
 
 
 def build_installer(dist: Path, build: Path) -> Path:
@@ -74,6 +88,7 @@ def main() -> None:
         raise SystemExit("Run scripts/prepare_inno_setup.py to prepare the installer compiler.")
     verify_runtime(RUNTIME)
     verify_ocr_runtime(OCR_RUNTIME)
+    verify_background_model(BACKGROUND_MODEL)
     dist = ROOT / "dist"
     bundle = dist / "FreeBox"
     build = ROOT / "build"
@@ -98,7 +113,6 @@ def main() -> None:
             f"--add-data={ROOT / 'src/freebox/ui/styles'}:freebox/ui/styles",
             "--exclude-module=cryptography",
             "--exclude-module=cv2",
-            "--exclude-module=numpy",
             "src/freebox/__main__.py",
         ],
         cwd=ROOT,
@@ -107,6 +121,7 @@ def main() -> None:
     )
     shutil.copytree(RUNTIME, bundle / "LibreOffice")
     shutil.copytree(OCR_RUNTIME, bundle / "Tesseract")
+    shutil.copytree(BACKGROUND_MODEL, bundle / "BackgroundModel")
     copy_notices(bundle)
     portable = dist / "FreeBox-Portable-x64.zip"
     staging = portable.with_suffix(".partial")

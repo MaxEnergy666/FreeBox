@@ -19,6 +19,7 @@ from freebox.core.tool_registry import ToolInfo
 from freebox.tools.document.word_to_pdf import WORD_TOOL, find_engine
 from freebox.tools.file.excel_to_csv import EXCEL_TO_CSV_TOOL
 from freebox.tools.file.rename import RENAME_TOOL
+from freebox.tools.image.background import BACKGROUND_TOOL
 from freebox.tools.image.compression import COMPRESS_IMAGE_TOOL
 from freebox.tools.image.id_photo import ID_PHOTO_TOOL
 from freebox.tools.image.ocr import OCR_TOOL
@@ -27,6 +28,7 @@ from freebox.tools.pdf.compression import PDF_COMPRESS_TOOL
 from freebox.tools.pdf.merge import MERGE_TOOL
 from freebox.tools.pdf.pages import PAGES_TOOL
 from freebox.tools.text.qrcode import QRCODE_TOOL
+from freebox.ui.pages.background import BackgroundPage
 from freebox.ui.pages.compression import CompressionSettings
 from freebox.ui.pages.excel_to_csv import ExcelToCsvPage
 from freebox.ui.pages.id_photo import IdPhotoPage
@@ -57,6 +59,7 @@ class MainWindow(QMainWindow):
         self.image_compress_page = ImagePage(COMPRESS_IMAGE_TOOL, CompressionSettings())
         self.id_photo_page = IdPhotoPage()
         self.ocr_page = OcrPage()
+        self.background_page = BackgroundPage()
         self.qrcode_page = QrcodePage()
         self.excel_page = ExcelToCsvPage()
         self.rename_page = RenamePage()
@@ -70,6 +73,7 @@ class MainWindow(QMainWindow):
             COMPRESS_IMAGE_TOOL: self.image_compress_page,
             ID_PHOTO_TOOL: self.id_photo_page,
             OCR_TOOL: self.ocr_page,
+            BACKGROUND_TOOL: self.background_page,
             QRCODE_TOOL: self.qrcode_page,
             EXCEL_TO_CSV_TOOL: self.excel_page,
             RENAME_TOOL: self.rename_page,

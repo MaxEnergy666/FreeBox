@@ -4,24 +4,36 @@
 
 **Simple, Free, Private.** 免费、开源的本地个人效率工具箱。
 
-![FreeBox 0.2.3 最新预览的首页，侧栏包含证件照裁剪和图片转文字](docs/images/v0.2.3-preview-home.png)
+![FreeBox 0.2.3 最新预览的首页，通过搜索找到图片去背景](docs/images/v0.2.3-home-background.png)
 
 ## 获取 Windows 预览版
 
-当前开发预览为 **0.2.3**，首个正式版正在开发。现阶段可在本机生成预览包，从 `dist` 选择安装版或便携版。新预览加入了图片转文字。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
+当前开发预览为 **0.2.3**，首个正式版正在开发。现阶段可在本机生成预览包，从 `dist` 选择安装版或便携版。新预览加入了图片去背景。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
 
 - **FreeBox-Setup-x64.exe**。双击后按提示安装。支持选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
 - **FreeBox-Portable-x64.zip**。完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
 
-从当前源码生成的两个版本均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、PDF 压缩、图片压缩、图片格式转换、尺寸调整、证件照裁剪、图片转文字、二维码生成、Excel 转 CSV 和批量重命名，自带所需运行组件。文件在本机处理，无需登录。转换和导出保留原件，批量重命名经确认后修改原文件的名称。
+从当前源码生成的两个版本均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、PDF 压缩、图片压缩、图片格式转换、尺寸调整、证件照裁剪、图片转文字、图片去背景、二维码生成、Excel 转 CSV 和批量重命名，自带所需运行组件。文件在本机处理，无需登录。转换和导出保留原件，批量重命名经确认后修改原文件的名称。
 
-早期预览包已在干净的 Windows 10 和 Windows 11 22H2 x64 环境断网验证七项操作。Windows 11 后续复验覆盖二维码生成、Excel 转 CSV、批量重命名、PDF 压缩、证件照裁剪和图片转文字。 [开发进度](docs/PROGRESS.md)
+早期预览包已在干净的 Windows 10 和 Windows 11 22H2 x64 环境断网验证七项操作。Windows 11 后续复验覆盖二维码生成、Excel 转 CSV、批量重命名、PDF 压缩、证件照裁剪、图片转文字和图片去背景。 [开发进度](docs/PROGRESS.md)
 
 预览安装包尚未签名。Windows 11 在模拟网络下载后显示“无法验证发布者”。 [实测记录](docs/PROGRESS.md)
 
 ## 首发计划
 
-正式首发按首页原型交付 11 张工具卡片，其中 10 张已实现。下一项是图片去背景。图片格式转换和尺寸调整随首发保留。音频转文字等功能在之后迭代。 [首发范围](docs/PRD.md#30-首发范围) · [接续顺序](docs/ROADMAP.md#首发接续顺序)
+首页原型中的 11 张首发工具卡片均已实现，图片格式转换和尺寸调整也随首发提供。正式上线前安排系统兼容性及完整首发验收。音频转文字等功能在之后迭代。 [首发范围](docs/PRD.md#30-首发范围) · [路线图](docs/ROADMAP.md)
+
+## 图片去背景
+
+1. 打开 **图片去背景**，选择或拖入一张 JPG、JPEG、PNG、WebP 或 BMP 图片。
+2. 点击 **开始去背景**。左侧显示原图，右侧的棋盘格标出透明区域。处理时可以取消。
+3. 点击 **保存透明 PNG** 并选保存位置。输出保留原图的宽高，已有同名文件会另存一份。
+
+安装版和便携版自带所需组件，首次使用也可断网。建议选主体清楚、和背景容易区分的照片，保存前先检查轮廓。
+
+![图片去背景实测窗口，左右对照原图与透明背景的咖啡杯](docs/images/v0.2.3-background-removal.png)
+
+咖啡杯样张由 Rachel Michetti 提供，采用 CC0。 [样张来源](https://scikit-image.org/docs/0.26.x/api/skimage.data.html#skimage.data.coffee)
 
 ## 图片转文字
 
@@ -128,6 +140,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 .\.venv\Scripts\python.exe scripts/prepare_libreoffice.py
 .\.venv\Scripts\python.exe scripts/prepare_tesseract.py
+.\.venv\Scripts\python.exe scripts/prepare_background_model.py
 .\.venv\Scripts\python.exe -m freebox
 ```
 

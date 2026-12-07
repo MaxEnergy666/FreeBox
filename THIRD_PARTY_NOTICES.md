@@ -20,6 +20,9 @@ FreeBox 源码使用 MIT。下表记录 Windows 包内的第三方组件。打�
 | Tesseract 5.5.5（Windows x64） | Apache-2.0。由上游源码构建独立程序，关闭训练工具、网络和附加图片解码功能。版权和许可证保留在 `Tesseract/`。 [对应源码](https://github.com/tesseract-ocr/tesseract/tree/5.5.5) |
 | Leptonica 1.87.0 | BSD-2-Clause。静态链接到识别程序，只启用内建图像处理。随包保留上游版权及许可证。 [对应源码](https://github.com/DanBloomberg/leptonica/tree/1.87.0) |
 | Tesseract 简体中文和英文识别模型 | Apache-2.0。随包带 `chi_sim.traineddata`、`eng.traineddata` 和上游许可证。 [模型和许可证](https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd) |
+| BiRefNet Lite 图片去背景模型 | MIT。版权归 ZhengPeng（2024）及 Studio Ludens V.O.F.（2026）。采用 Studio Ludens 的 512 × 512 ONNX 轻量版，随包保留权重和导出物的 MIT 许可证。 [上游源码](https://github.com/ZhengPeng7/BiRefNet) · [作者对权重许可的确认](https://github.com/ZhengPeng7/BiRefNet/issues/316) · [固定版本及许可](https://huggingface.co/studioludens/birefnet-lite-512/tree/962e67969ec6acec9c19fab76acee4f5e22e990c) |
+| ONNX Runtime 1.32.0（Windows x64 CPU） | MIT。采用官方 Python 二进制包，随包提供其 `LICENSE`、`ThirdPartyNotices.txt` 和 `Privacy.md`。FreeBox 仅启用本机 CPU 并关闭运行库遥测。 [预编译包及上游项目](https://pypi.org/project/onnxruntime/1.32.0/) |
+| NumPy 2.5.5（Windows x64） | BSD-3-Clause 等。随包提供 NumPy 许可证和完整的随附组件声明，包括 OpenBLAS、LAPACK 及相关运行库条款。 [对应源码](https://github.com/numpy/numpy/tree/v2.5.5) · [预编译包](https://pypi.org/project/numpy/2.5.5/) |
 | Microsoft Visual C++ 和 Universal CRT 运行库 | 随 CPython、Qt 和 LibreOffice 提供的 x64 文件。分发者须用当前产物清单核对 Visual Studio 许可及允许分发的文件。 [微软分发说明](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170) · [Visual Studio 2022 分发清单](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) |
 | PyInstaller 6.22.3 | GPL 及应用打包例外。[上游条款](https://pyinstaller.org/en/stable/license.html) |
 

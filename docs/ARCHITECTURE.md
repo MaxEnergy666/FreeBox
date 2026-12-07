@@ -11,6 +11,7 @@ FreeBox 采用本地桌面单体。0.2.3 使用 Python 3.12、PySide6 Essentials
 | pypdf 7.2.0 | 检查 Word 转换输出，读取 PDF 页数，复制指定的 PDF 页面。 |
 | Pillow 13.0.0 | 使用本地编解码器读写 JPG、JPEG、PNG、WebP 和 BMP，按像素尺寸或比例调整图片。Windows 包携带实际使用的组件和许可证。 |
 | Tesseract 5.5.5、Leptonica 1.87.0 | 在本机识别简体中文和英文印刷文字。识别程序和两份语言模型随 Windows 包分发。 [Tesseract 源码](https://github.com/tesseract-ocr/tesseract/tree/5.5.5) · [语言模型](https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd) |
+| BiRefNet Lite、ONNX Runtime 1.32.0、NumPy 2.5.5 | 在本机 CPU 上自动分割人物和物品。使用固定版本的 512 × 512 模型，权重为 98,484,532 字节。官方 CPU 运行库和模型随 Windows 包分发。 [模型及许可](https://huggingface.co/studioludens/birefnet-lite-512/tree/962e67969ec6acec9c19fab76acee4f5e22e990c) · [ONNX Runtime Python 包](https://pypi.org/project/onnxruntime/1.32.0/) |
 | olefile 0.47 | 识别旧版 DOC 容器及 Word 打开密码。 |
 | qrcode 8.2 | 用纯本地编码生成二维码 PNG。界面用同一图像显示预览和导出；最大输入按 2953 字节 UTF-8 拦截，编码器溢出另给中文提示。Windows 传递依赖 colorama 的许可证随包复制。 [实测](PROGRESS.md#2026-12-06--二维码生成) |
 | openpyxl 3.1.5 | 本地读取 `.xlsx`。以 `read_only=True`、`data_only=True`、`keep_links=False` 导出已有缓存值，不执行宏、不更新外部链接；无缓存公式按空白导出并提示。CSV 用带 BOM 的 UTF-8 兼容 Excel。传递依赖 et-xmlfile 的许可证随包复制。 [实测](PROGRESS.md#2026-12-06--excel-转-csv-与断网沙盒验收) |
@@ -27,6 +28,7 @@ FreeBox 采用本地桌面单体。0.2.3 使用 Python 3.12、PySide6 Essentials
 - PDF 压缩复用 pypdf、Pillow 和安全保存逻辑。先复制文档，再压缩未编码的页面内容。均衡和较小文件两档只重新编码可安全处理的部分内嵌图像，保留页面、原有可选文字及复杂图像。仅保存实际变小且能重新读取的结果。 [pypdf 的压缩说明](https://pypdf.readthedocs.io/en/7.2.0/user/file-size.html)
 - `tools/image/processing.py` 根据图片内容识别格式，应用图片的显示方向，处理透明区域，并复用单文件安全保存。图片工具共用后台批处理，每次只处理一张，单个文件失败后继续处理。 [Pillow 格式说明](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html) · [Pillow 方向调整说明](https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose)
 - `tools/image/ocr.py` 复用图片读取和方向校正，在白底合成透明图片后以灰度图交给本机识别进程。识别在后台运行，可取消或在超时后结束。图片内容通过处理结束即关闭的临时文件传入，文本由进程直接返回，日志不写入图片和识别文字。保存 TXT 复用同名保护。
+- `tools/image/background.py` 复用图片读取和方向校正。识别时只向本机模型传入固定尺寸的图像，将结果放回原图显示尺寸，保留半透明边缘并与原图已有透明度合并。源图片和预览均在内存处理，确认保存才写透明 PNG，复用同名保护。处理及导出在后台运行。模型只使用 CPU，关闭运行库遥测。
 - `tools/image/compression.py` 复用图片读取和编码设置。目标模式先尝试在原尺寸下选择质量，允许后才等比缩小。以实际编码字节数验收，只有文件体积减小且满足所选目标时才保存。
 - `tools/image/id_photo.py` 在纠正照片方向后按比例取景。预览与导出共用裁剪坐标和背景逻辑。一寸与二寸采用常见的 25 × 35 毫米和 35 × 49 毫米，导出为 300 DPI JPG。更换背景时直接填充透明区域，或识别与图像边缘相连的近似纯色区域。固定像素尺寸复用已有的质量搜索和安全保存。 [常见冲印规格](https://exp.lnc.edu.cn/suite/portal/res?key=37113925) · [Pillow 裁剪缩放说明](https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.resize)
 - `tools/text/qrcode.py` 将内容校验、二维码图像生成和 PNG 保存与界面分离。生成过程复用 `core/output.py` 的同名保护，`ui/pages/qrcode.py` 用 `OperationTask` 在后台执行并展示真实预览和状态。
@@ -48,11 +50,13 @@ LibreOffice 读取专用配置，禁用宏执行、Writer 外部链接更新和�
 
 构建机用 `scripts/prepare_tesseract.py` 校验固定版本的 Tesseract、Leptonica 和两份模型的下载内容。将两套源码构建成单个 Windows x64 识别程序，不启用 LibCurl、训练工具和附加图片解码库。完整识别目录约 11.2 MiB，随两种包放在 `FreeBox.exe` 同级。更换版本或模型后应重跑中英混排、中文路径、取消及整包断网首用。 [第三方声明](../THIRD_PARTY_NOTICES.md) · [从源码构建](../README.md#从源码开发)
 
+`scripts/prepare_background_model.py` 校验模型及上游许可文件，构建时将其放进 `FreeBox.exe` 同级的 `BackgroundModel`。同时收录实际装包的 ONNX Runtime、NumPy 及其第三方声明。程序从随包目录读取模型。 [第三方声明](../THIRD_PARTY_NOTICES.md)
+
 安装版使用相同的应用目录，默认按当前用户安装，提供安装路径、开始菜单、可选桌面快捷方式和卸载。安装包使用 FreeBox 自有标识，只移除安装时登记的文件和快捷方式。发布前在干净 Windows 中验证断网、升级、系统签名提示和第三方许可。Qt 库保持动态链接，FreeBox 代码使用 MIT，转换组件保留上游版权声明、源码获取渠道和许可证。 [LibreOffice 许可证](https://www.libreoffice.org/licenses/) [Qt 许可证](https://doc.qt.io/qt-6/licensing.html) [Inno Setup 安装权限](https://jrsoftware.org/inno-setup/documentation/topic_setup_privilegesrequired.htm)
 
-## 首发剩余工具的接入
+## 工具接入与维护
 
 - 新工具沿用注册与搜索，耗时处理沿用可取消的后台任务，复用已有结果保存和同名保护。
 - 批量重命名在后台检查文件身份、名称规则和冲突，按确认时的预览逐项执行。使用 Windows 不覆盖目标的改名操作，保留扩展名和内容。运行时的同名冲突单项失败，停止只影响剩余文件。该工具不新增依赖。
-- 图片去背景的运行库和模型尚待选型。核对许可证、包体积和 Windows 离线部署，首发完整包应带齐所需文件。
+- 更新去背景模型或运行库时，重跑人物、物品、透明边缘、异常图片、取消和两种包的干净系统断网首用。
 - 后续新增工具先在真实文件上验证输出正确性，再纳入 Windows 打包与沙盒多场景验收。 [首发路线图](ROADMAP.md#首发接续顺序)

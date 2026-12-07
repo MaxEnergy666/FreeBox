@@ -17,6 +17,8 @@ dependencies = [
     "pypdf==7.2.0",
     "qrcode==8.2",
     "openpyxl==3.1.5",
+    "numpy==2.5.5",
+    "onnxruntime==1.32.0",
 ]
 
 [project.optional-dependencies]
@@ -39,7 +41,7 @@ freebox = ["ui/assets/*.png", "ui/styles/*.qss"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["integration: tests that invoke the actual LibreOffice engine"]
+markers = ["integration: tests that invoke a packaged engine or model"]
 
 [tool.ruff]
 target-version = "py312"
