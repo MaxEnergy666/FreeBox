@@ -12,6 +12,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from prepare_inno_setup import COMPILER
 from prepare_libreoffice import ROOT, RUNTIME, sha256, verify_runtime
+from prepare_tesseract import RUNTIME as OCR_RUNTIME
+from prepare_tesseract import verify_ocr_runtime
 
 
 def copy_notices(bundle: Path) -> None:
@@ -71,6 +73,7 @@ def main() -> None:
     if options.installer and not COMPILER.is_file():
         raise SystemExit("Run scripts/prepare_inno_setup.py to prepare the installer compiler.")
     verify_runtime(RUNTIME)
+    verify_ocr_runtime(OCR_RUNTIME)
     dist = ROOT / "dist"
     bundle = dist / "FreeBox"
     build = ROOT / "build"
@@ -103,6 +106,7 @@ def main() -> None:
         check=True,
     )
     shutil.copytree(RUNTIME, bundle / "LibreOffice")
+    shutil.copytree(OCR_RUNTIME, bundle / "Tesseract")
     copy_notices(bundle)
     portable = dist / "FreeBox-Portable-x64.zip"
     staging = portable.with_suffix(".partial")

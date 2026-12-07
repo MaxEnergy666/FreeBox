@@ -4,24 +4,34 @@
 
 **Simple, Free, Private.** 免费、开源的本地个人效率工具箱。
 
-![FreeBox 0.2.3 初版首页，显示搜索框和部分已实现工具](docs/images/v0.2.3-home.png)
+![FreeBox 0.2.3 最新预览的首页，侧栏包含证件照裁剪和图片转文字](docs/images/v0.2.3-preview-home.png)
 
 ## 获取 Windows 预览版
 
-当前开发预览为 **0.2.3**，首个正式版正在开发。现阶段可在本机生成预览包，从 `dist` 选择安装版或便携版。新预览加入了证件照裁剪。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
+当前开发预览为 **0.2.3**，首个正式版正在开发。现阶段可在本机生成预览包，从 `dist` 选择安装版或便携版。新预览加入了图片转文字。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
 
 - **FreeBox-Setup-x64.exe**。双击后按提示安装。支持选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
 - **FreeBox-Portable-x64.zip**。完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
 
-从当前源码生成的两个版本均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、PDF 压缩、图片压缩、图片格式转换、尺寸调整、证件照裁剪、二维码生成、Excel 转 CSV 和批量重命名，自带所需运行组件。文件在本机处理，无需登录。转换和导出保留原件，批量重命名经确认后修改原文件的名称。
+从当前源码生成的两个版本均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、PDF 压缩、图片压缩、图片格式转换、尺寸调整、证件照裁剪、图片转文字、二维码生成、Excel 转 CSV 和批量重命名，自带所需运行组件。文件在本机处理，无需登录。转换和导出保留原件，批量重命名经确认后修改原文件的名称。
 
-早期预览包已在干净的 Windows 10 和 Windows 11 22H2 x64 环境断网验证七项操作。Windows 11 后续复验覆盖二维码生成、Excel 转 CSV、批量重命名、PDF 压缩和证件照裁剪。 [开发进度](docs/PROGRESS.md)
+早期预览包已在干净的 Windows 10 和 Windows 11 22H2 x64 环境断网验证七项操作。Windows 11 后续复验覆盖二维码生成、Excel 转 CSV、批量重命名、PDF 压缩、证件照裁剪和图片转文字。 [开发进度](docs/PROGRESS.md)
 
 预览安装包尚未签名。Windows 11 在模拟网络下载后显示“无法验证发布者”。 [实测记录](docs/PROGRESS.md)
 
 ## 首发计划
 
-正式首发按首页原型交付 11 张工具卡片，其中 9 张已实现。还要补齐图片转文字和图片去背景。图片格式转换和尺寸调整随首发保留。音频转文字等功能在之后迭代。 [首发范围](docs/PRD.md#30-首发范围) · [接续顺序](docs/ROADMAP.md#首发接续顺序)
+正式首发按首页原型交付 11 张工具卡片，其中 10 张已实现。下一项是图片去背景。图片格式转换和尺寸调整随首发保留。音频转文字等功能在之后迭代。 [首发范围](docs/PRD.md#30-首发范围) · [接续顺序](docs/ROADMAP.md#首发接续顺序)
+
+## 图片转文字
+
+1. 打开 **图片转文字**，选择或拖入一张 JPG、JPEG、PNG、WebP 或 BMP 图片。
+2. 点击 **开始识别**。软件在本机识别简体中文和英文印刷文字，同一张图可包含两种语言。
+3. 选中所需文字复制，或点击 **复制全文**、**保存为 TXT**。TXT 使用 UTF-8，已有同名文件会保留。
+
+识别期间可以取消。安装版和便携版自带识别组件和语言文件，首次使用也无需联网。清晰、正向的印刷文字更容易识别，保存前可先核对结果。
+
+![图片转文字实测窗口，按原顺序显示三行中英文](docs/images/v0.2.3-image-ocr.png)
 
 ## 证件照裁剪
 
@@ -111,12 +121,13 @@
 
 ## 从源码开发
 
-在 Windows x64 安装 Python 3.12 后，于项目根目录执行以下命令。
+在 Windows x64 安装 Python 3.12。准备图片转文字组件还需可从命令行使用的 CMake 及 Visual Studio 2022 的「使用 C++ 的桌面开发」组件。于项目根目录执行以下命令。
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 .\.venv\Scripts\python.exe scripts/prepare_libreoffice.py
+.\.venv\Scripts\python.exe scripts/prepare_tesseract.py
 .\.venv\Scripts\python.exe -m freebox
 ```
 

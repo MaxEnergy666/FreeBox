@@ -21,6 +21,7 @@ from freebox.tools.file.excel_to_csv import EXCEL_TO_CSV_TOOL
 from freebox.tools.file.rename import RENAME_TOOL
 from freebox.tools.image.compression import COMPRESS_IMAGE_TOOL
 from freebox.tools.image.id_photo import ID_PHOTO_TOOL
+from freebox.tools.image.ocr import OCR_TOOL
 from freebox.tools.image.processing import CONVERT_IMAGE_TOOL, RESIZE_IMAGE_TOOL
 from freebox.tools.pdf.compression import PDF_COMPRESS_TOOL
 from freebox.tools.pdf.merge import MERGE_TOOL
@@ -31,6 +32,7 @@ from freebox.ui.pages.excel_to_csv import ExcelToCsvPage
 from freebox.ui.pages.id_photo import IdPhotoPage
 from freebox.ui.pages.image import ConvertSettings, ImagePage, ResizeSettings
 from freebox.ui.pages.merge import MergePage
+from freebox.ui.pages.ocr import OcrPage
 from freebox.ui.pages.pdf_compression import PdfCompressionPage
 from freebox.ui.pages.pdf_pages import PdfPagesPage
 from freebox.ui.pages.qrcode import QrcodePage
@@ -54,6 +56,7 @@ class MainWindow(QMainWindow):
         self.image_resize_page = ImagePage(RESIZE_IMAGE_TOOL, ResizeSettings())
         self.image_compress_page = ImagePage(COMPRESS_IMAGE_TOOL, CompressionSettings())
         self.id_photo_page = IdPhotoPage()
+        self.ocr_page = OcrPage()
         self.qrcode_page = QrcodePage()
         self.excel_page = ExcelToCsvPage()
         self.rename_page = RenamePage()
@@ -66,6 +69,7 @@ class MainWindow(QMainWindow):
             RESIZE_IMAGE_TOOL: self.image_resize_page,
             COMPRESS_IMAGE_TOOL: self.image_compress_page,
             ID_PHOTO_TOOL: self.id_photo_page,
+            OCR_TOOL: self.ocr_page,
             QRCODE_TOOL: self.qrcode_page,
             EXCEL_TO_CSV_TOOL: self.excel_page,
             RENAME_TOOL: self.rename_page,

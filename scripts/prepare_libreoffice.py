@@ -25,10 +25,10 @@ def sha256(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def verified_download(url: str, expected: str) -> Path:
+def verified_download(url: str, expected: str, *, filename: str | None = None) -> Path:
     cache = WORK / "downloads"
     cache.mkdir(parents=True, exist_ok=True)
-    target = cache / url.rsplit("/", 1)[-1]
+    target = cache / (filename or url.rsplit("/", 1)[-1])
     if target.is_file() and sha256(target) == expected:
         return target
 

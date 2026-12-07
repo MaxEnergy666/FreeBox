@@ -2,7 +2,7 @@
 
 FreeBox 源码使用 MIT。下表记录 Windows 包内的第三方组件。打包时将声明和许可证放入 `licenses`，并保留 LibreOffice 目录原有的 `license.txt`、`LICENSE.html`、`NOTICE` 和扩展组件的声明。
 
-清单对应 0.2.3 预览包，并包含本轮新增的二维码生成依赖。首发新增运行库和模型时，按实际装包内容补录组件与版本、许可证、版权声明和对应源码或模型来源。图片转文字和图片去背景需分别核对运行库与权重的分发许可。 [首发分发要求](docs/PRD.md#73-外部依赖管理)
+清单对应 0.2.3 开发预览包。新增运行库和模型时，按实际装包内容补录组件与版本、许可证、版权声明和对应源码或模型来源。 [首发分发要求](docs/PRD.md#73-外部依赖管理)
 
 | 组件 | 使用的许可及对应源码 |
 |---|---|
@@ -17,6 +17,9 @@ FreeBox 源码使用 MIT。下表记录 Windows 包内的第三方组件。打�
 | openpyxl 3.1.5 | MIT，读取工作簿与导出 CSV，不执行宏或更新外部链接。随包保留许可证全文。[源码](https://foss.heptapod.net/openpyxl/openpyxl/-/tree/3.1.5) |
 | et-xmlfile 2.0.0 | MIT，作为 openpyxl 的传递依赖随包保留许可证。[源码](https://foss.heptapod.net/openpyxl/et-xmlfile/-/tree/2.0.0) |
 | LibreOffice 26.8.3.1（Windows x64） | MPL 2.0 及随包列出的第三方条款。办公组件独立运行，随其保留 OpenSymbol 字体、词典和版权声明。 [项目许可证](https://www.libreoffice.org/licenses/) · [对应源码目录](https://download.documentfoundation.org/libreoffice/src/26.8.3/) |
+| Tesseract 5.5.5（Windows x64） | Apache-2.0。由上游源码构建独立程序，关闭训练工具、网络和附加图片解码功能。版权和许可证保留在 `Tesseract/`。 [对应源码](https://github.com/tesseract-ocr/tesseract/tree/5.5.5) |
+| Leptonica 1.87.0 | BSD-2-Clause。静态链接到识别程序，只启用内建图像处理。随包保留上游版权及许可证。 [对应源码](https://github.com/DanBloomberg/leptonica/tree/1.87.0) |
+| Tesseract 简体中文和英文识别模型 | Apache-2.0。随包带 `chi_sim.traineddata`、`eng.traineddata` 和上游许可证。 [模型和许可证](https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd) |
 | Microsoft Visual C++ 和 Universal CRT 运行库 | 随 CPython、Qt 和 LibreOffice 提供的 x64 文件。分发者须用当前产物清单核对 Visual Studio 许可及允许分发的文件。 [微软分发说明](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170) · [Visual Studio 2022 分发清单](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) |
 | PyInstaller 6.22.3 | GPL 及应用打包例外。[上游条款](https://pyinstaller.org/en/stable/license.html) |
 
