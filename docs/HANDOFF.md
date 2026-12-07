@@ -104,9 +104,11 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 图片去背景验收汇总在 `.work/background/final-verification.json`。最终便携包 SHA-256 为 `7e4e554e37c0ccf0dddf194e57045e8b42c9e388788ec779dc4e4ea28152fee8`，安装包为 `7e11069de0c8c898313baf0f3175bb6c8ca0f28f92e11c35f722f3ac3846bcd8`。窗口截图、日志和 PNG 分别存放在 `attempt-birefnet-portable/`、`attempt-birefnet-installed-active/`。较早的对照和重试记录一并保留。
 
-首发前集中验收的最新预览位于 `.work/first-release/final-candidate/dist/`。可运行其中的 `FreeBox/FreeBox.exe`，也可使用同目录的安装包或完整解压便携包。校验值见同目录的 `SHA256SUMS.txt`。 [首发前实测](PROGRESS.md#2026-12-07--首发前集中验收)
+首发前续验的最新预览位于 `.work/first-release/compat-candidate/dist/`。可运行其中的 `FreeBox/FreeBox.exe`，也可使用同目录的安装包或完整解压便携包。校验值见同目录的 `SHA256SUMS.txt`。 [首发前实测](PROGRESS.md#2026-12-07--首发前续验)
 
-本机可用 `.work/first-release/candidate-verification.json` 核对构建产物。应用缩放和设置证据在 `win11-dpi-final/`，普通账户安装、升级和卸载在 `win11-standard-final/`。早期运行目录保留原始失败现场，具体复验状态见进度记录。
+本机本轮独立构建和测试环境为 `.work/first-release/compat-venv/`。从原开发环境接续构建时，按 README 重新安装本项目的当前依赖。 [构建说明](../README.md#从源码开发)
+
+本机可用 `.work/first-release/compat-verification.json` 核对最新构建产物。上一候选包的应用缩放和设置证据在 `win11-dpi-final/`，普通账户安装、升级和卸载在 `win11-standard-final/`。早期运行目录保留原始失败现场，当前兼容包的复验状态见进度记录。
 
 ## 文档一致性检查
 
@@ -114,7 +116,7 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 ## 下一轮
 
-1. 从[集中验收记录](PROGRESS.md#2026-12-07--首发前集中验收)核对 Windows 10 和 Windows 11 候选包未完成的断网用例。Windows 11 普通账户安装、升级和卸载，应用缩放及键盘导出已有记录。
+1. 从[续验记录](PROGRESS.md#2026-12-07--首发前续验)核对 Windows 10 和 Windows 11 兼容包未完成的断网用例。旧处理器配置下的启动故障已修复并复测。
 2. 确认微软运行库分发许可，准备对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。 [产品需求](PRD.md)
 
 ## 可粘贴给 CodeBuddy
@@ -124,5 +126,5 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 当前是 0.2.3 开发预览。PRD 3.0 中的 11 张首发卡片已实现，图片格式转换和尺寸调整继续提供。音频转文字放在首发后。
 
-先查看进度文档顶部的首发前集中验收记录。最新候选包在 .work/first-release/final-candidate/dist/，默认保存位置、应用缩放、键盘导出和 Windows 11 普通账户安装已经实测。按路线图补齐剩余的整包验收及发布准备。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
+先查看进度文档顶部的首发前续验记录。最新兼容包在 .work/first-release/compat-candidate/dist/，已在 Windows 10 上复验原先触发启动故障的处理器配置。按路线图补齐记录中列出的整包验收和发布准备。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
 ```

@@ -17,7 +17,8 @@ dependencies = [
     "pypdf==7.2.0",
     "qrcode==8.2",
     "openpyxl==3.1.5",
-    "numpy==2.5.5",
+    # NumPy's Windows x64 wheels require x86-64-v2 starting with 2.4.
+    "numpy==2.3.5",
     "onnxruntime==1.32.0",
 ]
 

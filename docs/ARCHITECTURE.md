@@ -11,7 +11,7 @@ FreeBox 采用本地桌面单体。0.2.3 使用 Python 3.12、PySide6 Essentials
 | pypdf 7.2.0 | 检查 Word 转换输出，读取 PDF 页数，复制指定的 PDF 页面。 |
 | Pillow 13.0.0 | 使用本地编解码器读写 JPG、JPEG、PNG、WebP 和 BMP，按像素尺寸或比例调整图片。Windows 包携带实际使用的组件和许可证。 |
 | Tesseract 5.5.5、Leptonica 1.87.0 | 在本机识别简体中文和英文印刷文字。识别程序和两份语言模型随 Windows 包分发。 [Tesseract 源码](https://github.com/tesseract-ocr/tesseract/tree/5.5.5) · [语言模型](https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd) |
-| BiRefNet Lite、ONNX Runtime 1.32.0、NumPy 2.5.5 | 在本机 CPU 上自动分割人物和物品。使用固定版本的 512 × 512 模型，权重为 98,484,532 字节。官方 CPU 运行库和模型随 Windows 包分发。 [模型及许可](https://huggingface.co/studioludens/birefnet-lite-512/tree/962e67969ec6acec9c19fab76acee4f5e22e990c) · [ONNX Runtime Python 包](https://pypi.org/project/onnxruntime/1.32.0/) |
+| BiRefNet Lite、ONNX Runtime 1.32.0、NumPy 2.3.5 | 在本机 CPU 上自动分割人物和物品。使用固定版本的 512 × 512 模型，权重为 98,484,532 字节。官方 CPU 运行库和模型随 Windows 包分发。 [模型及许可](https://huggingface.co/studioludens/birefnet-lite-512/tree/962e67969ec6acec9c19fab76acee4f5e22e990c) · [ONNX Runtime Python 包](https://pypi.org/project/onnxruntime/1.32.0/) |
 | olefile 0.47 | 识别旧版 DOC 容器及 Word 打开密码。 |
 | qrcode 8.2 | 用纯本地编码生成二维码 PNG。界面用同一图像显示预览和导出；最大输入按 2953 字节 UTF-8 拦截，编码器溢出另给中文提示。Windows 传递依赖 colorama 的许可证随包复制。 [实测](PROGRESS.md#2026-12-06--二维码生成) |
 | openpyxl 3.1.5 | 本地读取 `.xlsx`。以 `read_only=True`、`data_only=True`、`keep_links=False` 导出已有缓存值，不执行宏、不更新外部链接；无缓存公式按空白导出并提示。CSV 用带 BOM 的 UTF-8 兼容 Excel。传递依赖 et-xmlfile 的许可证随包复制。 [实测](PROGRESS.md#2026-12-06--excel-转-csv-与断网沙盒验收) |
@@ -24,6 +24,7 @@ FreeBox 采用本地桌面单体。0.2.3 使用 Python 3.12、PySide6 Essentials
 
 - 默认保存位置使用 Windows 当前账户的应用设置。各导出工具优先采用本次明确选中的位置，其次使用设置中的位置，设置目录不可用时回到工具自己的默认位置。批量重命名在原文件目录进行。
 - 首页搜索覆盖工具名称、格式和常用别名。每个工具页面独立滚动，缩放或缩小窗口时可用键盘移动到表单和操作按钮。
+- 早期首发候选包在不具备 x86-64-v2 指令的模拟处理器上出现启动故障。Excel 库在导入时会尝试使用 NumPy。NumPy 从 2.4 起提高 Windows x64 预编译包的处理器要求，因此当前固定使用 2.3.5。续验检查应用启动、Excel 导出及图片去背景。 [上游变动](https://numpy.org/doc/stable/release/2.4.0-notes.html) · [当前实测](PROGRESS.md#2026-12-07--首发前续验)
 - `tools/document/word_to_pdf.py` 检查输入，运行转换组件，验证输出。文件处理不依赖界面。
 - `tools/pdf/source.py` 负责 PDF 读取检查。合并按文件顺序复制页面，拆分和提取按页码选择复制页面。 [pypdf 的页面复制说明](https://pypdf.readthedocs.io/en/stable/user/merging-pdfs.html)
 - PDF 提取沿用单文件的保存逻辑。拆分先写齐一组文件，再把整组移到新文件夹，取消或写入失败时清理途中产生的文件。
