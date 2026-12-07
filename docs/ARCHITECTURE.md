@@ -23,6 +23,7 @@ FreeBox 采用本地桌面单体。0.2.3 使用 Python 3.12、PySide6 Essentials
 - `tools/document/word_to_pdf.py` 检查输入，运行转换组件，验证输出。文件处理不依赖界面。
 - `tools/pdf/source.py` 负责 PDF 读取检查。合并按文件顺序复制页面，拆分和提取按页码选择复制页面。 [pypdf 的页面复制说明](https://pypdf.readthedocs.io/en/stable/user/merging-pdfs.html)
 - PDF 提取沿用单文件的保存逻辑。拆分先写齐一组文件，再把整组移到新文件夹，取消或写入失败时清理途中产生的文件。
+- PDF 压缩复用 pypdf、Pillow 和安全保存逻辑。先复制文档，再压缩未编码的页面内容。均衡和较小文件两档只重新编码可安全处理的部分内嵌图像，保留页面、原有可选文字及复杂图像。仅保存实际变小且能重新读取的结果。 [pypdf 的压缩说明](https://pypdf.readthedocs.io/en/7.2.0/user/file-size.html)
 - `tools/image/processing.py` 根据图片内容识别格式，应用图片的显示方向，处理透明区域，并复用单文件安全保存。图片工具共用后台批处理，每次只处理一张，单个文件失败后继续处理。 [Pillow 格式说明](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html) · [Pillow 方向调整说明](https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose)
 - `tools/image/compression.py` 复用图片读取和编码设置。目标模式先尝试在原尺寸下选择质量，允许后才等比缩小。以实际编码字节数验收，只有文件体积减小且满足所选目标时才保存。
 - `tools/text/qrcode.py` 将内容校验、二维码图像生成和 PNG 保存与界面分离。生成过程复用 `core/output.py` 的同名保护，`ui/pages/qrcode.py` 用 `OperationTask` 在后台执行并展示真实预览和状态。
@@ -49,4 +50,4 @@ LibreOffice 读取专用配置，禁用宏执行、Writer 外部链接更新和�
 - 新工具沿用注册与搜索，耗时处理沿用可取消的后台任务，复用已有结果保存和同名保护。
 - 批量重命名在后台检查文件身份、名称规则和冲突，按确认时的预览逐项执行。使用 Windows 不覆盖目标的改名操作，保留扩展名和内容。运行时的同名冲突单项失败，停止只影响剩余文件。该工具不新增依赖。
 - 图片转文字和去背景的运行库、模型和权重尚待选型。分别核对许可证、包体积和 Windows 离线部署，首发完整包应带齐所需文件。
-- PDF 压缩和证件照裁剪的实现选型在各轮验证后记录。二维码生成与 Excel 转 CSV 已完成源码窗口和断网沙盒验收。后续新增工具先在真实文件上验证输出正确性，再纳入 Windows 打包与沙盒多场景验收。 [首发路线图](ROADMAP.md#首发接续顺序)
+- 证件照裁剪的实现选型在下一轮记录。后续新增工具先在真实文件上验证输出正确性，再纳入 Windows 打包与沙盒多场景验收。 [首发路线图](ROADMAP.md#首发接续顺序)

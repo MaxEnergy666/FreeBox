@@ -1,6 +1,6 @@
 # FreeBox 交接
 
-更新于 2026-12-06。工作区为 `D:\Desktop\FreeBox`，主分支为 `main`，GitHub 仓库为 `MaxEnergy666/FreeBox`。以当前文件和 Git 状态为准。 [仓库](https://github.com/MaxEnergy666/FreeBox)
+更新于 2026-12-07。工作区为 `D:\Desktop\FreeBox`，主分支为 `main`，GitHub 仓库为 `MaxEnergy666/FreeBox`。以当前文件和 Git 状态为准。 [仓库](https://github.com/MaxEnergy666/FreeBox)
 
 ## 先读这些文件
 
@@ -13,7 +13,7 @@
 
 ## 已有功能与验收
 
-当前版本为开发预览 `0.2.3`。首页原型确定的正式首发包含 11 张工具卡片，现有应用已实现其中 7 张，PDF 拆分与提取共用一个入口。已实现的图片格式转换和尺寸调整随首发保留。尚待实现 PDF 压缩、证件照裁剪、图片转文字和图片去背景。音频转文字安排在首发后。 [首发范围](PRD.md#30-首发范围) · [验收与实现顺序](ROADMAP.md#首发接续顺序)
+当前版本为开发预览 `0.2.3`。首页原型确定的正式首发包含 11 张工具卡片，现有应用已实现其中 8 张，PDF 拆分与提取共用一个入口。已实现的图片格式转换和尺寸调整随首发保留。尚待实现证件照裁剪、图片转文字和图片去背景。音频转文字安排在首发后。 [首发范围](PRD.md#30-首发范围) · [验收与实现顺序](ROADMAP.md#首发接续顺序)
 
 | 版本 | 已实现和实测 |
 |---|---|
@@ -24,6 +24,7 @@
 | 0.2.3 之后（新预览包） | 二维码生成。108 项测试通过。源码窗口导出中文、英文和带参数网址 PNG，OpenCV 独立扫码逐字一致；中文空格路径、空白与超长输入和同名保护通过。新预览包的断网沙盒中再次由便携版生成，独立扫码核对一致。 [实测](PROGRESS.md#2026-12-06--二维码生成) |
 | 0.2.3 之后（新预览包） | Excel 转 CSV。118 项测试通过。真实窗口导出多工作表 CSV，中文空格路径、特殊字符、公式缓存说明、损坏文件和同名保护通过。重建便携版与安装版；断网沙盒验证二维码、Excel、Word、PDF 合并和图片转换，安装版启动、安装位置和卸载通过。 [实测](PROGRESS.md#2026-12-06--excel-转-csv-与断网沙盒验收) |
 | 0.2.3 之后（新预览包） | 批量重命名。136 项测试通过。最终便携版和安装版分开在断网沙盒验证前缀、后缀、编号、替换、预览、取消和执行中的同名保护，共复核 28 份文件。安装与卸载通过。本机确认小窗侧栏可滚动。 [实测](PROGRESS.md#2026-12-06--批量重命名与断网沙盒验收) |
+| 0.2.3 之后（新预览包） | PDF 压缩。148 项测试通过。两种最终预览包在 Windows 11 断网沙盒共复核八份输出，覆盖三档压缩、可选文字、签名值、密码保护、损坏、同名保护和取消。安装与卸载通过。 [实测](PROGRESS.md#2026-12-07--pdf-压缩与断网沙盒验收) |
 
 0.2.3 两种原包已在同一个干净 Windows 11 断网沙盒内集中验收当时已实现的七项操作。两种包各导出 21 份可重新打开的文件，均验证了异常输入、中文空格路径、同名保护与取消。安装版为当前用户安装，卸载通过。 [集中验收记录](PROGRESS.md)
 
@@ -53,7 +54,7 @@ git log -5 --oneline
 | 安装包 | `3a5abe5ad072e58a869c76919624b3b046d65bda7cc1afe9a6b8f2bc0902ab31` |
 | 便携包 | `8cb249b33541806b9714671db31f7533606b2296399011ee14ab713fc2520050` |
 
-上轮重建包的版本号仍为 0.2.3，包含二维码生成和 Excel 转 CSV，继续保留在 `dist`。更早的 0.2.3 原包已按用户批准的清理删除，历史校验值仍保留在上方表格。上轮包校验值如下。
+包含二维码生成和 Excel 转 CSV 的 0.2.3 预览包继续保留在 `dist`。更早的 0.2.3 原包已按用户批准的清理删除，历史校验值仍保留在上方表格。
 
 | 文件 | SHA-256 |
 |---|---|
@@ -80,9 +81,13 @@ P0 集中验收留在 `.work/p0-v023/attempt-03/`。优先看 `verification.json
 
 Excel 转 CSV 的核心代码在 `src/freebox/tools/file/excel_to_csv.py`，工作表选择与后台导出界面在 `src/freebox/ui/pages/excel_to_csv.py`。应用依赖 `openpyxl==3.1.5` 及传递依赖 `et-xmlfile==2.0.0`。本机窗口材料在 `.work/excel-acceptance/`；断网沙盒汇总、便携版结果与安装版记录在 `.work/excel-sandbox/verification.json`、`.work/excel-sandbox/attempt-02/` 和 `.work/excel-sandbox-installed/attempt-04/`。构建脚本排除本机验收用的 OpenCV 与 numpy。
 
-批量重命名的文件检查和改名操作在 `src/freebox/tools/file/rename.py`，预览和确认界面在 `src/freebox/ui/pages/rename.py`。本轮新包位于 `.work/rename-sandbox/final-packages/dist/`，与上轮 `dist` 分开。版本号仍为 0.2.3，便携包 SHA-256 为 `82fbaef607e3a66879a6c4c5e24b48f30ac36b584e8501bec120e2690b7edd13`，安装包为 `0760e67b16ec9ea5ea127d0391738eb77db3796ad834719a2dc133fc978a5d42`。
+批量重命名的文件检查和改名操作在 `src/freebox/tools/file/rename.py`，预览和确认界面在 `src/freebox/ui/pages/rename.py`。该轮 0.2.3 预览包位于 `.work/rename-sandbox/final-packages/dist/`。便携包 SHA-256 为 `82fbaef607e3a66879a6c4c5e24b48f30ac36b584e8501bec120e2690b7edd13`，安装包为 `0760e67b16ec9ea5ea127d0391738eb77db3796ad834719a2dc133fc978a5d42`。
 
-本轮验收汇总在 `.work/rename-sandbox/final-verification.json`，最终便携版材料在 `attempt-05`，最终安装版材料在 `attempt-08`。上述本机验收目录包括运行日志、截图和逐份核对过的测试文件。 [验收范围](PROGRESS.md#2026-12-06--批量重命名与断网沙盒验收)
+重命名验收汇总在 `.work/rename-sandbox/final-verification.json`，便携版材料在 `attempt-05`，安装版材料在 `attempt-08`。上述本机验收目录包括运行日志、截图和逐份核对过的测试文件。 [验收范围](PROGRESS.md#2026-12-06--批量重命名与断网沙盒验收)
+
+PDF 压缩逻辑在 `src/freebox/tools/pdf/compression.py`，窗口在 `src/freebox/ui/pages/pdf_compression.py`。含 PDF 压缩的 0.2.3 预览放在 `.work/pdf-compression/final-build/dist/`，可进入其 `FreeBox` 文件夹运行 `FreeBox.exe`。 [PDF 压缩专项](PROGRESS.md#2026-12-07--pdf-压缩与断网沙盒验收)
+
+本轮便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09203833c79619f5843cb6d83`，安装包为 `4fa71c5002f3227c7a12fa770c3ec95f386d26141b8532bf84deec85d7a52bb3`。同一工作区的 `.work/pdf-compression/verification.json` 汇总两种包的实测和校验，其他轮次的预览包和测试材料分别保留。
 
 ## 文档一致性检查
 
@@ -90,8 +95,8 @@ Excel 转 CSV 的核心代码在 `src/freebox/tools/file/excel_to_csv.py`，工�
 
 ## 下一轮
 
-1. 从 PDF 压缩开始，核对扫描版与含可选中文字的 PDF 的页序、可读性和实际文件大小。随后完成证件照裁剪、图片转文字和图片去背景。每个新增工具都在 Windows 沙盒断网环境中从用户角度多场景实测。 [首发接续顺序](ROADMAP.md#首发接续顺序)
-2. 尽早查明图片转文字和去背景模型的分发条件及离线打包可行性。补测高分屏、键盘主要流程和设置重开保留，在完整首发包复跑历次验收。
+1. 从证件照裁剪开始，核对横图、竖图的裁剪范围、像素尺寸、背景和实际文件大小。随后完成图片转文字和图片去背景。每个新增工具都在 Windows 沙盒断网环境中从用户角度多场景实测。 [首发接续顺序](ROADMAP.md#首发接续顺序)
+2. 尽早查明图片转文字和去背景模型的分发条件及离线打包可行性。补测高分屏、键盘主要流程和设置重开保留。最新版的 Windows 10、普通账户安装和完整首发验收统一安排在正式上线前。
 3. 确认微软运行库分发许可，准备对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。 [产品需求](PRD.md)
 
 ## 可粘贴给 CodeBuddy
@@ -99,7 +104,7 @@ Excel 转 CSV 的核心代码在 `src/freebox/tools/file/excel_to_csv.py`，工�
 ```text
 请在 D:\Desktop\FreeBox 接续 FreeBox。先读 AGENTS.md、docs/HANDOFF.md、docs/PRD.md、docs/ROADMAP.md、docs/PROGRESS.md 和 docs/ARCHITECTURE.md。核对工作区、Git 状态、工具和验收记录，保留现有文件、未提交改动及本机验收材料。
 
-当前是 0.2.3 开发预览。首发以 PRD 3.0 的 11 张工具卡片为准，已实现的图片格式转换和尺寸调整继续提供。还缺 PDF 压缩、证件照裁剪、图片转文字和图片去背景。音频转文字放在首发后。
+当前是 0.2.3 开发预览。首发以 PRD 3.0 的 11 张工具卡片为准，已实现的图片格式转换和尺寸调整继续提供。还缺证件照裁剪、图片转文字和图片去背景。音频转文字放在首发后。
 
-本轮先实现 PDF 压缩，按 PRD 4.12 验证实际大小、页数、顺序和可读性，并在 Windows 沙盒断网环境中从用户角度多场景复验。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
+本轮先实现证件照裁剪，按 PRD 4.13 验证裁剪、实际尺寸、背景和文件大小，并在 Windows 沙盒断网环境中从用户角度多场景复验。新版的 Windows 10、普通账户安装和完整首发验收安排在正式上线前。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
 ```
