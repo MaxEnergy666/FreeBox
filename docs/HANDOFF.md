@@ -108,15 +108,15 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 本机本轮独立构建和测试环境为 `.work/first-release/compat-venv/`。从原开发环境接续构建时，按 README 重新安装本项目的当前依赖。 [构建说明](../README.md#从源码开发)
 
-本机可用 `.work/first-release/ocr-unicode-verification.json` 核对最新构建产物。较早候选包的应用缩放和设置证据在 `win11-dpi-final/`，普通账户安装、升级和卸载在 `win11-standard-final/`。早期运行目录保留原始失败现场，当前两种包的逐项复验状态见进度记录。
+本机可用 `.work/first-release/ocr-unicode-verification.json` 核对最新构建产物。最新应用缩放、设置和键盘导出证据在 `win11-full-ocr-unicode-final/`，普通账户安装、升级和卸载记录在 `win11-standard-ocr-unicode-final/`。早期运行目录保留原始失败现场，整包复验状态见进度记录。
 
 ## 文档一致性检查
 
-2026-12-08 复核仓库跟踪的 Markdown 文档和 README 配图。图片转文字配图更新为 Windows 10 断网首用的实测窗口。验收进度见进度记录和路线图。旧包、旧截图和本机验收材料保留。接续时核对工作区与远端 `main`。
+2026-12-08 复核仓库跟踪的 Markdown 文档和 README 配图。换用 Windows 10 的文字识别实测截图和 Windows 11 的 150% 应用缩放设置截图。验收进度见进度记录和路线图。旧包、旧截图和本机验收材料保留。接续时核对工作区与远端 `main`。
 
 ## 下一轮
 
-1. 从[整包复验](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)核对 Windows 10、Windows 11 两种包的断网用例与剩余范围。设置、应用缩放与键盘记录在[首发前集中验收](PROGRESS.md#2026-12-07--首发前集中验收)。
+1. 从[整包复验](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)接续。Windows 10 在软件模拟环境中出现两次界面退出，原安装及 `win10-application-events/` 留存，先复查该故障，再补完两版断网用例。Windows 11 两种包共 56 份新输出已核对，补查损坏 Word 样张。高分屏还需在真实系统显示设置和跨屏场景下复验。
 2. 确认微软运行库分发许可，准备对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。 [产品需求](PRD.md)
 
 ## 可粘贴给 CodeBuddy
