@@ -9,15 +9,16 @@ from tempfile import TemporaryDirectory
 
 from prepare_libreoffice import WORK, sha256, verified_download
 
-RUNTIME = WORK / "Tesseract"
+RUNTIME = WORK / "TesseractBest"
 TESSERACT = "5.5.5"
 LEPTONICA = "1.87.0"
-MODELS_URL = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd"
+# The floating-point models work with the generic CPU backend.
+MODELS_URL = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec"
 MODELS = {
-    "chi_sim.traineddata": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
-    "eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "chi_sim.traineddata": "4fef2d1306c8e87616d4d3e4c6c67faf5d44be3342290cf8f2f0f6e3aa7e735b",
+    "eng.traineddata": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba",
 }
-MODEL_LICENSE_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+MODEL_LICENSE_SHA256 = "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
 
 
 def verify_ocr_runtime(directory: Path) -> None:
@@ -146,7 +147,7 @@ def main() -> None:
         for name, digest in MODELS.items():
             shutil.copy2(verified_download(f"{MODELS_URL}/{name}", digest), data / name)
         license_file = verified_download(
-            f"{MODELS_URL}/LICENSE", MODEL_LICENSE_SHA256, filename="tessdata-fast-LICENSE.txt"
+            f"{MODELS_URL}/LICENSE", MODEL_LICENSE_SHA256, filename="tessdata-best-LICENSE.txt"
         )
         shutil.copy2(license_file, runtime / "models-LICENSE.txt")
         verify_ocr_runtime(runtime)

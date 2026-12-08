@@ -2,7 +2,7 @@
 
 FreeBox 源码使用 MIT。下表记录 Windows 包内的第三方组件。打包时将声明和许可证放入 `licenses`，并保留 LibreOffice 目录原有的 `license.txt`、`LICENSE.html`、`NOTICE` 和扩展组件的声明。
 
-清单对应 0.2.3 开发预览包。处理器兼容包已核对随附的第三方许可文件。此次更换了 NumPy 的许可文件，其余 `licenses` 目录的第三方声明与上一候选包一致。正式分发前仍需核对微软运行库再分发条件和对应源码下载。 [首发分发要求](docs/PRD.md#73-外部依赖管理)
+清单对应 0.2.3 开发预览包。此次更新了 NumPy 和 Tesseract 语言模型的对应许可文件。正式分发前仍需核对微软运行库再分发条件和对应源码下载。 [首发分发要求](docs/PRD.md#73-外部依赖管理)
 
 | 组件 | 使用的许可及对应源码 |
 |---|---|
@@ -19,7 +19,7 @@ FreeBox 源码使用 MIT。下表记录 Windows 包内的第三方组件。打�
 | LibreOffice 26.8.3.1（Windows x64） | MPL 2.0 及随包列出的第三方条款。办公组件独立运行，随其保留 OpenSymbol 字体、词典和版权声明。 [项目许可证](https://www.libreoffice.org/licenses/) · [对应源码目录](https://download.documentfoundation.org/libreoffice/src/26.8.3/) |
 | Tesseract 5.5.5（Windows x64） | Apache-2.0。由上游源码构建独立程序，关闭训练工具、网络和附加图片解码功能。版权和许可证保留在 `Tesseract/`。 [对应源码](https://github.com/tesseract-ocr/tesseract/tree/5.5.5) |
 | Leptonica 1.87.0 | BSD-2-Clause。静态链接到识别程序，只启用内建图像处理。随包保留上游版权及许可证。 [对应源码](https://github.com/DanBloomberg/leptonica/tree/1.87.0) |
-| Tesseract 简体中文和英文识别模型 | Apache-2.0。随包带 `chi_sim.traineddata`、`eng.traineddata` 和上游许可证。 [模型和许可证](https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd) |
+| Tesseract 简体中文和英文识别模型 | Apache-2.0。随包带 `tessdata_best` 的 `chi_sim.traineddata`、`eng.traineddata` 和上游许可证。 [模型和许可证](https://github.com/tesseract-ocr/tessdata_best/tree/e12c65a915945e4c28e237a9b52bc4a8f39a0cec) |
 | BiRefNet Lite 图片去背景模型 | MIT。版权归 ZhengPeng（2024）及 Studio Ludens V.O.F.（2026）。采用 Studio Ludens 的 512 × 512 ONNX 轻量版，随包保留权重和导出物的 MIT 许可证。 [上游源码](https://github.com/ZhengPeng7/BiRefNet) · [作者对权重许可的确认](https://github.com/ZhengPeng7/BiRefNet/issues/316) · [固定版本及许可](https://huggingface.co/studioludens/birefnet-lite-512/tree/962e67969ec6acec9c19fab76acee4f5e22e990c) |
 | ONNX Runtime 1.32.0（Windows x64 CPU） | MIT。采用官方 Python 二进制包，随包提供其 `LICENSE`、`ThirdPartyNotices.txt` 和 `Privacy.md`。FreeBox 仅启用本机 CPU 并关闭运行库遥测。 [预编译包及上游项目](https://pypi.org/project/onnxruntime/1.32.0/) |
 | NumPy 2.3.5（Windows x64） | BSD-3-Clause 等。随包提供 NumPy 许可证和完整的随附组件声明，包括 OpenBLAS、LAPACK 及相关运行库条款。保留对缺少 x86-64-v2 指令的处理器配置的支持。 [对应源码](https://github.com/numpy/numpy/tree/v2.3.5) · [预编译包](https://pypi.org/project/numpy/2.3.5/) |

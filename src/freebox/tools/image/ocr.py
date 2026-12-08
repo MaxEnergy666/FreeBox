@@ -2,8 +2,9 @@ import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
 from pathlib import Path
-from tempfile import TemporaryFile
 from threading import Event
 from time import monotonic
 
@@ -28,7 +29,7 @@ def find_ocr_engine() -> Path | None:
     if getattr(sys, "frozen", False):
         directory = Path(sys.executable).parent / "Tesseract"
     else:
-        directory = Path(__file__).resolve().parents[4] / ".work" / "Tesseract"
+        directory = Path(__file__).resolve().parents[4] / ".work" / "TesseractBest"
     engine = directory / "tesseract.exe"
     models = directory / "tessdata"
     if engine.is_file() and all(
@@ -46,17 +47,19 @@ def recognize_text(source: Path, cancellation: Event, *, engine: Path | None = N
         raise TaskError("缺少文字识别组件。请使用完整的 FreeBox 安装版或便携版。")
 
     image, _, _ = _read_image(source, cancellation)
-    with image, TemporaryFile("w+b") as stream:
+    with image, BytesIO() as stream:
         gray = _output_image(image, ImageFormat.JPEG, (255, 255, 255)).convert("L")
         with gray:
             gray.thumbnail((7500, 7500))
-            # Pillow handles image formats and filenames. The engine only reads grayscale PNM.
-            gray.save(stream, format="PPM")
-        stream.seek(0)
-        if cancellation.is_set():
-            raise TaskCancelled
-        try:
-            with subprocess.Popen(
+            # Leptonica decodes BMP in memory, including on Windows with a Unicode temp path.
+            gray.save(stream, format="BMP")
+        raster = stream.getvalue()
+
+    if cancellation.is_set():
+        raise TaskCancelled
+    try:
+        with (
+            subprocess.Popen(
                 [
                     str(engine),
                     "stdin",
@@ -73,33 +76,32 @@ def recognize_text(source: Path, cancellation: Event, *, engine: Path | None = N
                     "300",
                 ],
                 cwd=engine.parent,
-                stdin=stream,
+                stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL,
                 creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
-            ) as process:
-                deadline = monotonic() + TIME_LIMIT_SECONDS
-                try:
-                    while True:
-                        if cancellation.is_set():
-                            raise TaskCancelled
-                        if monotonic() >= deadline:
-                            raise TaskError("识别超时。可以裁出文字区域再试。")
-                        try:
-                            output, _ = process.communicate(timeout=0.1)
-                            break
-                        except subprocess.TimeoutExpired:
-                            continue
-                finally:
-                    if process.poll() is None:
-                        process.kill()
-                        process.communicate()
-                if cancellation.is_set():
-                    raise TaskCancelled
-                if process.returncode:
-                    raise TaskError("未能识别这张图片。请重试或重新解压完整的 FreeBox。")
-        except OSError as error:
-            raise TaskError("无法运行文字识别组件。请重新解压完整的 FreeBox。") from error
+            ) as process,
+            ThreadPoolExecutor(max_workers=1) as pipe,
+        ):
+            deadline = monotonic() + TIME_LIMIT_SECONDS
+            # Some Windows versions cannot use an inherited temporary file as stdin.
+            received = pipe.submit(process.communicate, input=raster)
+            try:
+                while not received.done():
+                    if cancellation.wait(0.1):
+                        raise TaskCancelled
+                    if monotonic() >= deadline:
+                        raise TaskError("识别超时。可以裁出文字区域再试。")
+                output, _ = received.result()
+            finally:
+                if process.poll() is None:
+                    process.kill()
+            if cancellation.is_set():
+                raise TaskCancelled
+            if process.returncode:
+                raise TaskError("未能识别这张图片。请重试或重新解压完整的 FreeBox。")
+    except OSError as error:
+        raise TaskError("无法运行文字识别组件。请重新解压完整的 FreeBox。") from error
 
     try:
         text = output.decode("utf-8").strip()

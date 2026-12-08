@@ -56,6 +56,21 @@ def test_recognizes_printed_chinese_english_in_order(tmp_path, ocr_engine, suffi
 
 
 @pytest.mark.integration
+def test_recognizes_with_unicode_temp_directory(tmp_path, ocr_engine, monkeypatch):
+    temporary = tmp_path / "临时 工作 📄"
+    temporary.mkdir()
+    monkeypatch.setenv("TMP", str(temporary))
+    monkeypatch.setenv("TEMP", str(temporary))
+    source = tmp_path / "混合 文档.png"
+    write_printed_sample(source)
+
+    result = recognize_text(source, Event(), engine=ocr_engine)
+
+    assert "\n".join(line for line in result.splitlines() if line) == EXPECTED
+    assert not list(temporary.iterdir())
+
+
+@pytest.mark.integration
 def test_handles_blank_and_damaged_image(tmp_path, ocr_engine):
     blank = tmp_path / "空白 图.jpg"
     broken = tmp_path / "损坏 图.png"
