@@ -19,9 +19,12 @@
 | 12 月 8 日 Windows 10 安装版续验 | 桌面及开始菜单快捷方式均实际打开最新版。图片转文字、PDF 压缩、证件照、二维码、Excel、批量重命名和 PDF 合并都有结果。合并完成后窗口退出，后续操作中断。Windows 事件日志确认，在一次软件模拟配置下，安装版曾两次发生相同位置的界面绘制异常。证据见 `win10-22h2-ocr-unicode-installed/` 和 `win10-application-events/`。 |
 | 12 月 8 日 Windows 10 安装版断点续跑 | 在断网 Windows 10 22H2 x64（19045.2006）确认包一致后继续测试。PDF 分页、提取、图片格式转换、尺寸调整和压缩均有输出。两种包各导入四份 Word 样张，正常 DOC、DOCX 成功，损坏和加密样张分别给出错误提示。续跑期间未再出现窗口退出，测试机随后在去背景时停止响应。原始记录在 `win10-22h2-release-audit-whpx/`。 |
 | 12 月 8 日 Windows 10 输出复核 | 两种包的 12 张卡片各核对 27 份新文件及 3 份重命名样张，各保留 7 份已有结果。中英文识别、二维码扫码、CSV 内容、证件照尺寸和 PDF 实际页面均复核通过。便携版还核对了 20 份输入文件和临时目录。分段汇总见 `win10-22h2-ocr-unicode-partial/`。 |
+| Windows 10 去背景对照 | 先前的 Windows 10 兼容便携包曾导出并独立复核透明 PNG。对比两个实打包产物，旧包与最新版的去背景处理和界面、图片处理代码、模型及相关运行组件一致。新版改用另一种软件模拟配置后，两种包的界面仍响应，各等待 10 分钟均未生成预览。关闭后两版各 20 份输入保持不变，临时目录为空。证据见 `background-package-comparison.json` 和 `win10-22h2-release-background/`。 |
+| Windows 10 最新安装版卸载 | 在同一断网测试系统单独复验。第一次检查因脚本误用安装显示名称提前停止，安装保持原状。改用安装记录后，确认最新版程序及桌面、开始菜单两个快捷方式和安装记录均清除。卸载前后核对的 97 份文件包含两轮输入、输出和安装目录中的一份预置文件，内容均相同。原记录见 `win10-22h2-uninstall-only/` 和 `win10-22h2-uninstall-only-confirm/`。 |
 | 12 月 8 日 Windows 11 整包首轮 | 两种最新包在干净 Windows 11 22H2 x64（22621.5472）断网运行。13 张工具卡片的正常流程均有实测，各核对 28 份新输出及 3 份改名样张。每版 20 份输入和 7 份已有结果保持不变，安装版卸载保留预置文件。两版各转换出 DOCX 和 DOC，验收脚本批量导入时漏掉损坏样张，仍需单独复查其错误处理。材料位于 `win11-full-ocr-unicode-final/`。 |
 | 12 月 8 日最新包的设置与键盘 | 在 Windows 11 断网沙盒用 150% 应用缩放保存中文空格目录，退出并以 200% 重开后设置保留。用键盘搜索、打开和填写二维码工具，将 PNG 保存到该目录，独立扫码核对内容。系统显示固定为 125%。真实高分屏上的系统缩放切换及跨显示器移动仍待验证。 [设置实测截图](images/v0.2.3-release-settings-win11.png) |
-| Windows 11 的 Word 补测 | 首轮两版的 DOC 和 DOCX 输出经独立检查均有效。补测一使用侧栏进入工具时停在首页。补测二从首页卡片进入 Word 工具，沙盒拒绝发送键盘输入，替代方式也未能获取选择目录的窗口，尚未运行损坏样张检查。保留 `win11-ocr-word-recheck/` 与 `win11-ocr-word-confirm/`。 |
+| Windows 11 的 Word 补测 | 从首页进入工具，保持在原文件所在目录保存，逐一导入四份样张。便携版成功转换两份正常文档，对加密和损坏各给出对应提示。独立核对两份新 PDF 的四页画面与首轮一致，已有 PDF 和 20 份输入原样保留。安装版该次在打开选择文件窗口时停住。原始记录见 `win11-ocr-word-dialog/`，更早两轮的 `win11-ocr-word-recheck/` 与 `win11-ocr-word-confirm/` 保留。 |
+| Windows 11 安装版 Word 续测 | 缩小窗口后调用文件选择器，四份样张均已导入。界面显示正常 DOC、DOCX 转换完成，加密和损坏的 DOCX 转换失败，总计成功两份、失败两份；已核对 20 份输入保持原样、临时目录为空。测试脚本停在选中加密行以读取详细提示的步骤，该安装版的逐条提示待复查。便携版和 Windows 10 两版已确认相应的详细提示。记录和截图在 `win11-ocr-word-installed-final/` 与 `win11-ocr-word-installed-confirm/`。 |
 
 最新预览包在 `.work/first-release/ocr-unicode-candidate/dist/`。可运行其中的 `FreeBox/FreeBox.exe`。归档信息如下，独立核对记录为 `.work/first-release/ocr-unicode-verification.json`。对照包 `ocr-candidate/` 和独立核对记录 `ocr-final-verification.json` 保留。
 
