@@ -1,6 +1,6 @@
 # FreeBox 交接
 
-更新于 2026-12-08。工作区为 `D:\Desktop\FreeBox`，主分支为 `main`，GitHub 仓库为 `MaxEnergy666/FreeBox`。以当前文件和 Git 状态为准。 [仓库](https://github.com/MaxEnergy666/FreeBox)
+更新于 2026-12-09。工作区为 `D:\Desktop\FreeBox`，主分支为 `main`，GitHub 仓库为 `MaxEnergy666/FreeBox`。以当前文件和 Git 状态为准。 [仓库](https://github.com/MaxEnergy666/FreeBox)
 
 ## 先读这些文件
 
@@ -104,7 +104,7 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 图片去背景验收汇总在 `.work/background/final-verification.json`。最终便携包 SHA-256 为 `7e4e554e37c0ccf0dddf194e57045e8b42c9e388788ec779dc4e4ea28152fee8`，安装包为 `7e11069de0c8c898313baf0f3175bb6c8ca0f28f92e11c35f722f3ac3846bcd8`。窗口截图、日志和 PNG 分别存放在 `attempt-birefnet-portable/`、`attempt-birefnet-installed-active/`。较早的对照和重试记录一并保留。
 
-最新 0.2.3 预览位于 `.work/first-release/ocr-unicode-candidate/dist/`。可运行其中的 `FreeBox/FreeBox.exe`，也可以使用同目录的安装包或完整解压便携包。校验值见同目录的 `SHA256SUMS.txt`。早期 `compat-candidate` 和 `ocr-candidate` 的包及记录保留用于对照。 [首发前实测](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)
+最新 0.2.3 界面预览位于 `.work/ui-refresh/candidate-final/dist/`。可运行其中的 `FreeBox/FreeBox.exe`，也可以使用同目录的安装包或完整解压便携包。校验值见同目录的 `SHA256SUMS.txt`。上一批候选包、早期对照包和原始断网验收记录保留在 `.work/first-release/`。 [新界面实测](PROGRESS.md#2026-12-09--桌面界面改版) · [上一批整包验收](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)
 
 本机本轮独立构建和测试环境为 `.work/first-release/compat-venv/`。从原开发环境接续构建时，按 README 重新安装本项目的当前依赖。 [构建说明](../README.md#从源码开发)
 
@@ -112,9 +112,13 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 ## 文档一致性检查
 
+2026-12-09 按新版界面更新 README 的七张配图，保留此前断网实测截图和原始记录。 [本轮实测](PROGRESS.md#2026-12-09--桌面界面改版)
+
 2026-12-08 复核仓库跟踪的 Markdown 文档。README 的七张界面配图均来自最新包断网实测，包含 Windows 10 图片转文字，以及 Windows 11 首页、设置、图片去背景、图片压缩、PDF 合并和 Word 转 PDF。旧包、旧截图和本机验收材料保留。接续时核对工作区与远端 `main`。
 
 ## 下一轮
+
+先用新版界面包在干净系统复验安装、搜索导航及主要工具流程，再接续上一批候选包的待验证项。
 
 1. 从[整包复验](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)接续。断网 Windows 10 两种包各已核对 12 项工具的 27 份新文件，含损坏及加密 Word 样张的错误提示。安装版已卸载并核对留存文件。去背景在软件模拟中两版等待 10 分钟仍无预览，宜在实际 Windows 10 机器上重跑并复查曾发生的界面退出。原始记录保留在 `.work/first-release/`。Windows 11 两种包共 56 份新输出已核对，加密及损坏 Word 都正确显示转换失败，安装版逐条详情待复查。高分屏还需在真实系统显示设置和跨屏场景下复验。
 2. 确认微软运行库分发许可，准备对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。 [产品需求](PRD.md)
@@ -126,5 +130,5 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 当前是 0.2.3 开发预览。PRD 3.0 中的 11 张首发卡片已实现，图片格式转换和尺寸调整继续提供。音频转文字放在首发后。
 
-先查看进度文档顶部的整包复验记录。最新预览包在 .work/first-release/ocr-unicode-candidate/dist/，可直接运行其中的 FreeBox/FreeBox.exe。按路线图补齐记录中的验收和发布准备。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
+先查看进度文档顶部的新版界面实测记录。最新预览包在 .work/ui-refresh/candidate-final/dist/，可直接运行其中的 FreeBox/FreeBox.exe。按路线图补齐新版断网环境复验和发布准备。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
 ```

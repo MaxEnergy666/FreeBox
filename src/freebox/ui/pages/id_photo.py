@@ -49,7 +49,7 @@ from freebox.tools.image.id_photo import (
 )
 from freebox.tools.image.processing import ImageFormat
 from freebox.ui.preferences import preferred_output
-from freebox.ui.widgets import DropArea, button, label, picture
+from freebox.ui.widgets import DropArea, button, label, tool_badge
 
 
 class PhotoCanvas(QWidget):
@@ -162,7 +162,7 @@ class IdPhotoPage(QWidget):
         layout.setSpacing(9)
 
         heading = QHBoxLayout()
-        heading.addWidget(picture(ID_PHOTO_TOOL.icon, 46))
+        heading.addWidget(tool_badge(ID_PHOTO_TOOL, 46))
         heading.addWidget(label(self.tr(ID_PHOTO_TOOL.title), "PageTitle"), 1)
         layout.addLayout(heading)
 

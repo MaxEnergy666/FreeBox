@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
 from freebox.core.task_manager import BatchTask, TaskResult
 from freebox.tools.document.word_to_pdf import WORD_TOOL, convert_word, find_engine
 from freebox.ui.preferences import preferred_output
-from freebox.ui.widgets import DropArea, button, label, picture
+from freebox.ui.widgets import DropArea, button, label, picture, tool_badge
 
 
 class WordPage(QWidget):
@@ -39,7 +39,7 @@ class WordPage(QWidget):
 
         title_row = QHBoxLayout()
         title_row.setSpacing(14)
-        title_row.addWidget(picture("document", 56))
+        title_row.addWidget(tool_badge(WORD_TOOL, 56))
         titles = QVBoxLayout()
         titles.setSpacing(2)
         titles.addWidget(label(self.tr("Word 转 PDF"), "PageTitle"))

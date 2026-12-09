@@ -16,7 +16,7 @@ from freebox.core.task_manager import OperationTask, TaskResult
 from freebox.tools.image.background import BACKGROUND_TOOL, Cutout, remove_background, save_cutout
 from freebox.tools.image.processing import IMAGE_SUFFIXES
 from freebox.ui.preferences import preferred_output
-from freebox.ui.widgets import DropArea, button, label, picture
+from freebox.ui.widgets import DropArea, button, label, tool_badge
 
 
 class ImagePreview(QWidget):
@@ -77,7 +77,7 @@ class BackgroundPage(QWidget):
         layout.setSpacing(14)
         heading = QHBoxLayout()
         heading.setSpacing(14)
-        heading.addWidget(picture(BACKGROUND_TOOL.icon, 56))
+        heading.addWidget(tool_badge(BACKGROUND_TOOL, 56))
         titles = QVBoxLayout()
         titles.setSpacing(2)
         titles.addWidget(label(self.tr(BACKGROUND_TOOL.title), "PageTitle"))

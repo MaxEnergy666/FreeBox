@@ -1,5 +1,19 @@
 # 开发进度
 
+## 2026-12-09 · 桌面界面改版
+
+采用 Apple Design 的层级、克制和即时反馈原则，参考 Impeccable 的可读性和操作状态检查。首页把 13 项工具组织成四组，宽窗口并排浏览，窄窗口自动改单列。点击整行可打开工具。搜索只保留匹配的工具和分类。侧栏、表单、状态及页面图标采用统一样式。 [界面需求](PRD.md#52-主界面) · [Apple Design](https://github.com/emilkowalski/skills/blob/main/skills/apple-design/SKILL.md) · [Impeccable](https://github.com/pbakaus/impeccable)
+
+| 检查 | 结果 |
+|---|---|
+| 窗口与交互 | 在 Windows 11 开发机打开应用，检查宽窄窗口、无结果、别名搜索、点击工具整行及设置。测试窗口在 150% 与 200% 等效缩放下均用键盘导出二维码。截图和导出保留在 `.work/ui-refresh/`。 |
+| 功能回归 | 最终样式通过 179 项自动测试。用测试文件再从新版窗口实际生成 Word PDF、三页合并 PDF、同尺寸压缩图片、中英文 TXT、透明 PNG 和二维码。核对输出后更新 README 的七张截图，原图保留。测试结果及截图、导出文件见 `.work/ui-refresh/pytest-final.log`、`screens-final/` 和 `tools-final/`。 |
+| 打包验证 | 重新构建 Windows 64 位安装包和便携包，核对两者的哈希及包内样式。在开发机打开实际打包程序，定位新版首页、搜索框和 Word 工具入口，并打开 Word 页面。记录见 `.work/ui-refresh/package-smoke-final.json`。 |
+| 断网启动 | 在 Windows 11 断网沙盒中将实际便携目录复制到沙盒本地并启动。截图确认新版首页和 13 项工具全部显示。沙盒脚本未读到首页标题，未继续点击工具。启动画面和脚本记录保留在 `.work/ui-refresh/sandbox-evidence-confirm/`。 |
+| 后续验证 | 新界面包待用干净 Windows 10 和 Windows 11 做断网安装与整包回归。Windows 10 实机去背景、曾出现的窗口退出、真实系统缩放切换及跨屏移动仍待复验。 |
+
+新版预览位于 `.work/ui-refresh/candidate-final/dist/`。启动文件为 `FreeBox/FreeBox.exe`，同目录的 `SHA256SUMS.txt` 用于核对安装包和便携包。早先验收包和截图保留。 [交接入口](HANDOFF.md#本机复验和构建)
+
 ## 2026-12-07 · 识别兼容修复与整包复验
 
 续接提交 `5019593`。保留 Windows 10 旧处理器配置上的启动修复，并继续处理图片转文字首用失败。确认为语言模型与旧处理器的兼容问题，以及 Windows 临时目录编码问题。分别修复后重建 0.2.3 安装包和便携包。

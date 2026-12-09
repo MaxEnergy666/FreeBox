@@ -20,7 +20,9 @@ def create_app() -> QApplication:
     app.setStyle("Fusion")
     app.setFont(QFont("Microsoft YaHei UI", 10))
     theme = Path(__file__).parent / "ui" / "styles" / "freebox.qss"
-    app.setStyleSheet(theme.read_text(encoding="utf-8"))
+    app.setStyleSheet(
+        theme.read_text(encoding="utf-8").replace("@assets/", f"{ASSETS.as_posix()}/")
+    )
     return app
 
 

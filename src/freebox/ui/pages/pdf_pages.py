@@ -26,7 +26,7 @@ from freebox.tools.pdf.pages import (
 )
 from freebox.tools.pdf.source import PdfInfo, inspect_pdf
 from freebox.ui.preferences import preferred_output
-from freebox.ui.widgets import DropArea, button, label, picture
+from freebox.ui.widgets import DropArea, button, label, picture, tool_badge
 
 
 class PdfPagesPage(QWidget):
@@ -45,7 +45,7 @@ class PdfPagesPage(QWidget):
 
         heading = QHBoxLayout()
         heading.setSpacing(14)
-        heading.addWidget(picture(PAGES_TOOL.icon, 56))
+        heading.addWidget(tool_badge(PAGES_TOOL, 56))
         titles = QVBoxLayout()
         titles.setSpacing(2)
         titles.addWidget(label(self.tr(PAGES_TOOL.title), "PageTitle"))

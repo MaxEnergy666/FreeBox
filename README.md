@@ -4,20 +4,20 @@
 
 **Simple, Free, Private.** 免费、开源的本地个人效率工具箱。
 
-![FreeBox 0.2.3 Windows 11 断网实测首页，左侧有工具导航和设置，右侧可搜索并打开工具](docs/images/v0.2.3-release-home-win11.png)
+![FreeBox 新版首页。左侧可切换工具，右侧可搜索并浏览分组工具。](docs/images/v0.2.3-refresh-home.png)
 
 ## 获取 Windows 预览版
 
-当前开发预览为 **0.2.3**，首个正式版正在开发。已接续原开发机的用户可以在 `.work/first-release/ocr-unicode-candidate/dist/` 找到本轮验收包。另行从源码构建时，从 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
+当前开发预览为 **0.2.3**，首个正式版正在开发。本机的新界面预览包位于 `.work/ui-refresh/candidate-final/dist/`。从源码构建后，可在 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
 
 - **FreeBox-Setup-x64.exe**。双击后按提示安装。支持选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
 - **FreeBox-Portable-x64.zip**。完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
 
 从当前源码生成的两个版本均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、PDF 压缩、图片压缩、图片格式转换、尺寸调整、证件照裁剪、图片转文字、图片去背景、二维码生成、Excel 转 CSV 和批量重命名，自带所需运行组件。文件在本机处理，无需登录。转换和导出保留原件，批量重命名经确认后修改原文件的名称。
 
-两种新版均已在断网 Windows 11 中实测 13 项工具的正常流程。新版安装包通过普通账户安装、升级和卸载，设置重开保留和应用缩放下的键盘导出也已验证。Windows 10 两种新版均已复核 12 项工具的输出，包括中英文识别，安装版也已通过卸载检查。完整的测试范围和待复验项见进度记录。 [首发前实测](docs/PROGRESS.md#2026-12-07--识别兼容修复与整包复验)
+新界面已在 Windows 11 实测首页、搜索、小窗布局及键盘导出。上一批候选包在断网 Windows 11 验证了 13 项工具的正常流程、普通账户安装、升级和卸载。在 Windows 10 已核对其中 12 项工具的输出和安装版卸载，图片去背景仍待实机确认。新界面包的干净系统断网复验见进度记录。 [新界面实测](docs/PROGRESS.md#2026-12-09--桌面界面改版) · [上一批整包验收](docs/PROGRESS.md#2026-12-07--识别兼容修复与整包复验)
 
-预览安装包尚未签名。Windows 11 在模拟网络下载后显示“无法验证发布者”。 [实测记录](docs/PROGRESS.md)
+预览安装包尚未签名。上一批候选包在 Windows 11 模拟网络下载后曾显示“无法验证发布者”。 [实测记录](docs/PROGRESS.md)
 
 ## 首发计划
 
@@ -26,9 +26,10 @@
 ## 设置与键盘操作
 
 - 在左侧打开 **设置**，选择 **默认保存位置**。关闭后重新打开，软件会记住这个文件夹，并优先用它保存各工具的导出结果。导出时仍可以为本次任务另选位置。所选目录不可用时，恢复各工具原有的默认保存位置。
+- 首页按文档、图片、文本和文件管理浏览。点击工具整行即可打开，缩小窗口后工具列表自动改为单列。
 - 按 **Ctrl+F** 搜索工具，按 **Enter** 打开第一项匹配结果。按 **Tab** 移到下一个输入框或按钮，按 **空格** 操作有焦点的按钮。
 
-![Windows 11 断网实测，FreeBox 在 150% 应用缩放下保存了默认文件夹](docs/images/v0.2.3-release-settings-win11.png)
+![新版设置页可查看、选择和清除默认保存位置](docs/images/v0.2.3-refresh-settings.png)
 
 ## 图片去背景
 
@@ -38,7 +39,7 @@
 
 安装版和便携版自带所需组件，首次使用也可断网。建议选主体清楚、和背景容易区分的照片，保存前先检查轮廓。
 
-![Windows 11 断网安装版实测，左右对照原图与透明背景的咖啡杯](docs/images/v0.2.3-release-background-win11.png)
+![新版去背景工具对照原图与透明背景的咖啡杯](docs/images/v0.2.3-refresh-background.png)
 
 咖啡杯样张由 Rachel Michetti 提供，采用 CC0。 [样张来源](https://scikit-image.org/docs/0.26.x/api/skimage.data.html#skimage.data.coffee)
 
@@ -50,7 +51,7 @@
 
 识别期间可以取消。安装版和便携版自带识别组件和语言文件，首次使用也无需联网。清晰、正向的印刷文字更容易识别，保存前可先核对结果。
 
-![Windows 10 断网实测，FreeBox 按原顺序识别并保存三行中英文](docs/images/v0.2.3-release-ocr-win10.png)
+![新版图片转文字实测，按原顺序识别并保存三行中英文](docs/images/v0.2.3-refresh-ocr.png)
 
 ## 证件照裁剪
 
@@ -100,7 +101,7 @@
 
 原图和已有结果会保留。未设置默认保存位置时，压缩结果会保存在原图旁边。也可在工具页为本次压缩另选目录。
 
-[查看 Windows 11 断网实测的图片压缩结果](docs/images/v0.2.3-release-image-compression-win11.png)
+[查看新版图片压缩实测结果](docs/images/v0.2.3-refresh-image-compression.png)
 
 ## 图片格式转换和尺寸调整
 
@@ -117,7 +118,7 @@
 
 未设置默认保存位置时会保存到列表中第一份 PDF 所在的文件夹。同名输出会追加编号。遇到损坏或有打开密码的文件，选中条目可查看原因。
 
-![Windows 11 断网实测，两份 PDF 合并成一份三页文件](docs/images/v0.2.3-release-pdf-merge-win11.png)
+![新版 PDF 合并实测，两份 PDF 合并成一份三页文件](docs/images/v0.2.3-refresh-pdf-merge.png)
 
 ## PDF 拆分与提取
 
@@ -136,7 +137,7 @@
 
 原 Word 文件会保留。已有同名 PDF 时会自动追加编号。转换时关闭宏和外部链接更新。只通过外部链接引用、且文件中没有缓存的图片可能无法显示。复杂排版遇到缺失字体时，转换后可能略有差异。
 
-[查看 Windows 11 断网实测的 Word 转换和损坏文件提示](docs/images/v0.2.3-release-word-win11.png)
+[查看新版 Word 转 PDF 实测结果](docs/images/v0.2.3-refresh-word.png)
 
 ## 从源码开发
 

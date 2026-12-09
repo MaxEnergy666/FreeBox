@@ -28,7 +28,7 @@ from freebox.tools.file.rename import (
     preview_renames,
     rename_file,
 )
-from freebox.ui.widgets import DropArea, button, label, picture
+from freebox.ui.widgets import DropArea, button, label, tool_badge
 
 
 class RenamePage(QWidget):
@@ -46,7 +46,7 @@ class RenamePage(QWidget):
         layout.setSpacing(14)
         heading = QHBoxLayout()
         heading.setSpacing(14)
-        heading.addWidget(picture(RENAME_TOOL.icon, 56))
+        heading.addWidget(tool_badge(RENAME_TOOL, 56))
         titles = QVBoxLayout()
         titles.addWidget(label(self.tr(RENAME_TOOL.title), "PageTitle"))
         titles.addWidget(label(self.tr("只修改文件名，文件内容和扩展名保持原样。"), "Muted"))

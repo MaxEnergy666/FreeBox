@@ -24,7 +24,7 @@ from freebox.tools.pdf.compression import (
 )
 from freebox.tools.pdf.source import PdfInfo, inspect_pdf
 from freebox.ui.preferences import preferred_output
-from freebox.ui.widgets import DropArea, button, label, picture
+from freebox.ui.widgets import DropArea, button, label, picture, tool_badge
 
 
 class PdfCompressionPage(QWidget):
@@ -43,7 +43,7 @@ class PdfCompressionPage(QWidget):
 
         heading = QHBoxLayout()
         heading.setSpacing(14)
-        heading.addWidget(picture(PDF_COMPRESS_TOOL.icon, 56))
+        heading.addWidget(tool_badge(PDF_COMPRESS_TOOL, 56))
         titles = QVBoxLayout()
         titles.addWidget(label(self.tr(PDF_COMPRESS_TOOL.title), "PageTitle"))
         titles.addWidget(label(self.tr(PDF_COMPRESS_TOOL.description), "Muted"))

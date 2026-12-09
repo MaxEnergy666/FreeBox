@@ -4,11 +4,49 @@ import pytest
 from PySide6.QtCore import QMimeData, QPoint, QPointF, Qt, QUrl
 from PySide6.QtGui import QDesktopServices, QDragEnterEvent, QDropEvent
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QBoxLayout, QLabel, QPushButton
 
 from freebox.main import create_app
 from freebox.tools.document.word_to_pdf import WORD_TOOL
+from freebox.tools.image.background import BACKGROUND_TOOL
 from freebox.ui.main_window import MainWindow
+
+
+def test_catalog_reflows_and_hides_empty_groups():
+    app = QApplication.instance() or create_app()
+    window = MainWindow()
+    window.resize(1120, 780)
+    window.show()
+    try:
+        app.processEvents()
+        assert window.catalog.columns.direction() == QBoxLayout.Direction.LeftToRight
+        assert all(card.isVisible() for card in window.cards.values())
+
+        window.resize(760, 490)
+        app.processEvents()
+        assert window.catalog.columns.direction() == QBoxLayout.Direction.TopToBottom
+        assert window.home.horizontalScrollBar().maximum() == 0
+        window.search.setText("抠图")
+        app.processEvents()
+        assert not window.groups[WORD_TOOL.category].isVisible()
+        assert window.groups[BACKGROUND_TOOL.category].isVisible()
+        entry = window.cards[BACKGROUND_TOOL].findChild(QPushButton)
+        assert entry.accessibleName() == BACKGROUND_TOOL.title
+        summary = entry.findChild(QLabel, "CardSummary")
+        assert entry.rect().contains(summary.mapTo(entry, summary.rect().bottomRight()))
+        QTest.mouseClick(entry, Qt.MouseButton.LeftButton)
+        assert window.background_page.isVisible()
+
+        window.show_home()
+        window.search.setText("没有这个工具")
+        assert window.empty.isVisible()
+        assert not window.catalog.isVisible()
+        window.search.clear()
+        assert window.catalog.isVisible()
+        assert all(card.isVisible() for card in window.cards.values())
+    finally:
+        window.close()
+        app.processEvents()
 
 
 @pytest.mark.integration

@@ -23,7 +23,7 @@ from freebox.tools.text.qrcode import (
     generate_qrcode,
 )
 from freebox.ui.preferences import preferred_output
-from freebox.ui.widgets import button, label, picture
+from freebox.ui.widgets import button, label, tool_badge
 
 
 class QrcodePage(QWidget):
@@ -40,7 +40,7 @@ class QrcodePage(QWidget):
 
         heading = QHBoxLayout()
         heading.setSpacing(14)
-        heading.addWidget(picture(QRCODE_TOOL.icon, 56))
+        heading.addWidget(tool_badge(QRCODE_TOOL, 56))
         titles = QVBoxLayout()
         titles.setSpacing(2)
         titles.addWidget(label(self.tr(QRCODE_TOOL.title), "PageTitle"))

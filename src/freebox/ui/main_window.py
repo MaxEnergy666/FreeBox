@@ -3,6 +3,7 @@ from functools import partial
 from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
+    QBoxLayout,
     QFrame,
     QHBoxLayout,
     QLineEdit,
@@ -29,6 +30,7 @@ from freebox.tools.pdf.compression import PDF_COMPRESS_TOOL
 from freebox.tools.pdf.merge import MERGE_TOOL
 from freebox.tools.pdf.pages import PAGES_TOOL
 from freebox.tools.text.qrcode import QRCODE_TOOL
+from freebox.ui.icons import line_icon
 from freebox.ui.pages.background import BackgroundPage
 from freebox.ui.pages.compression import CompressionSettings
 from freebox.ui.pages.excel_to_csv import ExcelToCsvPage
@@ -43,7 +45,30 @@ from freebox.ui.pages.rename import RenamePage
 from freebox.ui.pages.settings import SettingsPage
 from freebox.ui.pages.word import WordPage
 from freebox.ui.preferences import Preferences
-from freebox.ui.widgets import button, label, picture
+from freebox.ui.widgets import button, label, picture, tool_badge
+
+CATALOG_COLUMNS = (
+    ("PDF 与文档", "文本工具"),
+    ("图片处理", "文件管理"),
+)
+
+
+class Catalog(QWidget):
+    def __init__(self) -> None:
+        super().__init__()
+        self.columns = QBoxLayout(QBoxLayout.Direction.TopToBottom, self)
+        self.columns.setContentsMargins(0, 0, 0, 0)
+        self.columns.setSpacing(22)
+
+    def resizeEvent(self, event) -> None:
+        direction = (
+            QBoxLayout.Direction.LeftToRight
+            if event.size().width() >= 680
+            else QBoxLayout.Direction.TopToBottom
+        )
+        if self.columns.direction() != direction:
+            self.columns.setDirection(direction)
+        super().resizeEvent(event)
 
 
 class MainWindow(QMainWindow):
@@ -51,7 +76,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("FreeBox")
         self.setMinimumSize(720, 440)
-        self.resize(1060, 716)
+        self.resize(1120, 780)
 
         self.preferences = preferences if preferences is not None else Preferences()
         self.settings_page = SettingsPage(self.preferences)
@@ -92,17 +117,17 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(root)
 
         rail = QFrame(objectName="Rail")
-        rail.setFixedWidth(204)
+        rail.setFixedWidth(190)
         sidebar = QVBoxLayout(rail)
-        sidebar.setContentsMargins(16, 24, 16, 16)
-        sidebar.setSpacing(9)
+        sidebar.setContentsMargins(13, 20, 13, 12)
+        sidebar.setSpacing(4)
         logo = QHBoxLayout()
         logo.setContentsMargins(6, 0, 0, 0)
         logo.setSpacing(10)
-        logo.addWidget(picture("freebox", 37))
+        logo.addWidget(picture("freebox", 34))
         logo.addWidget(label("FreeBox", "Brand"), 1)
         sidebar.addLayout(logo)
-        sidebar.addSpacing(26)
+        sidebar.addSpacing(17)
 
         self.navigation = QScrollArea(objectName="ToolNavigation")
         self.navigation.setFrameShape(QFrame.Shape.NoFrame)
@@ -112,13 +137,17 @@ class MainWindow(QMainWindow):
         nav_content.setAutoFillBackground(False)
         nav_links = QVBoxLayout(nav_content)
         nav_links.setContentsMargins(0, 0, 0, 0)
-        nav_links.setSpacing(9)
+        nav_links.setSpacing(3)
         self.home_link = button(self.tr("首页"), "Nav")
         self.home_link.setCheckable(True)
         self.home_link.clicked.connect(self.show_home)
         nav_links.addWidget(self.home_link)
         self.tool_links = {}
+        previous_category = None
         for info in self.tools:
+            if info.category != previous_category:
+                nav_links.addWidget(label(self.tr(info.category), "NavGroup"))
+                previous_category = info.category
             link = button(self.tr(info.title), "Nav")
             link.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
             link.setCheckable(True)
@@ -141,7 +170,7 @@ class MainWindow(QMainWindow):
         sidebar.addWidget(about)
         foot = QFrame(objectName="RailFooter")
         foot_layout = QHBoxLayout(foot)
-        foot_layout.setContentsMargins(8, 12, 4, 0)
+        foot_layout.setContentsMargins(8, 10, 4, 0)
         foot_layout.addWidget(label(self.tr("本地运行"), "Offline"), 1)
         foot_layout.addWidget(label(f"v{__version__}", "Version"))
         sidebar.addWidget(foot)
@@ -153,7 +182,7 @@ class MainWindow(QMainWindow):
         workspace_layout.setSpacing(0)
         header = QFrame(objectName="TopBar")
         header_layout = QHBoxLayout(header)
-        header_layout.setContentsMargins(34, 13, 34, 13)
+        header_layout.setContentsMargins(30, 12, 30, 12)
         self.breadcrumb = label("", "Breadcrumb")
         header_layout.addWidget(self.breadcrumb)
         header_layout.addStretch()
@@ -184,50 +213,73 @@ class MainWindow(QMainWindow):
     def build_home(self) -> QWidget:
         home = QWidget()
         content = QVBoxLayout(home)
-        content.setContentsMargins(34, 28, 34, 28)
-        content.setSpacing(16)
+        content.setContentsMargins(30, 25, 30, 25)
+        content.setSpacing(23)
 
         intro = QFrame(objectName="Intro")
         intro_layout = QVBoxLayout(intro)
-        intro_layout.setContentsMargins(24, 21, 24, 24)
-        intro_layout.setSpacing(10)
-        intro_layout.addWidget(label(self.tr("个人效率工具箱"), "PageTitle"))
-        intro_layout.addWidget(label(self.tr("文件在本机处理，无需上传。"), "Muted"))
+        intro_layout.setContentsMargins(23, 18, 23, 20)
+        intro_layout.setSpacing(5)
+        intro_layout.addWidget(label(self.tr("个人效率工具箱"), "HomeTitle"))
+        intro_layout.addWidget(label(self.tr("文件在本机处理，无需上传。"), "IntroNote"))
+        intro_layout.addSpacing(8)
         self.search = QLineEdit()
         self.search.setObjectName("ToolSearch")
         self.search.setAccessibleName(self.tr("搜索工具"))
-        self.search.setPlaceholderText(self.tr("搜索工具，例如 Word 或 PDF"))
+        self.search.setPlaceholderText(self.tr("搜索工具，例如 PDF、压缩或抠图"))
         self.search.setClearButtonEnabled(True)
+        self.search.addAction(
+            line_icon("search", "#42645d", 18), QLineEdit.ActionPosition.LeadingPosition
+        )
         self.search.textChanged.connect(self.filter_tools)
         self.search.returnPressed.connect(self.open_search_result)
-        intro_layout.addWidget(self.search)
+        search_row = QHBoxLayout()
+        search_row.setSpacing(10)
+        search_row.addWidget(self.search, 1)
+        search_row.addWidget(label("Ctrl+F", "ShortcutHint"))
+        intro_layout.addLayout(search_row)
         content.addWidget(intro)
 
-        content.addSpacing(10)
-        content.addWidget(label(self.tr("常用工具"), "SectionTitle"))
-        for info in self.tools:
-            card = QFrame(objectName="Panel")
-            row = QHBoxLayout(card)
-            row.setContentsMargins(18, 19, 18, 19)
-            row.setSpacing(16)
-            row.addWidget(picture(info.icon, 56))
-            details = QVBoxLayout()
-            details.setSpacing(3)
-            details.addWidget(label(self.tr(info.title), "CardTitle"))
-            description = label(self.tr(info.description), "Muted")
-            description.setWordWrap(True)
-            details.addWidget(description)
-            row.addLayout(details, 1)
-            use = button(self.tr("打开工具"), "Primary")
-            use.clicked.connect(partial(self.open_tool, info))
-            row.addWidget(use)
-            self.cards[info] = card
-            content.addWidget(card)
+        self.catalog = Catalog()
+        self.groups = {}
+        self.catalog_columns = []
+        for categories in CATALOG_COLUMNS:
+            column = QWidget()
+            column_layout = QVBoxLayout(column)
+            column_layout.setContentsMargins(0, 0, 0, 0)
+            column_layout.setSpacing(17)
+            for category in categories:
+                section = QWidget()
+                section_layout = QVBoxLayout(section)
+                section_layout.setContentsMargins(0, 0, 0, 0)
+                section_layout.setSpacing(7)
+                section_layout.addWidget(label(self.tr(category), "CatalogTitle"))
+                panel = QFrame(objectName="CatalogPanel")
+                entries = QVBoxLayout(panel)
+                entries.setContentsMargins(5, 5, 5, 5)
+                entries.setSpacing(1)
+                for info in self.tools:
+                    if info.category == category:
+                        card = self.build_tool_entry(info)
+                        self.cards[info] = card
+                        entries.addWidget(card)
+                section_layout.addWidget(panel)
+                column_layout.addWidget(section)
+                self.groups[category] = section
+            column_layout.addStretch()
+            self.catalog.columns.addWidget(column, 1)
+            self.catalog_columns.append((column, categories))
+        content.addWidget(self.catalog)
 
-        self.empty = label(self.tr("没有找到匹配的工具。"), "Muted")
+        self.empty = label(
+            self.tr("没有找到匹配的工具。可以试试文件格式或其他关键词。"), "EmptySearch"
+        )
+        self.empty.setWordWrap(True)
         self.empty.hide()
         content.addWidget(self.empty)
-        self.more = label(self.tr("更多工具（计划） · 音频转文字等功能将在首发后安排。"), "Muted")
+        self.more = label(
+            self.tr("更多工具（计划） · 音频转文字等功能将在首发后安排。"), "CatalogNote"
+        )
         self.more.setWordWrap(True)
         content.addWidget(self.more)
         content.addStretch()
@@ -240,16 +292,56 @@ class MainWindow(QMainWindow):
         home.setAutoFillBackground(False)
         return scroll
 
+    def build_tool_entry(self, info: ToolInfo) -> QFrame:
+        card = QFrame()
+        layout = QHBoxLayout(card)
+        layout.setContentsMargins(0, 0, 0, 0)
+        title = self.tr(info.title)
+        description = self.tr(info.description)
+        use = button("", "ToolEntry")
+        use.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+        use.setAccessibleName(title)
+        use.setAccessibleDescription(description)
+        use.clicked.connect(partial(self.open_tool, info))
+
+        row = QHBoxLayout(use)
+        row.setContentsMargins(8, 7, 8, 7)
+        row.setSpacing(11)
+        icon = tool_badge(info, 34)
+        details = QWidget()
+        text = QVBoxLayout(details)
+        text.setContentsMargins(0, 0, 0, 0)
+        text.setSpacing(1)
+        text.addWidget(label(title, "CardTitle"))
+        note = label(description, "CardSummary")
+        note.setWordWrap(True)
+        text.addWidget(note)
+        chevron = label("", "ToolChevron")
+        chevron.setPixmap(line_icon("chevron", "#5e716d", 15).pixmap(15))
+        for child in (icon, details, chevron):
+            child.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        row.addWidget(icon)
+        row.addWidget(details, 1)
+        row.addWidget(chevron)
+        layout.addWidget(use)
+        return card
+
     def filter_tools(self, query: str) -> None:
         terms = query.casefold().split()
-        found = False
+        found = set()
         for info, card in self.cards.items():
             searchable = " ".join(
                 (info.title, info.category, info.description, *info.formats, *info.aliases)
             ).casefold()
             visible = all(term in searchable for term in terms)
             card.setVisible(visible)
-            found = found or visible
+            if visible:
+                found.add(info.category)
+        for category, group in self.groups.items():
+            group.setVisible(category in found)
+        for column, categories in self.catalog_columns:
+            column.setVisible(any(category in found for category in categories))
+        self.catalog.setVisible(bool(found))
         self.empty.setVisible(not found)
         self.more.setVisible(not terms)
 

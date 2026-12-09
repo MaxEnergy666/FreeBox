@@ -25,7 +25,7 @@ from freebox.tools.file.excel_to_csv import (
     inspect_workbook,
 )
 from freebox.ui.preferences import preferred_output
-from freebox.ui.widgets import button, label, picture
+from freebox.ui.widgets import button, label, picture, tool_badge
 
 
 class ExcelToCsvPage(QWidget):
@@ -47,7 +47,7 @@ class ExcelToCsvPage(QWidget):
 
         heading = QHBoxLayout()
         heading.setSpacing(14)
-        heading.addWidget(picture(EXCEL_TO_CSV_TOOL.icon, 56))
+        heading.addWidget(tool_badge(EXCEL_TO_CSV_TOOL, 56))
         titles = QVBoxLayout()
         titles.setSpacing(2)
         titles.addWidget(label(self.tr(EXCEL_TO_CSV_TOOL.title), "PageTitle"))
