@@ -11,6 +11,12 @@
 
 产品必须免费、开源、离线。文件不上传，原件和已有输出默认保留。Windows 完整包要自带运行组件。文档转换要禁止宏执行和外部链接更新。已有授权允许同步代码及文档到上述仓库。每轮验收后写清提交、推送并核对仓库记录。
 
+## 当前交接点
+
+下一项是**调整桌面前端内容**，具体页面、文案和布局以用户在新对话提供的要求为准。当前界面基线是 `8ed52b7` 的桌面改版，清理和验收记录截至 `c4a060e`。这轮整理交接，桌面界面沿用该基线。 [界面改版](PROGRESS.md#2026-12-09--桌面界面改版) · [交接复查](PROGRESS.md#2026-12-09--前端调整交接)
+
+要直接查看当前界面，双击 `D:\Desktop\FreeBox\.work\ui-refresh\candidate-final\dist\FreeBox\FreeBox.exe`。从源码查看修改效果，可在项目根目录用现有环境运行 `.\.work\first-release\compat-venv\Scripts\python.exe -m freebox`。README 的[首页截图](images/v0.2.3-refresh-home.png)可用于改版前后对照。
+
 ## 已有功能与验收
 
 当前版本为开发预览 `0.2.3`，已进入首发前集中验收。首页原型中的 11 张首发工具卡片均已实现，PDF 拆分与提取共用一个入口。图片格式转换和尺寸调整继续随首发提供。最新候选包加入默认保存位置、键盘搜索和缩放下的滚动。音频转文字安排在首发后。 [首发范围](PRD.md#30-首发范围) · [首发前实测](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)
@@ -124,15 +130,17 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 后续验收使用本机和 Windows 11 断网沙盒。按用户决定停止 Windows 10 复验，历史实测仍按原版本记录。
 
-1. 用新版界面包在 Windows 11 断网沙盒复验安装、搜索、13 项工具流程和卸载，补测普通账户安装、升级、用户设置保留及损坏和加密 Word 的逐条错误提示。本机继续检查真实系统缩放切换和跨屏移动。 [上一批整包实测](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)
-2. 确认微软运行库分发许可，准备对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。 [产品需求](PRD.md)
+1. 按新对话中的要求调整界面内容。首页、导航和搜索在 [main_window.py](../src/freebox/ui/main_window.py)，各工具页和设置在 [pages](../src/freebox/ui/pages)，共用样式在 [freebox.qss](../src/freebox/ui/styles/freebox.qss)，控件和图标分别在 [widgets.py](../src/freebox/ui/widgets.py) 与 [icons.py](../src/freebox/ui/icons.py)。各工具的标题、简介和搜索别名由对应 [工具模块](../src/freebox/tools) 中的 `ToolInfo` 声明提供。 [PRD 第 5 章](PRD.md#5-用户体验设计)
+2. 界面调整后，在本机打开实际窗口，核对改动涉及的文字、导航和操作。检查宽窄窗口、搜索、键盘操作及设置保留。界面变化所涉及的 README 截图在实测后更新。当前可运行 `.work/ui-refresh/capture.py` 做快速回归，提供新的输出目录并传入 `quick`，让旧截图、设置和样张仍可作为对照。 [已验证的基线](PROGRESS.md#2026-12-09--前端调整交接)
+3. 界面调整后继续整包验收。用 Windows 11 断网沙盒复验安装、卸载、搜索和 13 项工具，补测普通账户安装、升级、设置保留及损坏和加密 Word 的逐条错误提示。本机继续检查真实系统缩放切换和跨屏移动。 [上一批整包实测](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)
+4. 确认微软运行库分发许可和对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。 [产品需求](PRD.md)
 
-## 可粘贴给 CodeBuddy
+## 可复制到新对话
 
 ```text
-请在 D:\Desktop\FreeBox 接续 FreeBox。先读 AGENTS.md、docs/HANDOFF.md、docs/PRD.md、docs/ROADMAP.md、docs/PROGRESS.md 和 docs/ARCHITECTURE.md。核对工作区、Git 状态、工具和验收记录，保留现有文件、未提交改动及本机验收材料。
+请在 D:\Desktop\FreeBox 接续 FreeBox。本轮先调整桌面前端内容，具体页面、文案和布局以我在这个对话中提供的说明和截图为准。
 
-当前是 0.2.3 开发预览。PRD 3.0 中的 11 张首发卡片已实现，图片格式转换和尺寸调整继续提供。音频转文字放在首发后。
+先读 AGENTS.md、docs/HANDOFF.md、docs/PRD.md、docs/ROADMAP.md、docs/PROGRESS.md 和 docs/ARCHITECTURE.md，核对当前工作区、Git 状态、工具和验收记录。保留现有文件、未提交改动和 .work 下的本机验收材料。当前是 0.2.3 开发预览，保留 13 项已有工具。音频转文字放在首发后。软件保持免费、开源、离线，原件和已有输出默认保留。
 
-先查看进度文档顶部的清理和复验记录。最新预览包在 .work/ui-refresh/candidate-final/dist/，可直接运行其中的 FreeBox/FreeBox.exe。按路线图在本机和 Windows 11 断网沙盒补齐复验和发布准备。Windows 10 复验已停止。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
+先打开 .work\ui-refresh\candidate-final\dist\FreeBox\FreeBox.exe 看当前界面，按交接文档定位相关页面。修改后在本机打开实际窗口复测，核对宽窄窗口、搜索、键盘操作和受影响的工具流程。保留 Windows 11 断网沙盒验收，Windows 10 已停止追加测试。验收后更新进度、路线图和 README 中受影响的内容与实测截图，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布前先取得我的授权。每次回复开头说明当前待办，用中文直接汇报实测结果和剩余事项。
 ```
