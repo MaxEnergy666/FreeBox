@@ -84,31 +84,35 @@ P0 集中验收留在 `.work/p0-v023/attempt-03/`。优先看 `verification.json
 
 Excel 转 CSV 的核心代码在 `src/freebox/tools/file/excel_to_csv.py`，工作表选择与后台导出界面在 `src/freebox/ui/pages/excel_to_csv.py`。应用依赖 `openpyxl==3.1.5` 及传递依赖 `et-xmlfile==2.0.0`。本机窗口材料在 `.work/excel-acceptance/`；断网沙盒汇总、便携版结果与安装版记录在 `.work/excel-sandbox/verification.json`、`.work/excel-sandbox/attempt-02/` 和 `.work/excel-sandbox-installed/attempt-04/`。OpenCV 只用于本机验收。当前完整包随图片去背景功能附带 NumPy。 [第三方声明](../THIRD_PARTY_NOTICES.md)
 
-批量重命名的文件检查和改名操作在 `src/freebox/tools/file/rename.py`，预览和确认界面在 `src/freebox/ui/pages/rename.py`。该轮 0.2.3 预览包位于 `.work/rename-sandbox/final-packages/dist/`。便携包 SHA-256 为 `82fbaef607e3a66879a6c4c5e24b48f30ac36b584e8501bec120e2690b7edd13`，安装包为 `0760e67b16ec9ea5ea127d0391738eb77db3796ad834719a2dc133fc978a5d42`。
+批量重命名的文件检查和改名操作在 `src/freebox/tools/file/rename.py`，预览和确认界面在 `src/freebox/ui/pages/rename.py`。该轮两种包已清理，校验值保留在 `.work/rename-sandbox/final-packages/dist/SHA256SUMS.txt`。
 
 重命名验收汇总在 `.work/rename-sandbox/final-verification.json`，便携版材料在 `attempt-05`，安装版材料在 `attempt-08`。上述本机验收目录包括运行日志、截图和逐份核对过的测试文件。 [验收范围](PROGRESS.md#2026-12-06--批量重命名与断网沙盒验收)
 
-PDF 压缩逻辑在 `src/freebox/tools/pdf/compression.py`，窗口在 `src/freebox/ui/pages/pdf_compression.py`。含 PDF 压缩的 0.2.3 预览放在 `.work/pdf-compression/final-build/dist/`，可进入其 `FreeBox` 文件夹运行 `FreeBox.exe`。 [PDF 压缩专项](PROGRESS.md#2026-12-07--pdf-压缩与断网沙盒验收)
+PDF 压缩逻辑在 `src/freebox/tools/pdf/compression.py`，窗口在 `src/freebox/ui/pages/pdf_compression.py`。该轮专项包已清理，可用下文的最新候选包复验。 [PDF 压缩专项](PROGRESS.md#2026-12-07--pdf-压缩与断网沙盒验收)
 
 PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09203833c79619f5843cb6d83`，安装包为 `4fa71c5002f3227c7a12fa770c3ec95f386d26141b8532bf84deec85d7a52bb3`。同一工作区的 `.work/pdf-compression/verification.json` 汇总两种包的实测和校验。
 
-证件照裁剪的处理逻辑在 `src/freebox/tools/image/id_photo.py`，预览与调整界面在 `src/freebox/ui/pages/id_photo.py`。包含证件照裁剪的新版预览放在 `.work/id-photo/build/dist/`，可进入其 `FreeBox` 文件夹打开 `FreeBox.exe`。其他轮次的预览包和测试材料分别保留。 [证件照专项](PROGRESS.md#2026-12-07--证件照裁剪与断网沙盒验收)
+证件照裁剪的处理逻辑在 `src/freebox/tools/image/id_photo.py`，预览与调整界面在 `src/freebox/ui/pages/id_photo.py`。该轮专项包已清理，可用下文的最新候选包复验。 [证件照专项](PROGRESS.md#2026-12-07--证件照裁剪与断网沙盒验收)
 
 证件照裁剪轮的便携包 SHA-256 为 `8cbc77b7556972b07f090c61466287d15f146d3adfb8b73b24367aa2ea971db6`，安装包为 `5b250bcaf6c70975eff173cb38144c8b2f58aa2e5a717fe701747f0eb746c5f2`。验收汇总在 `.work/id-photo/verification.json`，该目录下的 `attempt-portable`、`attempt-installed` 保留可复查的截图和结果。
 
-图片转文字的处理逻辑在 `src/freebox/tools/image/ocr.py`，界面在 `src/freebox/ui/pages/ocr.py`。该轮预览位于 `.work/ocr/build/dist/`。当前识别组件和语言模型通过 `scripts/prepare_tesseract.py` 准备，保存在 `.work/TesseractBest/`。 [图片转文字专项](PROGRESS.md#2026-12-07--图片转文字与断网沙盒验收)
+图片转文字的处理逻辑在 `src/freebox/tools/image/ocr.py`，界面在 `src/freebox/ui/pages/ocr.py`。该轮专项包已清理。当前识别组件和语言模型通过 `scripts/prepare_tesseract.py` 准备，保存在 `.work/TesseractBest/`。 [图片转文字专项](PROGRESS.md#2026-12-07--图片转文字与断网沙盒验收)
 
 图片转文字轮的验收汇总在 `.work/ocr/verification.json`。便携包 SHA-256 为 `0a0d7c8a4ba4578c1a5e3a67813cb889667cc9788f8fdca667475acd18e859ed`，安装包为 `13879d090dca1dbcaff8a9f42ea2e087b8a53495baa2128e244eefe6c3a82feb`。对应截图、日志与文本分别保留在 `.work/ocr/attempt-portable-final/` 和 `.work/ocr/attempt-installed-final/`。
 
-图片去背景的处理逻辑在 `src/freebox/tools/image/background.py`，界面在 `src/freebox/ui/pages/background.py`。模型由 `scripts/prepare_background_model.py` 准备，保存在 `.work/BiRefNet/`。图片去背景专项预览保留在 `.work/background/final-build/dist/`。 [图片去背景专项](PROGRESS.md#2026-12-07--图片去背景与断网沙盒验收)
+图片去背景的处理逻辑在 `src/freebox/tools/image/background.py`，界面在 `src/freebox/ui/pages/background.py`。模型由 `scripts/prepare_background_model.py` 准备，保存在 `.work/BiRefNet/`。该轮专项包已清理，验收汇总、截图、日志和 PNG 仍可查阅。 [图片去背景专项](PROGRESS.md#2026-12-07--图片去背景与断网沙盒验收)
 
 图片去背景验收汇总在 `.work/background/final-verification.json`。最终便携包 SHA-256 为 `7e4e554e37c0ccf0dddf194e57045e8b42c9e388788ec779dc4e4ea28152fee8`，安装包为 `7e11069de0c8c898313baf0f3175bb6c8ca0f28f92e11c35f722f3ac3846bcd8`。窗口截图、日志和 PNG 分别存放在 `attempt-birefnet-portable/`、`attempt-birefnet-installed-active/`。较早的对照和重试记录一并保留。
 
-最新 0.2.3 界面预览位于 `.work/ui-refresh/candidate-final/dist/`。可运行其中的 `FreeBox/FreeBox.exe`，也可以使用同目录的安装包或完整解压便携包。校验值见同目录的 `SHA256SUMS.txt`。上一批候选包、早期对照包和原始断网验收记录保留在 `.work/first-release/`。 [新界面实测](PROGRESS.md#2026-12-09--桌面界面改版) · [上一批整包验收](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)
+最新 0.2.3 界面预览位于 `.work/ui-refresh/candidate-final/dist/`。可运行其中的 `FreeBox/FreeBox.exe`，也可以使用同目录的安装包或完整解压便携包。上一批完整候选包位于 `.work/first-release/ocr-unicode-candidate/dist/`，两处均有校验文件。原始断网验收记录在 `.work/first-release/`。 [新界面实测](PROGRESS.md#2026-12-09--桌面界面改版) · [上一批整包验收](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)
+
+2026-12-09 按用户批准的范围，清理了旧 Windows 10 模拟环境、根目录 `dist` 的旧安装包和便携包，以及若干早期构建产物。保留当时的验收日志、截图、输出、校验文件和源码副本。32 份旧沙盒配置依赖已清理的包，若需重跑，应先按历史源码重新构建对应测试包。 [清理记录](PROGRESS.md#2026-12-09--清理本机空间并保留复验入口)
+
+新版沙盒配置在 `.work/ui-refresh/offline-ui-confirm.wsb`。上一批完整功能和普通账户升级的对照配置分别为 `.work/first-release/win11-full-ocr-unicode-final.wsb` 与 `.work/first-release/win11-standard-ocr-unicode-final.wsb`。续测前复制配置，把写入位置改到新的验收目录。
 
 本机本轮独立构建和测试环境为 `.work/first-release/compat-venv/`。从原开发环境接续构建时，按 README 重新安装本项目的当前依赖。 [构建说明](../README.md#从源码开发)
 
-本机可用 `.work/first-release/ocr-unicode-verification.json` 核对最新构建产物。最新应用缩放、设置和键盘导出证据在 `win11-full-ocr-unicode-final/`，普通账户安装、升级和卸载记录在 `win11-standard-ocr-unicode-final/`。早期运行目录保留原始失败现场，整包复验状态见进度记录。
+上一批候选包的校验记录是 `.work/first-release/ocr-unicode-verification.json`。该批包的缩放、设置和键盘导出证据在 `win11-full-ocr-unicode-final/`，普通账户安装、升级和卸载记录在 `win11-standard-ocr-unicode-final/`。早期运行目录保留原始失败现场，整包复验状态见进度记录。
 
 ## 文档一致性检查
 
@@ -118,9 +122,9 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 ## 下一轮
 
-先用新版界面包在干净系统复验安装、搜索导航及主要工具流程，再接续上一批候选包的待验证项。
+后续验收使用本机和 Windows 11 断网沙盒。按用户决定停止 Windows 10 复验，历史实测仍按原版本记录。
 
-1. 从[整包复验](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)接续。断网 Windows 10 两种包各已核对 12 项工具的 27 份新文件，含损坏及加密 Word 样张的错误提示。安装版已卸载并核对留存文件。去背景在软件模拟中两版等待 10 分钟仍无预览，宜在实际 Windows 10 机器上重跑并复查曾发生的界面退出。原始记录保留在 `.work/first-release/`。Windows 11 两种包共 56 份新输出已核对，加密及损坏 Word 都正确显示转换失败，安装版逐条详情待复查。高分屏还需在真实系统显示设置和跨屏场景下复验。
+1. 用新版界面包在 Windows 11 断网沙盒复验安装、搜索、13 项工具流程和卸载，补测普通账户安装、升级、用户设置保留及损坏和加密 Word 的逐条错误提示。本机继续检查真实系统缩放切换和跨屏移动。 [上一批整包实测](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)
 2. 确认微软运行库分发许可，准备对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。 [产品需求](PRD.md)
 
 ## 可粘贴给 CodeBuddy
@@ -130,5 +134,5 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 当前是 0.2.3 开发预览。PRD 3.0 中的 11 张首发卡片已实现，图片格式转换和尺寸调整继续提供。音频转文字放在首发后。
 
-先查看进度文档顶部的新版界面实测记录。最新预览包在 .work/ui-refresh/candidate-final/dist/，可直接运行其中的 FreeBox/FreeBox.exe。按路线图补齐新版断网环境复验和发布准备。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
+先查看进度文档顶部的清理和复验记录。最新预览包在 .work/ui-refresh/candidate-final/dist/，可直接运行其中的 FreeBox/FreeBox.exe。按路线图在本机和 Windows 11 断网沙盒补齐复验和发布准备。Windows 10 复验已停止。FreeBox 保持免费、开源、离线，文件留在本机，原件和已有输出默认保留。验收后更新进度、路线图和 README，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布请先获得我的授权。每次回复开头说明当前待办，用中文直接告诉我实测结果和剩余待办。
 ```
