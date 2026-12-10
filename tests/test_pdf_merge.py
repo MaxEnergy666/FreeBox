@@ -137,7 +137,7 @@ def test_pdf_merge_window_reorders_then_writes_expected_pages(samples, tmp_path)
 
     try:
         app.processEvents()
-        QTest.mouseClick(window.tool_links[MERGE_TOOL], Qt.MouseButton.LeftButton)
+        QTest.mouseClick(window.cards[MERGE_TOOL], Qt.MouseButton.LeftButton)
         error_file = tmp_path / "损坏.pdf"
         error_file.write_bytes(b"invalid")
         page.add_files([str(path) for path in (*samples, error_file)])

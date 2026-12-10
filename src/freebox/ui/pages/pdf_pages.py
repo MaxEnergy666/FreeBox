@@ -26,7 +26,7 @@ from freebox.tools.pdf.pages import (
 )
 from freebox.tools.pdf.source import PdfInfo, inspect_pdf
 from freebox.ui.preferences import preferred_output
-from freebox.ui.widgets import DropArea, button, label, picture, tool_badge
+from freebox.ui.widgets import DropArea, button, icon_badge, label, tool_badge
 
 
 class PdfPagesPage(QWidget):
@@ -57,7 +57,7 @@ class PdfPagesPage(QWidget):
         drop = QHBoxLayout(self.drop)
         drop.setContentsMargins(20, 17, 20, 17)
         drop.setSpacing(14)
-        drop.addWidget(picture("upload", 46))
+        drop.addWidget(icon_badge("upload", 46))
         source_text = QVBoxLayout()
         source_text.setSpacing(3)
         self.source_name = label(self.tr("拖入一份 PDF 文件"), "SectionTitle")

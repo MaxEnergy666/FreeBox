@@ -38,7 +38,7 @@ def test_qrcode_window_generates_into_chinese_space_path(tmp_path, monkeypatch) 
         assert window.empty.isHidden()
         window.search.clear()
 
-        QTest.mouseClick(window.tool_links[QRCODE_TOOL], Qt.MouseButton.LeftButton)
+        QTest.mouseClick(window.cards[QRCODE_TOOL], Qt.MouseButton.LeftButton)
         assert page.isVisible()
 
         QTest.mouseClick(page.change_output, Qt.MouseButton.LeftButton)

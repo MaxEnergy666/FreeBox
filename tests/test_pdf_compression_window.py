@@ -3,7 +3,7 @@ from time import monotonic, sleep
 
 from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QFileDialog, QPushButton
+from PySide6.QtWidgets import QApplication, QFileDialog
 
 from freebox.core.errors import TaskCancelled
 from freebox.main import create_app
@@ -36,7 +36,7 @@ def test_pdf_compression_can_be_opened_from_search_and_saved(tmp_path, monkeypat
     try:
         window.search.setText("PDF 压缩")
         app.processEvents()
-        entry = window.cards[PDF_COMPRESS_TOOL].findChild(QPushButton)
+        entry = window.cards[PDF_COMPRESS_TOOL]
         assert entry.isVisible()
         QTest.mouseClick(entry, click)
         assert page.isVisible()

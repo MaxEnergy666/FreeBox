@@ -131,7 +131,7 @@ def test_pdf_pages_window_rejects_invalid_range_then_extracts(source, tmp_path, 
         app.processEvents()
         window.search.setText("PDF 提取")
         assert window.cards[PAGES_TOOL].isVisible()
-        QTest.mouseClick(window.tool_links[PAGES_TOOL], mouse)
+        QTest.mouseClick(window.cards[PAGES_TOOL], mouse)
         assert page.isVisible()
         QTest.mouseClick(page.choose, mouse)
         finish_task()

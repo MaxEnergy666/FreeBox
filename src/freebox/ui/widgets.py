@@ -1,7 +1,6 @@
 from pathlib import Path
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QFrame, QLabel, QPushButton
 
 from freebox.core.tool_registry import ToolInfo
@@ -9,12 +8,6 @@ from freebox.ui.icons import line_icon
 
 ASSETS = Path(__file__).parent / "assets"
 
-CATEGORY_COLORS = {
-    "PDF 与文档": ("document", "#315a92"),
-    "图片处理": ("image", "#13685c"),
-    "文本工具": ("text", "#62458b"),
-    "文件管理": ("file", "#87582a"),
-}
 TOOL_ICONS = {
     "word-to-pdf": "document",
     "pdf-merge": "merge",
@@ -39,29 +32,17 @@ def label(text: str, style: str) -> QLabel:
     return widget
 
 
-def picture(name: str, size: int) -> QLabel:
-    widget = QLabel()
-    widget.setPixmap(
-        QPixmap(str(ASSETS / f"{name}.png")).scaled(
-            size,
-            size,
-            Qt.AspectRatioMode.KeepAspectRatio,
-            Qt.TransformationMode.SmoothTransformation,
-        )
-    )
-    return widget
-
-
-def tool_badge(tool: ToolInfo, size: int) -> QLabel:
+def icon_badge(glyph: str, size: int) -> QLabel:
     badge = label("", "ToolBadge")
-    category, color = CATEGORY_COLORS.get(tool.category, ("document", "#315a92"))
-    badge.setProperty("category", category)
-    glyph = TOOL_ICONS.get(tool.id, tool.icon)
     icon_size = round(size * 0.59)
-    badge.setPixmap(line_icon(glyph, color, icon_size).pixmap(icon_size))
+    badge.setPixmap(line_icon(glyph, "#495773", icon_size).pixmap(icon_size))
     badge.setFixedSize(size, size)
     badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
     return badge
+
+
+def tool_badge(tool: ToolInfo, size: int) -> QLabel:
+    return icon_badge(TOOL_ICONS.get(tool.id, tool.icon), size)
 
 
 def button(text: str, style: str = "Secondary") -> QPushButton:

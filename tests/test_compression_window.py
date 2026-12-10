@@ -33,7 +33,7 @@ def test_compression_window_shows_current_options_and_batch_results(tmp_path, mo
         app.processEvents()
         window.search.setText("图片 压缩")
         assert window.cards[COMPRESS_IMAGE_TOOL].isVisible()
-        QTest.mouseClick(window.tool_links[COMPRESS_IMAGE_TOOL], mouse)
+        QTest.mouseClick(window.cards[COMPRESS_IMAGE_TOOL], mouse)
         assert settings.mode.currentData() == CompressionMode.QUALITY
         assert settings.quality.isVisible()
         settings.quality.setValue(42)

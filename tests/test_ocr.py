@@ -115,7 +115,7 @@ def test_window_recognizes_selects_copies_and_saves(tmp_path, ocr_engine, monkey
     try:
         window.search.setText("OCR")
         assert window.cards[OCR_TOOL].isVisible()
-        QTest.mouseClick(window.tool_links[OCR_TOOL], Qt.MouseButton.LeftButton)
+        QTest.mouseClick(window.cards[OCR_TOOL], Qt.MouseButton.LeftButton)
         assert page.isVisible()
         QTest.mouseClick(page.choose_image, Qt.MouseButton.LeftButton)
         QTest.mouseClick(page.start, Qt.MouseButton.LeftButton)

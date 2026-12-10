@@ -46,7 +46,7 @@ def test_image_tools_process_batch_and_show_real_results(tmp_path, monkeypatch):
         window.search.setText("图片 png")
         assert window.cards[CONVERT_IMAGE_TOOL].isVisible()
         assert window.cards[RESIZE_IMAGE_TOOL].isVisible()
-        QTest.mouseClick(window.tool_links[CONVERT_IMAGE_TOOL], mouse)
+        QTest.mouseClick(window.cards[CONVERT_IMAGE_TOOL], mouse)
         assert conversion.isVisible()
         assert not conversion.settings.quality.isVisible()
         QTest.mouseClick(conversion.choose, mouse)
@@ -71,7 +71,8 @@ def test_image_tools_process_batch_and_show_real_results(tmp_path, monkeypatch):
         QTest.mouseClick(conversion.open_folder, mouse)
         assert [url.toLocalFile() for url in opened] == [output.as_posix(), output_dir.as_posix()]
 
-        QTest.mouseClick(window.tool_links[RESIZE_IMAGE_TOOL], mouse)
+        QTest.mouseClick(window.category_links[RESIZE_IMAGE_TOOL.category], mouse)
+        QTest.mouseClick(window.cards[RESIZE_IMAGE_TOOL], mouse)
         assert resize.isVisible()
         resize.add_files([str(landscape), str(portrait)])
         assert resize.settings.lock_ratio.isChecked()

@@ -4,7 +4,7 @@ from time import monotonic, sleep
 from PIL import Image
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QFileDialog, QPushButton
+from PySide6.QtWidgets import QApplication, QFileDialog
 
 from freebox.core.errors import TaskCancelled
 from freebox.main import create_app
@@ -38,7 +38,7 @@ def test_id_photo_preview_drag_and_custom_export(tmp_path, monkeypatch):
     try:
         window.search.setText("证件照")
         app.processEvents()
-        QTest.mouseClick(window.cards[ID_PHOTO_TOOL].findChild(QPushButton), click)
+        QTest.mouseClick(window.cards[ID_PHOTO_TOOL], click)
         assert page.isVisible()
         QTest.mouseClick(page.choose, click)
         wait(app, page)

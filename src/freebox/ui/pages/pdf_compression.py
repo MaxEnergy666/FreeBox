@@ -24,7 +24,7 @@ from freebox.tools.pdf.compression import (
 )
 from freebox.tools.pdf.source import PdfInfo, inspect_pdf
 from freebox.ui.preferences import preferred_output
-from freebox.ui.widgets import DropArea, button, label, picture, tool_badge
+from freebox.ui.widgets import DropArea, button, icon_badge, label, tool_badge
 
 
 class PdfCompressionPage(QWidget):
@@ -54,7 +54,7 @@ class PdfCompressionPage(QWidget):
         self.drop.files_dropped.connect(self.add_files)
         drop = QHBoxLayout(self.drop)
         drop.setContentsMargins(20, 17, 20, 17)
-        drop.addWidget(picture("upload", 46))
+        drop.addWidget(icon_badge("upload", 46))
         source_text = QVBoxLayout()
         self.source_name = label(self.tr("拖入一份 PDF 文件"), "SectionTitle")
         self.source_name.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)

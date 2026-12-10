@@ -38,7 +38,7 @@ from freebox.tools.image.processing import (
 )
 from freebox.ui.pages.compression import KILOBYTE, MEGABYTE, CompressionSettings
 from freebox.ui.preferences import preferred_output
-from freebox.ui.widgets import DropArea, button, label, picture, tool_badge
+from freebox.ui.widgets import DropArea, button, icon_badge, label, tool_badge
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
 
@@ -266,7 +266,7 @@ class ImagePage(QWidget):
         drop = QHBoxLayout(self.drop)
         drop.setContentsMargins(20, 10, 20, 10)
         drop.setSpacing(14)
-        drop.addWidget(picture("upload", 42))
+        drop.addWidget(icon_badge("upload", 42))
         drop_titles = QVBoxLayout()
         drop_titles.setSpacing(3)
         drop_titles.addWidget(label(self.tr("拖入图片"), "SectionTitle"))

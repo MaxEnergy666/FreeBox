@@ -1,7 +1,7 @@
 from time import monotonic, sleep
 
 import pytest
-from PySide6.QtCore import QMimeData, QPoint, QPointF, Qt, QUrl
+from PySide6.QtCore import QMimeData, QObject, QPoint, QPointF, Qt, QTimer, QUrl, Slot
 from PySide6.QtGui import QDesktopServices, QDragEnterEvent, QDropEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QBoxLayout, QLabel, QPushButton
@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QApplication, QBoxLayout, QLabel, QPushButton
 from freebox.main import create_app
 from freebox.tools.document.word_to_pdf import WORD_TOOL
 from freebox.tools.image.background import BACKGROUND_TOOL
-from freebox.ui.main_window import MainWindow
+from freebox.ui.main_window import PROJECT_URL, MainWindow
 
 
 def test_catalog_reflows_and_hides_empty_groups():
@@ -30,7 +30,7 @@ def test_catalog_reflows_and_hides_empty_groups():
         app.processEvents()
         assert not window.groups[WORD_TOOL.category].isVisible()
         assert window.groups[BACKGROUND_TOOL.category].isVisible()
-        entry = window.cards[BACKGROUND_TOOL].findChild(QPushButton)
+        entry = window.cards[BACKGROUND_TOOL]
         assert entry.accessibleName() == BACKGROUND_TOOL.title
         summary = entry.findChild(QLabel, "CardSummary")
         assert entry.rect().contains(summary.mapTo(entry, summary.rect().bottomRight()))
@@ -49,6 +49,71 @@ def test_catalog_reflows_and_hides_empty_groups():
         app.processEvents()
 
 
+def test_category_navigation_and_global_keyboard_search():
+    app = QApplication.instance() or create_app()
+    window = MainWindow()
+    window.show()
+    try:
+        for category, link in window.category_links.items():
+            QTest.mouseClick(link, Qt.MouseButton.LeftButton)
+            assert link.isChecked()
+            assert window.catalog_title.text() == category
+            assert {info.category for info, card in window.cards.items() if card.isVisible()} == {
+                category
+            }
+        nav_names = {item.text() for item in window.navigation.findChildren(QPushButton)}
+        assert nav_names == {"全部工具", *window.categories}
+        window.search.setText("抠图")
+        assert window.empty.isVisible()
+        window.activateWindow()
+        app.processEvents()
+        QTest.keyClick(window, Qt.Key.Key_F, Qt.KeyboardModifier.ControlModifier)
+        assert window.home_link.isChecked()
+        assert window.search.hasFocus()
+        window.search.setText("抠图")
+        QTest.keyClick(window.search, Qt.Key.Key_Return)
+        assert window.background_page.isVisible()
+    finally:
+        window.close()
+
+
+def test_about_project_link_opens_repository():
+    class UrlCapture(QObject):
+        @Slot(QUrl)
+        def capture(self, url):
+            opened.append(url.toString())
+
+    app = QApplication.instance() or create_app()
+    window = MainWindow()
+    window.show()
+    opened = []
+    receiver = UrlCapture()
+    QDesktopServices.setUrlHandler("https", receiver, "capture")
+    try:
+        buttons = {b.text(): b for b in window.findChildren(QPushButton, "Nav")}
+        assert "GitHub 项目" not in buttons
+        assert window.findChild(QLabel, "ProjectLink") is None
+        assert window.findChild(QLabel, "Version") is None
+        assert window.findChild(QLabel, "Offline") is None
+
+        def visit_link():
+            dialog = app.activeModalWidget()
+            try:
+                link = dialog.findChild(QLabel, "ProjectLink")
+                QTest.mouseClick(
+                    link, Qt.MouseButton.LeftButton, pos=QPoint(18, link.height() // 2)
+                )
+            finally:
+                dialog.accept()
+
+        QTimer.singleShot(0, visit_link)
+        QTest.mouseClick(buttons["关于 FreeBox"], Qt.MouseButton.LeftButton)
+        assert opened == [PROJECT_URL]
+    finally:
+        QDesktopServices.unsetUrlHandler("https")
+        window.close()
+
+
 @pytest.mark.integration
 def test_window_drop_batch_and_open_result(tmp_path, word_sample, engine, monkeypatch):
     app = QApplication.instance() or create_app()
@@ -60,7 +125,7 @@ def test_window_drop_batch_and_open_result(tmp_path, word_sample, engine, monkey
         assert window.empty.isVisible()
         window.search.setText("word pdf")
         assert not window.empty.isVisible()
-        QTest.mouseClick(window.tool_links[WORD_TOOL], Qt.MouseButton.LeftButton)
+        QTest.mouseClick(window.cards[WORD_TOOL], Qt.MouseButton.LeftButton)
         page = window.word_page
         assert page.isVisible()
 

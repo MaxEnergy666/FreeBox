@@ -5,7 +5,7 @@ from time import monotonic, sleep
 import pytest
 from PySide6.QtCore import QPoint, Qt, QTimer
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox, QPushButton
+from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox
 
 from freebox.main import create_app
 from freebox.tools.file.rename import RENAME_TOOL, rename_file
@@ -30,15 +30,16 @@ def test_compact_window_keeps_tool_navigation_readable() -> None:
         app.processEvents()
         window.search.setText("改名")
         app.processEvents()
-        open_button = window.cards[RENAME_TOOL].findChild(QPushButton)
+        open_button = window.cards[RENAME_TOOL]
         assert open_button.isVisible()
         QTest.mouseClick(open_button, Qt.MouseButton.LeftButton)
         assert window.rename_page.isVisible()
-        link = window.tool_links[RENAME_TOOL]
+        link = window.category_links[RENAME_TOOL.category]
+        assert link.isChecked()
         viewport = window.navigation.viewport()
         assert link.height() >= link.minimumSizeHint().height()
         assert viewport.rect().contains(link.mapTo(viewport, QPoint(0, link.height() - 1)))
-        assert window.navigation.verticalScrollBar().maximum() > 0
+        assert window.navigation.verticalScrollBar().maximum() == 0
         window.show_home()
         assert window.navigation.verticalScrollBar().value() == 0
     finally:
@@ -78,7 +79,7 @@ def test_rename_window_confirms_preview_and_reports_skipped_and_late_conflicts(
         app.processEvents()
         window.search.setText("改名")
         assert window.cards[RENAME_TOOL].isVisible()
-        QTest.mouseClick(window.tool_links[RENAME_TOOL], click)
+        QTest.mouseClick(window.cards[RENAME_TOOL], click)
         assert page.isVisible()
         QTest.mouseClick(page.choose, click)
         page.affix.setText("归档 ")
@@ -146,7 +147,7 @@ def test_stop_keeps_completed_renames_and_leaves_remaining_files(monkeypatch, tm
     monkeypatch.setattr(rename, "rename_file", controlled_rename)
     click = Qt.MouseButton.LeftButton
     try:
-        QTest.mouseClick(window.tool_links[RENAME_TOOL], click)
+        QTest.mouseClick(window.cards[RENAME_TOOL], click)
         page.add_files([str(first), str(second), str(third)])
         page.affix.setText("新 ")
         QTest.mouseClick(page.preview, click)
