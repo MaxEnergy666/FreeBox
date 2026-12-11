@@ -25,12 +25,24 @@ def test_home_theme_button_keeps_search_and_remembers_choice(tmp_path):
         window.show()
         light = app.palette().color(QPalette.ColorRole.Window)
         assert window.theme_toggle.accessibleName() == "深色模式"
+        assert window.theme_toggle.height() < window.search.height()
         assert not window.theme_toggle.isChecked()
         window.search.setText("PDF")
         QTest.mouseClick(window.theme_toggle, Qt.MouseButton.LeftButton)
         assert window.theme_toggle.isChecked()
         assert window.search.text() == "PDF"
         assert app.palette().color(QPalette.ColorRole.Window).lightness() < light.lightness()
+        view = window.page_views[window.background_page]
+        assert not view.styleSheet()
+        window.open_tool(BACKGROUND_TOOL)
+        assert view.property("freeboxStyledDark") is True
+        window.show_home()
+        QTest.mouseClick(window.theme_toggle, Qt.MouseButton.LeftButton)
+        assert view.property("freeboxStyledDark") is True
+        window.open_tool(BACKGROUND_TOOL)
+        assert view.property("freeboxStyledDark") is False
+        window.show_home()
+        QTest.mouseClick(window.theme_toggle, Qt.MouseButton.LeftButton)
     finally:
         window.close()
 

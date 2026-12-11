@@ -4,20 +4,20 @@
 
 **Simple, Free, Private.** 免费、开源的本地个人效率工具箱。
 
-![FreeBox 首页，右上角是太阳和月亮滑动开关](docs/images/v0.2.3-switch-light.png)
+![FreeBox 首页。太阳与月亮开关略矮于右上角的搜索框。](docs/images/v0.2.3-compact-switch-light.png)
 
-点首页右上角的 **太阳与月亮开关**。滑块在左侧时是浅色模式，在右侧时是深色模式。FreeBox 会记住上次选择。 [查看深色模式实拍](docs/images/v0.2.3-switch-dark.png)
+点首页右上角的 **太阳与月亮开关**。滑块在左侧时是浅色模式，在右侧时是深色模式。FreeBox 会记住上次选择。 [查看深色模式实拍](docs/images/v0.2.3-compact-switch-dark.png)
 
 ## 获取 Windows 预览版
 
-当前开发预览为 **0.2.3**，首个正式版正在开发。本机的便携预览包位于 `.work/theme-switch/package/dist/`。从源码构建后，可在 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
+当前开发预览为 **0.2.3**，首个正式版正在开发。本机的便携预览包位于 `.work/theme-response/final-package/dist/`。从源码构建后，可在 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
 
 - **FreeBox-Setup-x64.exe**。双击后按提示安装。支持选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
 - **FreeBox-Portable-x64.zip**。完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
 
 从当前源码生成的两个版本均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、PDF 压缩、图片压缩、图片格式转换、尺寸调整、证件照裁剪、图片转文字、图片去背景、二维码生成、Excel 转 CSV 和批量重命名，自带所需运行组件。文件在本机处理，无需登录。转换和导出保留原件，批量重命名经确认后修改原文件的名称。
 
-本机已实测宽窄窗口、开关左右滑动和重开后的显示，并在深色模式抽测了 PDF 合并。此前的分类导航版在 Windows 11 断网沙盒核对了两种包的 13 个工具入口、项目链接和二维码导出。 [本轮抽测](docs/PROGRESS.md#2026-12-11--太阳与月亮开关) · [此前断网验收](docs/PROGRESS.md#2026-12-10--桌面工具导航)
+本机实测了主题切换时间、连续点击、宽窄窗口和重开记忆，并在深色模式抽测了批量重命名。此前的分类导航版在 Windows 11 断网沙盒核对了两种包的 13 个工具入口、项目链接和二维码导出。 [本轮抽测](docs/PROGRESS.md#2026-12-11--缩小主题开关并加快切换) · [此前断网验收](docs/PROGRESS.md#2026-12-10--桌面工具导航)
 
 预览安装包尚未签名。上一批候选包在 Windows 11 模拟网络下载后曾显示“无法验证发布者”。 [实测记录](docs/PROGRESS.md)
 

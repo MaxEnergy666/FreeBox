@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QSizePolicy,
     QStackedWidget,
+    QTreeWidget,
     QVBoxLayout,
     QWidget,
 )
@@ -46,7 +47,7 @@ from freebox.ui.pages.rename import RenamePage
 from freebox.ui.pages.settings import SettingsPage
 from freebox.ui.pages.word import WordPage
 from freebox.ui.preferences import Preferences
-from freebox.ui.theme import apply_theme, theme_color
+from freebox.ui.theme import apply_theme, style_widget, theme_color
 from freebox.ui.theme_switch import ThemeSwitch
 from freebox.ui.widgets import IconLabel, button, label, refresh_status_colors, tool_badge
 
@@ -129,12 +130,13 @@ class MainWindow(QMainWindow):
         self.category: str | None = None
 
         root = QWidget(objectName="Shell")
+        root.setAutoFillBackground(True)
         shell = QHBoxLayout(root)
         shell.setContentsMargins(0, 0, 0, 0)
         shell.setSpacing(0)
         self.setCentralWidget(root)
 
-        rail = QFrame(objectName="Rail")
+        self.rail = rail = QFrame(objectName="Rail")
         rail.setFixedWidth(182)
         sidebar = QVBoxLayout(rail)
         sidebar.setContentsMargins(12, 24, 12, 16)
@@ -209,6 +211,7 @@ class MainWindow(QMainWindow):
         workspace_layout.addWidget(self.stack, 1)
         shell.addWidget(workspace, 1)
         QShortcut(QKeySequence.StandardKey.Find, self, self.focus_search)
+        style_widget(self.rail, self.dark_mode)
         self.refresh_theme_controls()
         self.show_home()
 
@@ -323,13 +326,8 @@ class MainWindow(QMainWindow):
     def toggle_theme(self, dark: bool) -> None:
         self.dark_mode = dark
         apply_theme(self.dark_mode)
-        for page in (
-            self.word_page,
-            self.image_convert_page,
-            self.image_resize_page,
-            self.image_compress_page,
-        ):
-            refresh_status_colors(page.files)
+        style_widget(self.rail, dark)
+        style_widget(self.home, dark)
         self.refresh_theme_controls()
         self.preferences.set_dark_mode(self.dark_mode)
 
@@ -402,6 +400,10 @@ class MainWindow(QMainWindow):
 
     def show_page(self, page: QWidget) -> None:
         view = self.page_views[page]
+        # Hidden tools pick up the current theme on entry, outside the home switch.
+        if style_widget(view, self.dark_mode):
+            for tree in view.findChildren(QTreeWidget):
+                refresh_status_colors(tree)
         self.stack.setCurrentWidget(view)
         view.horizontalScrollBar().setValue(0)
         view.verticalScrollBar().setValue(0)
@@ -426,6 +428,7 @@ class MainWindow(QMainWindow):
         dialog = QDialog(self)
         dialog.setObjectName("About")
         dialog.setWindowTitle(self.tr("关于 FreeBox"))
+        style_widget(dialog, self.dark_mode)
         layout = QVBoxLayout(dialog)
         layout.setContentsMargins(28, 22, 28, 22)
         layout.setSpacing(12)

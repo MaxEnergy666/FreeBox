@@ -1,4 +1,4 @@
-QWidget#Shell, QDialog#About {
+QDialog#About {
     background: $window;
     color: $text;
 }

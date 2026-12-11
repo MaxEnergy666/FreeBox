@@ -1,9 +1,10 @@
+from functools import lru_cache
 from pathlib import Path
 from string import Template
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QPalette
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QWidget
 
 # Keep the stylesheet, native controls and custom-painted details in the same palette.
 COLORS = {
@@ -61,6 +62,22 @@ def theme_color(name: str) -> QColor:
     return QColor(COLORS[name][bool(QApplication.instance().property("freeboxDarkMode"))])
 
 
+@lru_cache(maxsize=2)
+def theme_stylesheet(dark: bool) -> str:
+    source = Path(__file__).parent / "styles" / "freebox.qss"
+    return Template(source.read_text(encoding="utf-8")).substitute(
+        {name: values[dark] for name, values in COLORS.items()}
+    )
+
+
+def style_widget(widget: QWidget, dark: bool) -> bool:
+    if widget.property("freeboxStyledDark") == dark:
+        return False
+    widget.setStyleSheet(theme_stylesheet(dark))
+    widget.setProperty("freeboxStyledDark", dark)
+    return True
+
+
 def apply_theme(dark: bool) -> None:
     app = QApplication.instance()
     if app.property("freeboxDarkMode") == dark:
@@ -78,5 +95,3 @@ def apply_theme(dark: bool) -> None:
     ):
         palette.setColor(QPalette.ColorGroup.Disabled, role, QColor(colors["placeholder"]))
     app.setPalette(palette)
-    source = Path(__file__).parent / "styles" / "freebox.qss"
-    app.setStyleSheet(Template(source.read_text(encoding="utf-8")).substitute(colors))

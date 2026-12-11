@@ -16,13 +16,13 @@ def vertical_gradient(rect: QRectF, *colors: str) -> QLinearGradient:
 class ThemeSwitch(QCheckBox):
     def __init__(self, dark: bool) -> None:
         super().__init__()
-        self.setFixedSize(126, 42)
+        self.setFixedSize(108, 34)
         self.setAccessibleName(self.tr("深色模式"))
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setChecked(dark)
         self.position = float(dark)
         self.animation = QVariantAnimation(self)
-        self.animation.setDuration(160)
+        self.animation.setDuration(110)
         self.animation.setEasingCurve(QEasingCurve.Type.OutCubic)
         self.animation.valueChanged.connect(self.move_thumb)
         self.toggled.connect(self.slide_to)
@@ -56,6 +56,9 @@ class ThemeSwitch(QCheckBox):
         thumb = QRectF(33 + 34 * self.position, 8, 26, 26)
         with QPainter(self) as painter:
             painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            scale = 0.8
+            painter.translate((self.width() - 126 * scale) / 2, (self.height() - 42 * scale) / 2)
+            painter.scale(scale, scale)
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(vertical_gradient(track, *rim))
             painter.drawRoundedRect(track, 17, 17)
@@ -84,6 +87,7 @@ class ThemeSwitch(QCheckBox):
                 103, 10, line_icon("moon", active if dark else inactive, 22).pixmap(22)
             )
             if self.hasFocus():
+                painter.resetTransform()
                 painter.setBrush(Qt.BrushStyle.NoBrush)
                 painter.setPen(QPen(theme_color("focus"), 1.5))
                 painter.drawRoundedRect(QRectF(self.rect()).adjusted(1, 1, -1, -1), 8, 8)
