@@ -10,14 +10,14 @@
 
 ## 获取 Windows 预览版
 
-当前开发预览为 **0.2.3**，首个正式版正在开发。本机的便携预览包位于 `.work/theme-response/final-package/dist/`。从源码构建后，可在 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
+当前开发预览为 **0.2.3**，首个正式版正在开发。本机的便携预览包位于 `.work/tool-back/package/dist/`。从源码构建后，可在 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
 
 - **FreeBox-Setup-x64.exe**。双击后按提示安装。支持选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
 - **FreeBox-Portable-x64.zip**。完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
 
 从当前源码生成的两个版本均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、PDF 压缩、图片压缩、图片格式转换、尺寸调整、证件照裁剪、图片转文字、图片去背景、二维码生成、Excel 转 CSV 和批量重命名，自带所需运行组件。文件在本机处理，无需登录。转换和导出保留原件，批量重命名经确认后修改原文件的名称。
 
-本机实测了主题切换时间、连续点击、宽窄窗口和重开记忆，并在深色模式抽测了批量重命名。此前的分类导航版在 Windows 11 断网沙盒核对了两种包的 13 个工具入口、项目链接和二维码导出。 [本轮抽测](docs/PROGRESS.md#2026-12-11--缩小主题开关并加快切换) · [此前断网验收](docs/PROGRESS.md#2026-12-10--桌面工具导航)
+本机实测了 13 项工具的返回入口、搜索和滚动位置复原，并抽测了 PDF 合并输出。此前的分类导航版在 Windows 11 断网沙盒核对了两种包的 13 个工具入口、项目链接和二维码导出。 [本轮抽测](docs/PROGRESS.md#2026-12-11--从工具返回原列表) · [此前断网验收](docs/PROGRESS.md#2026-12-10--桌面工具导航)
 
 预览安装包尚未签名。上一批候选包在 Windows 11 模拟网络下载后曾显示“无法验证发布者”。 [实测记录](docs/PROGRESS.md)
 
@@ -29,6 +29,7 @@
 
 - 在左侧打开 **设置**，选择 **默认保存位置**。关闭后重新打开，软件会记住这个文件夹，并优先用它保存各工具的导出结果。导出时仍可以为本次任务另选位置。所选目录不可用时，恢复各工具原有的默认保存位置。
 - 打开 **全部工具** 可浏览 13 项工具。点左侧分类后，右侧只显示该分类的工具，点击整行即可打开。工具目录在宽窗口并排显示，窄窗口自动改为单列。
+- 在工具页点左上角的 **返回工具列表**，或按 **Alt+←**，回到打开工具前的位置。分类、搜索词和滚动位置都会保留。
 - 在 **关于 FreeBox** 中可查看版本和项目地址，点击地址可在浏览器中访问 GitHub。 [关于窗口](docs/images/v0.2.3-silver-about.png)
 - 按 **Ctrl+F** 搜索全部工具，按 **Enter** 打开第一项匹配结果。按 **Tab** 移到下一个输入框或按钮，按 **空格** 操作有焦点的按钮。
 
@@ -42,7 +43,7 @@
 
 安装版和便携版自带所需组件，首次使用也可断网。建议选主体清楚、和背景容易区分的照片，保存前先检查轮廓。
 
-![雾银版图片去背景窗口，选入咖啡杯样张后可开始去背景](docs/images/v0.2.3-silver-background.png)
+![图片去背景窗口，已选入咖啡杯样张，左上角可返回工具列表](docs/images/v0.2.3-tool-back-background.png)
 
 咖啡杯样张由 Rachel Michetti 提供，采用 CC0。 [查看上轮导出的透明背景效果](docs/images/v0.2.3-catalog-background.png) [样张来源](https://scikit-image.org/docs/0.26.x/api/skimage.data.html#skimage.data.coffee)
 
@@ -54,7 +55,7 @@
 
 识别期间可以取消。安装版和便携版自带识别组件和语言文件，首次使用也无需联网。清晰、正向的印刷文字更容易识别，保存前可先核对结果。
 
-![雾银版图片转文字窗口，已选入中英混排的图片](docs/images/v0.2.3-silver-ocr.png)
+![图片转文字窗口，已选入中英混排的图片](docs/images/v0.2.3-tool-back-ocr.png)
 
 ## 证件照裁剪
 
@@ -104,7 +105,7 @@
 
 原图和已有结果会保留。未设置默认保存位置时，压缩结果会保存在原图旁边。也可在工具页为本次压缩另选目录。
 
-[查看雾银版图片压缩窗口](docs/images/v0.2.3-silver-image-compression.png)
+[查看图片压缩窗口](docs/images/v0.2.3-tool-back-image-compression.png)
 
 ## 图片格式转换和尺寸调整
 
@@ -121,7 +122,7 @@
 
 未设置默认保存位置时会保存到列表中第一份 PDF 所在的文件夹。同名输出会追加编号。遇到损坏或有打开密码的文件，选中条目可查看原因。
 
-![雾银版 PDF 合并窗口，两份 PDF 已按合并顺序排列](docs/images/v0.2.3-silver-pdf-merge.png)
+![PDF 合并窗口，已合并两份 PDF，左上角可返回工具列表](docs/images/v0.2.3-tool-back-pdf-merge.png)
 
 ## PDF 拆分与提取
 
@@ -140,7 +141,7 @@
 
 原 Word 文件会保留。已有同名 PDF 时会自动追加编号。转换时关闭宏和外部链接更新。只通过外部链接引用、且文件中没有缓存的图片可能无法显示。复杂排版遇到缺失字体时，转换后可能略有差异。
 
-[查看雾银版 Word 转 PDF 窗口](docs/images/v0.2.3-silver-word.png)
+[查看 Word 转 PDF 的返回按钮](docs/images/v0.2.3-tool-back-word.png)
 
 ## 从源码开发
 

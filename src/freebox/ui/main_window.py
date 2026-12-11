@@ -128,6 +128,8 @@ class MainWindow(QMainWindow):
         self.cards: dict[ToolInfo, QPushButton] = {}
         self.categories = tuple(dict.fromkeys(info.category for info in self.tools))
         self.category: str | None = None
+        self.catalog_scroll = 0
+        self.catalog_focus: QWidget | None = None
 
         root = QWidget(objectName="Shell")
         root.setAutoFillBackground(True)
@@ -191,6 +193,15 @@ class MainWindow(QMainWindow):
         workspace_layout = QVBoxLayout(workspace)
         workspace_layout.setContentsMargins(0, 0, 0, 0)
         workspace_layout.setSpacing(0)
+        self.back_bar = QWidget()
+        back_row = QHBoxLayout(self.back_bar)
+        back_row.setContentsMargins(34, 12, 34, 0)
+        self.back_button = button(self.tr("返回工具列表"))
+        self.back_button.setIconSize(QSize(16, 16))
+        self.back_button.setToolTip(self.tr("返回打开工具前的位置（Alt+←）"))
+        self.back_button.clicked.connect(self.return_to_catalog)
+        back_row.addWidget(self.back_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        workspace_layout.addWidget(self.back_bar)
         self.stack = QStackedWidget()
         self.stack.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
         self.home = self.build_home()
@@ -198,6 +209,9 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(self.home)
         for page in self.tools.values():
             page.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            layout = page.layout()
+            margins = layout.contentsMargins()
+            layout.setContentsMargins(margins.left(), 8, margins.right(), margins.bottom())
         for page in (*self.tools.values(), self.settings_page):
             view = QScrollArea()
             view.setFrameShape(QFrame.Shape.NoFrame)
@@ -211,6 +225,7 @@ class MainWindow(QMainWindow):
         workspace_layout.addWidget(self.stack, 1)
         shell.addWidget(workspace, 1)
         QShortcut(QKeySequence.StandardKey.Find, self, self.focus_search)
+        self.back_shortcut = QShortcut(QKeySequence("Alt+Left"), self, self.return_to_catalog)
         style_widget(self.rail, self.dark_mode)
         self.refresh_theme_controls()
         self.show_home()
@@ -400,6 +415,11 @@ class MainWindow(QMainWindow):
 
     def show_page(self, page: QWidget) -> None:
         view = self.page_views[page]
+        show_back = page is not self.home and page is not self.settings_page
+        if show_back and style_widget(self.back_bar, self.dark_mode):
+            self.back_button.setIcon(line_icon("back", theme_color("secondary"), 16))
+        self.back_bar.setVisible(show_back)
+        self.back_shortcut.setEnabled(show_back)
         # Hidden tools pick up the current theme on entry, outside the home switch.
         if style_widget(view, self.dark_mode):
             for tree in view.findChildren(QTreeWidget):
@@ -415,6 +435,9 @@ class MainWindow(QMainWindow):
         self.settings_page.choose_folder.setFocus()
 
     def open_tool(self, info: ToolInfo) -> None:
+        if self.stack.currentWidget() is self.home:
+            self.catalog_scroll = self.home.verticalScrollBar().value()
+            self.catalog_focus = self.search if self.search.hasFocus() else self.cards[info]
         page = self.tools[info]
         if page.task is None:
             if isinstance(page, WordPage):
@@ -423,6 +446,13 @@ class MainWindow(QMainWindow):
         self.show_page(page)
         page.setFocus()
         self.select_navigation(self.category_links[info.category])
+
+    def return_to_catalog(self) -> None:
+        self.show_page(self.home)
+        self.select_navigation(self.category_links.get(self.category, self.home_link))
+        if self.catalog_focus is not None and self.catalog_focus.isVisible():
+            self.catalog_focus.setFocus()
+        self.home.verticalScrollBar().setValue(self.catalog_scroll)
 
     def show_about(self) -> None:
         dialog = QDialog(self)

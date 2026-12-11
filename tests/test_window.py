@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QApplication, QBoxLayout, QLabel, QPushButton
 
 from freebox.main import create_app
 from freebox.tools.document.word_to_pdf import WORD_TOOL
+from freebox.tools.file.rename import RENAME_TOOL
 from freebox.tools.image.background import BACKGROUND_TOOL
 from freebox.ui.main_window import PROJECT_URL, MainWindow
 
@@ -73,6 +74,43 @@ def test_category_navigation_and_global_keyboard_search():
         window.search.setText("抠图")
         QTest.keyClick(window.search, Qt.Key.Key_Return)
         assert window.background_page.isVisible()
+    finally:
+        window.close()
+
+
+def test_tool_back_restores_catalog_search_scroll_and_focus():
+    app = QApplication.instance() or create_app()
+    window = MainWindow()
+    window.resize(720, 440)
+    window.show()
+    window.activateWindow()
+    app.processEvents()
+    click = Qt.MouseButton.LeftButton
+    try:
+        QTest.mouseClick(window.category_links[WORD_TOOL.category], click)
+        assert not window.back_button.isVisible()
+        window.search.setFocus()
+        window.search.setText("docx")
+        QTest.keyClick(window.search, Qt.Key.Key_Return)
+        assert window.word_page.isVisible()
+        assert window.back_button.isVisible()
+        QTest.mouseClick(window.back_button, click)
+        assert window.category_links[WORD_TOOL.category].isChecked()
+        assert window.search.text() == "docx" and window.search.hasFocus()
+
+        QTest.mouseClick(window.home_link, click)
+        entry = window.cards[RENAME_TOOL]
+        window.home.ensureWidgetVisible(entry)
+        app.processEvents()
+        scroll = window.home.verticalScrollBar().value()
+        assert scroll > 0
+        QTest.mouseClick(entry, click)
+        assert window.rename_page.isVisible()
+        QTest.keyClick(window, Qt.Key.Key_Left, Qt.KeyboardModifier.AltModifier)
+        assert window.home_link.isChecked()
+        assert window.home.verticalScrollBar().value() == scroll
+        assert entry.hasFocus()
+        assert not window.back_button.isVisible()
     finally:
         window.close()
 
