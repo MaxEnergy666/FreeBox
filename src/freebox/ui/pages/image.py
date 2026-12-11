@@ -437,7 +437,7 @@ class ImagePage(QWidget):
             for column in (1, 2):
                 row.setText(column, "")
                 row.setToolTip(column, "")
-            self.set_status(row, self.tr("等待处理"), "#50656c")
+            self.set_status(row, self.tr("等待处理"), "#595c64")
         destination = self.destination or preferred_output(self)
         if isinstance(options, CompressionOptions):
             process = partial(compress_image, options=options, output_dir=destination)
@@ -461,7 +461,7 @@ class ImagePage(QWidget):
             self.summary.setText(self.tr("正在取消…"))
 
     def show_current_file(self, path: Path) -> None:
-        self.set_status(self.items[path], self.tr("正在处理"), "#116d63")
+        self.set_status(self.items[path], self.tr("正在处理"), "#34353c")
         if self.task is not None and not self.task.cancellation.is_set():
             self.summary.setText(
                 self.tr("正在处理 {} · 已完成 {}/{} · {} {}").format(
@@ -496,7 +496,7 @@ class ImagePage(QWidget):
             )
             self.set_status(row, status, "#a13935", result.error)
         else:
-            self.set_status(row, self.tr("已取消"), "#50656c")
+            self.set_status(row, self.tr("已取消"), "#595c64")
         self.progress.setValue(len(self.results))
         self.refresh_selection()
 

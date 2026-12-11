@@ -252,7 +252,7 @@ class WordPage(QWidget):
             return
         self.results.clear()
         for row in self.items.values():
-            self.set_row_status(row, self.tr("等待处理"), "#50656c")
+            self.set_row_status(row, self.tr("等待处理"), "#595c64")
         destination = self.destination or preferred_output(self)
         process_file = partial(convert_word, engine=self.engine, output_dir=destination)
         self.task = BatchTask(tuple(self.items), process_file, self)
@@ -271,7 +271,7 @@ class WordPage(QWidget):
             self.summary.setText(self.tr("正在取消…"))
 
     def show_current_file(self, path: Path) -> None:
-        self.set_row_status(self.items[path], self.tr("正在转换…"), "#116d63")
+        self.set_row_status(self.items[path], self.tr("正在转换…"), "#34353c")
         if not self.task.cancellation.is_set():
             self.summary.setText(
                 self.tr("正在转换 {} · {}/{} · 失败 {}").format(
@@ -289,7 +289,7 @@ class WordPage(QWidget):
             self.set_row_status(row, self.tr("转换失败"), "#a13935")
             row.setToolTip(1, result.error)
         else:
-            self.set_row_status(row, self.tr("已取消"), "#50656c")
+            self.set_row_status(row, self.tr("已取消"), "#595c64")
         if not self.task.cancellation.is_set():
             self.show_summary()
         self.refresh_selection()

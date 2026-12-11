@@ -1,7 +1,7 @@
 from functools import partial
 
 from PySide6.QtCore import QSize, Qt
-from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtGui import QIcon, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QBoxLayout,
     QDialog,
@@ -59,7 +59,10 @@ CATEGORY_ICONS = {
 
 def nav_button(title: str, icon: str) -> QPushButton:
     link = button(title, "Nav")
-    link.setIcon(line_icon(icon, "#d0d7e6", 18))
+    glyph = line_icon(icon, "#484951", 18)
+    selected = line_icon(icon, "#fafafd", 18).pixmap(QSize(18, 18), 2.0)
+    glyph.addPixmap(selected, QIcon.Mode.Normal, QIcon.State.On)
+    link.setIcon(glyph)
     link.setIconSize(QSize(18, 18))
     link.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
     return link
@@ -139,7 +142,7 @@ class MainWindow(QMainWindow):
         logo.setContentsMargins(6, 0, 0, 0)
         logo.setSpacing(10)
         mark = label("", "BrandMark")
-        mark.setPixmap(line_icon("cube", "#ffffff", 32).pixmap(32))
+        mark.setPixmap(line_icon("cube", "#474750", 26).pixmap(26))
         logo.addWidget(mark)
         logo.addWidget(label("FreeBox", "Brand"), 1)
         sidebar.addLayout(logo)
@@ -229,7 +232,7 @@ class MainWindow(QMainWindow):
         self.search.setToolTip(self.tr("Ctrl+F 搜索全部工具"))
         self.search.setClearButtonEnabled(True)
         self.search.addAction(
-            line_icon("search", "#637087", 18), QLineEdit.ActionPosition.LeadingPosition
+            line_icon("search", "#686b73", 18), QLineEdit.ActionPosition.LeadingPosition
         )
         self.search.textChanged.connect(self.filter_tools)
         self.search.returnPressed.connect(self.open_search_result)
@@ -248,11 +251,11 @@ class MainWindow(QMainWindow):
             for category in categories:
                 panel = QFrame(objectName="CatalogPanel")
                 entries = QVBoxLayout(panel)
-                entries.setContentsMargins(8, 8, 8, 8)
+                entries.setContentsMargins(0, 0, 0, 0)
                 entries.setSpacing(1)
                 group_heading = QWidget()
                 heading_row = QHBoxLayout(group_heading)
-                heading_row.setContentsMargins(8, 4, 8, 9)
+                heading_row.setContentsMargins(4, 4, 8, 8)
                 heading_row.addWidget(label(self.tr(category), "CatalogTitle"), 1)
                 count = label("", "GroupCount")
                 heading_row.addWidget(count)
@@ -308,7 +311,7 @@ class MainWindow(QMainWindow):
         note.setWordWrap(True)
         text.addWidget(note)
         chevron = label("", "ToolChevron")
-        chevron.setPixmap(line_icon("chevron", "#848c99", 15).pixmap(15))
+        chevron.setPixmap(line_icon("chevron", "#858790", 15).pixmap(15))
         for child in (icon, details, chevron):
             child.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         row.addWidget(icon)
@@ -408,7 +411,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(label(self.tr("项目代码采用 MIT 许可证。"), "Muted"))
         project = label("", "ProjectLink")
         project.setTextFormat(Qt.TextFormat.RichText)
-        project.setText(f'<a href="{PROJECT_URL}" style="color:#365bac">{PROJECT_URL}</a>')
+        project.setText(f'<a href="{PROJECT_URL}">{PROJECT_URL}</a>')
         project.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
         project.setOpenExternalLinks(True)
         project.setFocusPolicy(Qt.FocusPolicy.StrongFocus)

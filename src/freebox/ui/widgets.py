@@ -35,7 +35,7 @@ def label(text: str, style: str) -> QLabel:
 def icon_badge(glyph: str, size: int) -> QLabel:
     badge = label("", "ToolBadge")
     icon_size = round(size * 0.59)
-    badge.setPixmap(line_icon(glyph, "#495773", icon_size).pixmap(icon_size))
+    badge.setPixmap(line_icon(glyph, "#474750", icon_size).pixmap(icon_size))
     badge.setFixedSize(size, size)
     badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
     return badge

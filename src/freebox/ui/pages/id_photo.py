@@ -101,10 +101,10 @@ class PhotoCanvas(QWidget):
 
     def paintEvent(self, event) -> None:
         painter = QPainter(self)
-        painter.fillRect(self.rect(), QColor("#eef3f3"))
+        painter.fillRect(self.rect(), QColor("#f0f1f3"))
         bounds = self.image_rect()
         if bounds.isEmpty():
-            painter.setPen(QColor("#4d656c"))
+            painter.setPen(QColor("#595c64"))
             painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, self.placeholder)
             return
         painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)

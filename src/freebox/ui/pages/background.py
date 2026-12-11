@@ -29,8 +29,8 @@ class ImagePreview(QWidget):
         tile = QPixmap(24, 24)
         tile.fill(QColor("#ffffff"))
         with QPainter(tile) as painter:
-            painter.fillRect(0, 0, 12, 12, QColor("#dce7e7"))
-            painter.fillRect(12, 12, 12, 12, QColor("#dce7e7"))
+            painter.fillRect(0, 0, 12, 12, QColor("#dcdee2"))
+            painter.fillRect(12, 12, 12, 12, QColor("#dcdee2"))
         self.checkerboard = QBrush(tile)
 
     def set_image(self, image: Image.Image | None) -> None:
@@ -49,9 +49,9 @@ class ImagePreview(QWidget):
 
     def paintEvent(self, event) -> None:
         with QPainter(self) as painter:
-            painter.fillRect(self.rect(), QColor("#eef3f3"))
+            painter.fillRect(self.rect(), QColor("#f0f1f3"))
             if self.pixmap.isNull():
-                painter.setPen(QColor("#4d656c"))
+                painter.setPen(QColor("#595c64"))
                 painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, self.placeholder)
                 return
             size = self.pixmap.size().scaled(
