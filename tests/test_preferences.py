@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from PySide6.QtCore import QSettings, Qt
+from PySide6.QtGui import QPalette
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QFileDialog
 
@@ -14,6 +15,35 @@ from freebox.ui.preferences import Preferences
 
 def store_at(path: Path) -> Preferences:
     return Preferences(QSettings(str(path), QSettings.Format.IniFormat))
+
+
+def test_home_theme_button_keeps_search_and_remembers_choice(tmp_path):
+    settings_file = tmp_path / "appearance.ini"
+    app = QApplication.instance() or create_app()
+    window = MainWindow(store_at(settings_file))
+    try:
+        window.show()
+        light = app.palette().color(QPalette.ColorRole.Window)
+        assert window.theme_toggle.text() == "深色模式"
+        window.search.setText("PDF")
+        QTest.mouseClick(window.theme_toggle, Qt.MouseButton.LeftButton)
+        assert window.theme_toggle.text() == "浅色模式"
+        assert window.search.text() == "PDF"
+        assert app.palette().color(QPalette.ColorRole.Window).lightness() < light.lightness()
+    finally:
+        window.close()
+
+    reopened = MainWindow(store_at(settings_file))
+    try:
+        reopened.show()
+        assert reopened.theme_toggle.text() == "浅色模式"
+        reopened.theme_toggle.setFocus()
+        QTest.keyClick(reopened.theme_toggle, Qt.Key.Key_Space)
+        assert reopened.theme_toggle.text() == "深色模式"
+        assert app.palette().color(QPalette.ColorRole.Window) == light
+        assert not store_at(settings_file).dark_mode()
+    finally:
+        reopened.close()
 
 
 def test_default_folder_survives_reopen_and_exports(tmp_path, monkeypatch):

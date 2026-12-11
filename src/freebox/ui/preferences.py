@@ -6,9 +6,17 @@ from PySide6.QtWidgets import QWidget
 
 class Preferences:
     OUTPUT_FOLDER = "files/defaultOutputFolder"
+    DARK_MODE = "appearance/darkMode"
 
     def __init__(self, store: QSettings | None = None) -> None:
         self.store = store if store is not None else QSettings("FreeBox", "FreeBox")
+
+    def dark_mode(self) -> bool:
+        return self.store.value(self.DARK_MODE, False, bool)
+
+    def set_dark_mode(self, enabled: bool) -> None:
+        self.store.setValue(self.DARK_MODE, enabled)
+        self.store.sync()
 
     def configured_folder(self) -> Path | None:
         value = self.store.value(self.OUTPUT_FOLDER, "", str)

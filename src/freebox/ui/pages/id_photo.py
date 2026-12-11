@@ -49,6 +49,7 @@ from freebox.tools.image.id_photo import (
 )
 from freebox.tools.image.processing import ImageFormat
 from freebox.ui.preferences import preferred_output
+from freebox.ui.theme import theme_color
 from freebox.ui.widgets import DropArea, button, label, tool_badge
 
 
@@ -101,10 +102,10 @@ class PhotoCanvas(QWidget):
 
     def paintEvent(self, event) -> None:
         painter = QPainter(self)
-        painter.fillRect(self.rect(), QColor("#f0f1f3"))
+        painter.fillRect(self.rect(), theme_color("rail"))
         bounds = self.image_rect()
         if bounds.isEmpty():
-            painter.setPen(QColor("#595c64"))
+            painter.setPen(theme_color("muted"))
             painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, self.placeholder)
             return
         painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)

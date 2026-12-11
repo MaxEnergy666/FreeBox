@@ -2,7 +2,7 @@ from functools import partial
 from pathlib import Path
 
 from PySide6.QtCore import QSize, Qt, QUrl
-from PySide6.QtGui import QColor, QDesktopServices, QKeySequence, QShortcut
+from PySide6.QtGui import QDesktopServices, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QFileDialog,
@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
 from freebox.core.task_manager import BatchTask, TaskResult
 from freebox.tools.document.word_to_pdf import WORD_TOOL, convert_word, find_engine
 from freebox.ui.preferences import preferred_output
-from freebox.ui.widgets import DropArea, button, icon_badge, label, tool_badge
+from freebox.ui.widgets import DropArea, button, icon_badge, label, set_status_color, tool_badge
 
 
 class WordPage(QWidget):
@@ -252,7 +252,7 @@ class WordPage(QWidget):
             return
         self.results.clear()
         for row in self.items.values():
-            self.set_row_status(row, self.tr("等待处理"), "#595c64")
+            self.set_row_status(row, self.tr("等待处理"), "muted")
         destination = self.destination or preferred_output(self)
         process_file = partial(convert_word, engine=self.engine, output_dir=destination)
         self.task = BatchTask(tuple(self.items), process_file, self)
@@ -271,7 +271,7 @@ class WordPage(QWidget):
             self.summary.setText(self.tr("正在取消…"))
 
     def show_current_file(self, path: Path) -> None:
-        self.set_row_status(self.items[path], self.tr("正在转换…"), "#34353c")
+        self.set_row_status(self.items[path], self.tr("正在转换…"), "text")
         if not self.task.cancellation.is_set():
             self.summary.setText(
                 self.tr("正在转换 {} · {}/{} · 失败 {}").format(
@@ -283,13 +283,13 @@ class WordPage(QWidget):
         self.results[path] = result
         row = self.items[path]
         if result.output:
-            self.set_row_status(row, self.tr("已完成"), "#116d63")
+            self.set_row_status(row, self.tr("已完成"), "success")
             row.setToolTip(1, str(result.output))
         elif result.error:
-            self.set_row_status(row, self.tr("转换失败"), "#a13935")
+            self.set_row_status(row, self.tr("转换失败"), "error")
             row.setToolTip(1, result.error)
         else:
-            self.set_row_status(row, self.tr("已取消"), "#595c64")
+            self.set_row_status(row, self.tr("已取消"), "muted")
         if not self.task.cancellation.is_set():
             self.show_summary()
         self.refresh_selection()
@@ -335,4 +335,4 @@ class WordPage(QWidget):
     def set_row_status(row: QTreeWidgetItem, text: str, color: str) -> None:
         row.setText(1, text)
         row.setToolTip(1, "")
-        row.setForeground(1, QColor(color))
+        set_status_color(row, 1, color)

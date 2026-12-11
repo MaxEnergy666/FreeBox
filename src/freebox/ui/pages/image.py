@@ -38,7 +38,7 @@ from freebox.tools.image.processing import (
 )
 from freebox.ui.pages.compression import KILOBYTE, MEGABYTE, CompressionSettings
 from freebox.ui.preferences import preferred_output
-from freebox.ui.widgets import DropArea, button, icon_badge, label, tool_badge
+from freebox.ui.widgets import DropArea, button, icon_badge, label, set_status_color, tool_badge
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
 
@@ -437,7 +437,7 @@ class ImagePage(QWidget):
             for column in (1, 2):
                 row.setText(column, "")
                 row.setToolTip(column, "")
-            self.set_status(row, self.tr("等待处理"), "#595c64")
+            self.set_status(row, self.tr("等待处理"), "muted")
         destination = self.destination or preferred_output(self)
         if isinstance(options, CompressionOptions):
             process = partial(compress_image, options=options, output_dir=destination)
@@ -461,7 +461,7 @@ class ImagePage(QWidget):
             self.summary.setText(self.tr("正在取消…"))
 
     def show_current_file(self, path: Path) -> None:
-        self.set_status(self.items[path], self.tr("正在处理"), "#34353c")
+        self.set_status(self.items[path], self.tr("正在处理"), "text")
         if self.task is not None and not self.task.cancellation.is_set():
             self.summary.setText(
                 self.tr("正在处理 {} · 已完成 {}/{} · {} {}").format(
@@ -487,16 +487,16 @@ class ImagePage(QWidget):
             else:
                 row.setText(1, "{} × {}".format(*result.output.original_size))
                 row.setText(2, "{} × {}".format(*result.output.output_size))
-            self.set_status(row, self.tr("已完成"), "#116d63", str(result.output.path))
+            self.set_status(row, self.tr("已完成"), "success", str(result.output.path))
         elif result.error:
             status = (
                 self.tr("未压缩")
                 if isinstance(self.settings, CompressionSettings)
                 else self.tr("处理失败")
             )
-            self.set_status(row, status, "#a13935", result.error)
+            self.set_status(row, status, "error", result.error)
         else:
-            self.set_status(row, self.tr("已取消"), "#595c64")
+            self.set_status(row, self.tr("已取消"), "muted")
         self.progress.setValue(len(self.results))
         self.refresh_selection()
 
@@ -591,4 +591,4 @@ class ImagePage(QWidget):
     def set_status(row: QTreeWidgetItem, status: str, color: str, detail: str = "") -> None:
         row.setText(3, status)
         row.setToolTip(3, detail)
-        row.setForeground(3, QColor(color))
+        set_status_color(row, 3, color)

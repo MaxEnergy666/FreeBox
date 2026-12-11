@@ -1,10 +1,11 @@
 from pathlib import Path
 
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QFrame, QLabel, QPushButton
+from PySide6.QtCore import QEvent, Qt, Signal
+from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QTreeWidget, QTreeWidgetItem
 
 from freebox.core.tool_registry import ToolInfo
 from freebox.ui.icons import line_icon
+from freebox.ui.theme import theme_color
 
 ASSETS = Path(__file__).parent / "assets"
 
@@ -32,10 +33,29 @@ def label(text: str, style: str) -> QLabel:
     return widget
 
 
+class IconLabel(QLabel):
+    def __init__(self, name: str, glyph: str, size: int, color: str = "secondary") -> None:
+        super().__init__(objectName=name)
+        self.glyph = glyph
+        self.glyph_size = size
+        self.glyph_color = color
+        self.refresh_icon()
+
+    def refresh_icon(self) -> None:
+        self.setPixmap(
+            line_icon(self.glyph, theme_color(self.glyph_color), self.glyph_size).pixmap(
+                self.glyph_size
+            )
+        )
+
+    def changeEvent(self, event) -> None:
+        if event.type() == QEvent.Type.PaletteChange:
+            self.refresh_icon()
+        super().changeEvent(event)
+
+
 def icon_badge(glyph: str, size: int) -> QLabel:
-    badge = label("", "ToolBadge")
-    icon_size = round(size * 0.59)
-    badge.setPixmap(line_icon(glyph, "#474750", icon_size).pixmap(icon_size))
+    badge = IconLabel("ToolBadge", glyph, round(size * 0.59))
     badge.setFixedSize(size, size)
     badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
     return badge
@@ -50,6 +70,22 @@ def button(text: str, style: str = "Secondary") -> QPushButton:
     widget.setObjectName(style)
     widget.setCursor(Qt.CursorShape.PointingHandCursor)
     return widget
+
+
+STATUS_COLOR = Qt.ItemDataRole.UserRole + 1
+
+
+def set_status_color(row: QTreeWidgetItem, column: int, color: str) -> None:
+    row.setData(column, STATUS_COLOR, color)
+    row.setForeground(column, theme_color(color))
+
+
+def refresh_status_colors(tree: QTreeWidget) -> None:
+    for index in range(tree.topLevelItemCount()):
+        row = tree.topLevelItem(index)
+        for column in range(row.columnCount()):
+            if color := row.data(column, STATUS_COLOR):
+                row.setForeground(column, theme_color(color))
 
 
 class DropArea(QFrame):

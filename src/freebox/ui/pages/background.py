@@ -16,6 +16,7 @@ from freebox.core.task_manager import OperationTask, TaskResult
 from freebox.tools.image.background import BACKGROUND_TOOL, Cutout, remove_background, save_cutout
 from freebox.tools.image.processing import IMAGE_SUFFIXES
 from freebox.ui.preferences import preferred_output
+from freebox.ui.theme import theme_color
 from freebox.ui.widgets import DropArea, button, label, tool_badge
 
 
@@ -49,9 +50,9 @@ class ImagePreview(QWidget):
 
     def paintEvent(self, event) -> None:
         with QPainter(self) as painter:
-            painter.fillRect(self.rect(), QColor("#f0f1f3"))
+            painter.fillRect(self.rect(), theme_color("rail"))
             if self.pixmap.isNull():
-                painter.setPen(QColor("#595c64"))
+                painter.setPen(theme_color("muted"))
                 painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, self.placeholder)
                 return
             size = self.pixmap.size().scaled(

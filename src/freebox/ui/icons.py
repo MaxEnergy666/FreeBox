@@ -107,10 +107,36 @@ STROKES = {
         ((17, 21), (21, 21)),
     ),
     "chevron": (((9, 6), (15, 12), (9, 18)),),
+    "moon": (
+        (
+            (19, 15),
+            (17, 19),
+            (12, 21),
+            (7, 19),
+            (4, 15),
+            (4, 10),
+            (6, 6),
+            (11, 3),
+            (10, 7),
+            (11, 11),
+            (14, 14),
+            (19, 15),
+        ),
+    ),
+    "sun": (
+        ((12, 2), (12, 4)),
+        ((12, 20), (12, 22)),
+        ((2, 12), (4, 12)),
+        ((20, 12), (22, 12)),
+        ((5, 5), (6.5, 6.5)),
+        ((17.5, 17.5), (19, 19)),
+        ((5, 19), (6.5, 17.5)),
+        ((17.5, 6.5), (19, 5)),
+    ),
 }
 
 
-def line_icon(name: str, color: str, size: int) -> QIcon:
+def line_icon(name: str, color: QColor | str, size: int) -> QIcon:
     pixmap = QPixmap(size * 2, size * 2)
     pixmap.setDevicePixelRatio(2.0)
     pixmap.fill(Qt.GlobalColor.transparent)
@@ -126,6 +152,8 @@ def line_icon(name: str, color: str, size: int) -> QIcon:
             painter.drawEllipse(QPointF(10.5, 10.5), 5.5, 5.5)
             painter.drawLine(QPointF(14.4, 14.4), QPointF(20, 20))
         else:
+            if name == "sun":
+                painter.drawEllipse(QPointF(12, 12), 4.5, 4.5)
             for stroke in STROKES.get(name, STROKES["document"]):
                 painter.drawPolyline(QPolygonF([QPointF(x, y) for x, y in stroke]))
     return QIcon(pixmap)

@@ -46,7 +46,8 @@ from freebox.ui.pages.rename import RenamePage
 from freebox.ui.pages.settings import SettingsPage
 from freebox.ui.pages.word import WordPage
 from freebox.ui.preferences import Preferences
-from freebox.ui.widgets import button, label, tool_badge
+from freebox.ui.theme import apply_theme, theme_color
+from freebox.ui.widgets import IconLabel, button, label, refresh_status_colors, tool_badge
 
 PROJECT_URL = "https://github.com/MaxEnergy666/FreeBox"
 CATEGORY_ICONS = {
@@ -59,10 +60,7 @@ CATEGORY_ICONS = {
 
 def nav_button(title: str, icon: str) -> QPushButton:
     link = button(title, "Nav")
-    glyph = line_icon(icon, "#484951", 18)
-    selected = line_icon(icon, "#fafafd", 18).pixmap(QSize(18, 18), 2.0)
-    glyph.addPixmap(selected, QIcon.Mode.Normal, QIcon.State.On)
-    link.setIcon(glyph)
+    link.setProperty("navGlyph", icon)
     link.setIconSize(QSize(18, 18))
     link.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
     return link
@@ -94,6 +92,8 @@ class MainWindow(QMainWindow):
         self.resize(1120, 780)
 
         self.preferences = preferences if preferences is not None else Preferences()
+        self.dark_mode = self.preferences.dark_mode()
+        apply_theme(self.dark_mode)
         self.settings_page = SettingsPage(self.preferences)
         self.word_page = WordPage()
         self.merge_page = MergePage()
@@ -141,9 +141,7 @@ class MainWindow(QMainWindow):
         logo = QHBoxLayout()
         logo.setContentsMargins(6, 0, 0, 0)
         logo.setSpacing(10)
-        mark = label("", "BrandMark")
-        mark.setPixmap(line_icon("cube", "#474750", 26).pixmap(26))
-        logo.addWidget(mark)
+        logo.addWidget(IconLabel("BrandMark", "cube", 26))
         logo.addWidget(label("FreeBox", "Brand"), 1)
         sidebar.addLayout(logo)
         sidebar.addSpacing(28)
@@ -210,6 +208,7 @@ class MainWindow(QMainWindow):
         workspace_layout.addWidget(self.stack, 1)
         shell.addWidget(workspace, 1)
         QShortcut(QKeySequence.StandardKey.Find, self, self.focus_search)
+        self.refresh_theme_controls()
         self.show_home()
 
     def build_home(self) -> QWidget:
@@ -231,12 +230,14 @@ class MainWindow(QMainWindow):
         self.search.setMaximumWidth(280)
         self.search.setToolTip(self.tr("Ctrl+F 搜索全部工具"))
         self.search.setClearButtonEnabled(True)
-        self.search.addAction(
-            line_icon("search", "#686b73", 18), QLineEdit.ActionPosition.LeadingPosition
-        )
+        self.search_icon = self.search.addAction(QIcon(), QLineEdit.ActionPosition.LeadingPosition)
         self.search.textChanged.connect(self.filter_tools)
         self.search.returnPressed.connect(self.open_search_result)
         header.addWidget(self.search, 1)
+        self.theme_toggle = button("")
+        self.theme_toggle.setIconSize(QSize(16, 16))
+        self.theme_toggle.clicked.connect(self.toggle_theme)
+        header.addWidget(self.theme_toggle)
         content.addLayout(header)
 
         self.catalog = Catalog()
@@ -310,14 +311,40 @@ class MainWindow(QMainWindow):
         note = label(description, "CardSummary")
         note.setWordWrap(True)
         text.addWidget(note)
-        chevron = label("", "ToolChevron")
-        chevron.setPixmap(line_icon("chevron", "#858790", 15).pixmap(15))
+        chevron = IconLabel("ToolChevron", "chevron", 15, "handle_hover")
         for child in (icon, details, chevron):
             child.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         row.addWidget(icon)
         row.addWidget(details, 1)
         row.addWidget(chevron)
         return use
+
+    def toggle_theme(self) -> None:
+        self.dark_mode = not self.dark_mode
+        apply_theme(self.dark_mode)
+        for page in (
+            self.word_page,
+            self.image_convert_page,
+            self.image_resize_page,
+            self.image_compress_page,
+        ):
+            refresh_status_colors(page.files)
+        self.refresh_theme_controls()
+        self.preferences.set_dark_mode(self.dark_mode)
+
+    def refresh_theme_controls(self) -> None:
+        for link in self.findChildren(QPushButton, "Nav"):
+            name = link.property("navGlyph")
+            icon = line_icon(name, theme_color("nav_text"), 18)
+            if link.isCheckable():
+                selected = line_icon(name, theme_color("on_accent"), 18).pixmap(QSize(18, 18), 2.0)
+                icon.addPixmap(selected, QIcon.Mode.Normal, QIcon.State.On)
+            link.setIcon(icon)
+        self.search_icon.setIcon(line_icon("search", theme_color("placeholder"), 18))
+        name = "sun" if self.dark_mode else "moon"
+        title = self.tr("浅色模式") if self.dark_mode else self.tr("深色模式")
+        self.theme_toggle.setText(title)
+        self.theme_toggle.setIcon(line_icon(name, theme_color("secondary"), 16))
 
     def filter_tools(self, query: str) -> None:
         terms = query.casefold().split()

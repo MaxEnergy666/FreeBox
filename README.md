@@ -4,18 +4,20 @@
 
 **Simple, Free, Private.** 免费、开源的本地个人效率工具箱。
 
-![FreeBox 新版首页。左侧选择分类，右侧搜索和打开工具。](docs/images/v0.2.3-silver-home.png)
+![FreeBox 首页。右上角可以一键切换深色模式。](docs/images/v0.2.3-theme-light.png)
+
+点首页右上角的 **深色模式** 或 **浅色模式** 即可切换。FreeBox 会记住上次选择。 [查看深色模式实拍](docs/images/v0.2.3-theme-dark.png)
 
 ## 获取 Windows 预览版
 
-当前开发预览为 **0.2.3**，首个正式版正在开发。本机的新界面预览包位于 `.work/silver-preview/package/dist/`。从源码构建后，可在 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
+当前开发预览为 **0.2.3**，首个正式版正在开发。本机支持深色模式的便携预览包位于 `.work/dark-preview/package/dist/`。从源码构建后，可在 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
 
 - **FreeBox-Setup-x64.exe**。双击后按提示安装。支持选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
 - **FreeBox-Portable-x64.zip**。完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
 
 从当前源码生成的两个版本均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、PDF 压缩、图片压缩、图片格式转换、尺寸调整、证件照裁剪、图片转文字、图片去背景、二维码生成、Excel 转 CSV 和批量重命名，自带所需运行组件。文件在本机处理，无需登录。转换和导出保留原件，批量重命名经确认后修改原文件的名称。
 
-雾银版在本机实测了宽窄窗口、键盘搜索和 Excel 导出。上一个预览版曾在 Windows 11 断网沙盒核对两种包的 13 个工具入口、项目链接和二维码导出。 [本轮抽测](docs/PROGRESS.md#2026-12-11--雾银与石墨桌面样式) · [上一版断网验收](docs/PROGRESS.md#2026-12-10--桌面工具导航)
+本机已实测宽窄窗口、主题切换和重开后的显示，并在深色模式抽测了 PDF 压缩。此前的分类导航版在 Windows 11 断网沙盒核对了两种包的 13 个工具入口、项目链接和二维码导出。 [本轮抽测](docs/PROGRESS.md#2026-12-11--首页一键切换深色模式) · [此前断网验收](docs/PROGRESS.md#2026-12-10--桌面工具导航)
 
 预览安装包尚未签名。上一批候选包在 Windows 11 模拟网络下载后曾显示“无法验证发布者”。 [实测记录](docs/PROGRESS.md)
 
