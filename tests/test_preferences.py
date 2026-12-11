@@ -24,10 +24,11 @@ def test_home_theme_button_keeps_search_and_remembers_choice(tmp_path):
     try:
         window.show()
         light = app.palette().color(QPalette.ColorRole.Window)
-        assert window.theme_toggle.text() == "深色模式"
+        assert window.theme_toggle.accessibleName() == "深色模式"
+        assert not window.theme_toggle.isChecked()
         window.search.setText("PDF")
         QTest.mouseClick(window.theme_toggle, Qt.MouseButton.LeftButton)
-        assert window.theme_toggle.text() == "浅色模式"
+        assert window.theme_toggle.isChecked()
         assert window.search.text() == "PDF"
         assert app.palette().color(QPalette.ColorRole.Window).lightness() < light.lightness()
     finally:
@@ -36,10 +37,10 @@ def test_home_theme_button_keeps_search_and_remembers_choice(tmp_path):
     reopened = MainWindow(store_at(settings_file))
     try:
         reopened.show()
-        assert reopened.theme_toggle.text() == "浅色模式"
+        assert reopened.theme_toggle.isChecked()
         reopened.theme_toggle.setFocus()
         QTest.keyClick(reopened.theme_toggle, Qt.Key.Key_Space)
-        assert reopened.theme_toggle.text() == "深色模式"
+        assert not reopened.theme_toggle.isChecked()
         assert app.palette().color(QPalette.ColorRole.Window) == light
         assert not store_at(settings_file).dark_mode()
     finally:

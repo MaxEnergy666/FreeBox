@@ -1,5 +1,5 @@
 from PySide6.QtCore import QPointF, Qt
-from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap, QPolygonF
+from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap, QPolygonF
 
 STROKES = {
     "upload": (
@@ -107,22 +107,6 @@ STROKES = {
         ((17, 21), (21, 21)),
     ),
     "chevron": (((9, 6), (15, 12), (9, 18)),),
-    "moon": (
-        (
-            (19, 15),
-            (17, 19),
-            (12, 21),
-            (7, 19),
-            (4, 15),
-            (4, 10),
-            (6, 6),
-            (11, 3),
-            (10, 7),
-            (11, 11),
-            (14, 14),
-            (19, 15),
-        ),
-    ),
     "sun": (
         ((12, 2), (12, 4)),
         ((12, 20), (12, 22)),
@@ -151,6 +135,22 @@ def line_icon(name: str, color: QColor | str, size: int) -> QIcon:
         if name == "search":
             painter.drawEllipse(QPointF(10.5, 10.5), 5.5, 5.5)
             painter.drawLine(QPointF(14.4, 14.4), QPointF(20, 20))
+        elif name == "moon":
+            crescent = QPainterPath(QPointF(10.5, 3))
+            crescent.cubicTo(4, 4.5, 1, 12.5, 5.5, 17.5)
+            crescent.cubicTo(9.4, 22.4, 17.4, 22.2, 20.5, 16.8)
+            crescent.cubicTo(12.5, 17.6, 7.5, 10.8, 10.5, 3)
+            crescent.closeSubpath()
+            painter.drawPath(crescent)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(QColor(color))
+            for x, y, radius in ((16.5, 9.5, 2.5), (21, 5.7, 1.6)):
+                spark = QPainterPath(QPointF(x, y - radius))
+                spark.quadTo(x + radius * 0.3, y - radius * 0.3, x + radius, y)
+                spark.quadTo(x + radius * 0.3, y + radius * 0.3, x, y + radius)
+                spark.quadTo(x - radius * 0.3, y + radius * 0.3, x - radius, y)
+                spark.quadTo(x - radius * 0.3, y - radius * 0.3, x, y - radius)
+                painter.drawPath(spark)
         else:
             if name == "sun":
                 painter.drawEllipse(QPointF(12, 12), 4.5, 4.5)

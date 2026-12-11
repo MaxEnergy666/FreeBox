@@ -13,9 +13,9 @@
 
 ## 当前交接点
 
-从交接提交 `d79a99c` 接续。0.2.3 首页右上角可一键切换浅色和深色，重开后恢复上次选择。已在本机检查宽窄窗口，并用两页样张抽测深色模式下的 PDF 压缩。 [本轮实测](PROGRESS.md#2026-12-11--首页一键切换深色模式)
+从交接提交 `404b257` 接续。0.2.3 首页右上角改用太阳与月亮开关，重开后恢复上次选择。已在本机检查宽窄窗口，并在深色模式下随机抽测 PDF 合并。 [本轮实测](PROGRESS.md#2026-12-11--太阳与月亮开关)
 
-双击 `D:\Desktop\FreeBox\.work\dark-preview\package\dist\FreeBox\FreeBox.exe` 查看新版。源码可用 `.\.work\first-release\compat-venv\Scripts\python.exe -m freebox` 启动。此前的雾银版仍在 `.work/silver-preview/package/dist/`。 [新版浅色首页](images/v0.2.3-theme-light.png) · [新版深色首页](images/v0.2.3-theme-dark.png)
+双击 `D:\Desktop\FreeBox\.work\theme-switch\package\dist\FreeBox\FreeBox.exe` 查看新版。源码可用 `.\.work\first-release\compat-venv\Scripts\python.exe -m freebox` 启动。上一轮包仍在 `.work/dark-preview/package/dist/`。 [新版浅色首页](images/v0.2.3-switch-light.png) · [新版深色首页](images/v0.2.3-switch-dark.png)
 
 ## 已有功能与验收
 
@@ -141,5 +141,5 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 先读 AGENTS.md、docs/HANDOFF.md、docs/PRD.md、docs/ROADMAP.md、docs/PROGRESS.md 和 docs/ARCHITECTURE.md，核对当前工作区、Git 状态、工具和验收记录。保留现有文件、未提交改动和 .work 下的本机验收材料。当前是 0.2.3 开发预览，保留 13 项已有工具。音频转文字放在首发后。软件保持免费、开源、离线，原件和已有输出默认保留。
 
-先打开 .work\dark-preview\package\dist\FreeBox\FreeBox.exe 看当前界面，按交接文档定位相关页面。仅调整样式时，在本机打开实际窗口查看效果，并随机抽测一项功能。保留 Windows 11 断网沙盒验收，Windows 10 已停止追加测试。验收后更新进度、路线图和 README 中受影响的内容与实测截图，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布前先取得我的授权。每次回复开头说明当前待办，用中文直接汇报实测结果和剩余事项。
+先打开 .work\theme-switch\package\dist\FreeBox\FreeBox.exe 看当前界面，按交接文档定位相关页面。仅调整样式时，在本机打开实际窗口查看效果，并随机抽测一项功能。保留 Windows 11 断网沙盒验收，Windows 10 已停止追加测试。验收后更新进度、路线图和 README 中受影响的内容与实测截图，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布前先取得我的授权。每次回复开头说明当前待办，用中文直接汇报实测结果和剩余事项。
 ```

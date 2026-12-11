@@ -47,6 +47,7 @@ from freebox.ui.pages.settings import SettingsPage
 from freebox.ui.pages.word import WordPage
 from freebox.ui.preferences import Preferences
 from freebox.ui.theme import apply_theme, theme_color
+from freebox.ui.theme_switch import ThemeSwitch
 from freebox.ui.widgets import IconLabel, button, label, refresh_status_colors, tool_badge
 
 PROJECT_URL = "https://github.com/MaxEnergy666/FreeBox"
@@ -217,6 +218,7 @@ class MainWindow(QMainWindow):
         content.setContentsMargins(30, 30, 30, 26)
         content.setSpacing(24)
         header = QHBoxLayout()
+        header.setSpacing(12)
         heading = QVBoxLayout()
         heading.setSpacing(4)
         self.catalog_title = label("", "HomeTitle")
@@ -226,7 +228,7 @@ class MainWindow(QMainWindow):
         self.search = QLineEdit()
         self.search.setObjectName("ToolSearch")
         self.search.setAccessibleName(self.tr("搜索工具"))
-        self.search.setMinimumWidth(155)
+        self.search.setMinimumWidth(144)
         self.search.setMaximumWidth(280)
         self.search.setToolTip(self.tr("Ctrl+F 搜索全部工具"))
         self.search.setClearButtonEnabled(True)
@@ -234,9 +236,8 @@ class MainWindow(QMainWindow):
         self.search.textChanged.connect(self.filter_tools)
         self.search.returnPressed.connect(self.open_search_result)
         header.addWidget(self.search, 1)
-        self.theme_toggle = button("")
-        self.theme_toggle.setIconSize(QSize(16, 16))
-        self.theme_toggle.clicked.connect(self.toggle_theme)
+        self.theme_toggle = ThemeSwitch(self.dark_mode)
+        self.theme_toggle.toggled.connect(self.toggle_theme)
         header.addWidget(self.theme_toggle)
         content.addLayout(header)
 
@@ -319,8 +320,8 @@ class MainWindow(QMainWindow):
         row.addWidget(chevron)
         return use
 
-    def toggle_theme(self) -> None:
-        self.dark_mode = not self.dark_mode
+    def toggle_theme(self, dark: bool) -> None:
+        self.dark_mode = dark
         apply_theme(self.dark_mode)
         for page in (
             self.word_page,
@@ -341,10 +342,6 @@ class MainWindow(QMainWindow):
                 icon.addPixmap(selected, QIcon.Mode.Normal, QIcon.State.On)
             link.setIcon(icon)
         self.search_icon.setIcon(line_icon("search", theme_color("placeholder"), 18))
-        name = "sun" if self.dark_mode else "moon"
-        title = self.tr("浅色模式") if self.dark_mode else self.tr("深色模式")
-        self.theme_toggle.setText(title)
-        self.theme_toggle.setIcon(line_icon(name, theme_color("secondary"), 16))
 
     def filter_tools(self, query: str) -> None:
         terms = query.casefold().split()
