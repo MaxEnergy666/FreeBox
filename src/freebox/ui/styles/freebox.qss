@@ -185,7 +185,7 @@ QSlider::handle:horizontal:hover, QSlider:focus::handle:horizontal {
     border: 2px solid $focus;
 }
 
-QPushButton#Primary, QPushButton#Secondary, QPushButton#Quiet {
+QPushButton#Primary, QPushButton#Secondary, QPushButton#Quiet, QPushButton#BackLink {
     padding: 8px 12px;
     border: 1px solid transparent;
     border-radius: 7px;
@@ -222,10 +222,14 @@ QPushButton#Secondary {
     border-color: $field_border;
 }
 
-QPushButton#Quiet {
+QPushButton#Quiet, QPushButton#BackLink {
     color: $secondary;
     background: transparent;
 }
+
+QPushButton#BackLink:hover { color: $text; }
+QPushButton#BackLink:focus { text-decoration: underline; }
+QPushButton#BackLink:pressed { color: $muted; }
 
 QPushButton#Secondary:hover, QPushButton#Quiet:hover {
     background: $rail;

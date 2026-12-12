@@ -196,7 +196,7 @@ class MainWindow(QMainWindow):
         self.back_bar = QWidget()
         back_row = QHBoxLayout(self.back_bar)
         back_row.setContentsMargins(34, 12, 34, 0)
-        self.back_button = button(self.tr("返回工具列表"))
+        self.back_button = button(self.tr("返回工具列表"), "BackLink")
         self.back_button.setIconSize(QSize(16, 16))
         self.back_button.setToolTip(self.tr("返回打开工具前的位置（Alt+←）"))
         self.back_button.clicked.connect(self.return_to_catalog)
