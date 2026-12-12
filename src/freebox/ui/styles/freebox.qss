@@ -227,6 +227,11 @@ QPushButton#Quiet, QPushButton#BackLink {
     background: transparent;
 }
 
+QPushButton#BackLink {
+    font-size: 15px;
+    padding: 6px 6px 7px;
+}
+
 QPushButton#BackLink:hover { color: $text; }
 QPushButton#BackLink:focus { text-decoration: underline; }
 QPushButton#BackLink:pressed { color: $muted; }
