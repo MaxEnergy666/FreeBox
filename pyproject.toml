@@ -38,7 +38,7 @@ freebox = "freebox.main:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-freebox = ["ui/assets/*.png", "ui/styles/*.qss"]
+freebox = ["ui/assets/*.png", "ui/assets/*.svg", "ui/styles/*.qss"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

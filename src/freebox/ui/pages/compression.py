@@ -80,7 +80,7 @@ class CompressionSettings(QWidget):
         self.target_settings = QWidget()
         target_row = QHBoxLayout(self.target_settings)
         target_row.setContentsMargins(0, 0, 0, 0)
-        target_row.setSpacing(8)
+        target_row.setSpacing(5)
         target_label = label(self.tr("目标大小"), "SectionTitle")
         self.target = QComboBox()
         self.target.setAccessibleName(self.tr("目标大小预设"))

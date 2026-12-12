@@ -149,13 +149,56 @@ QLineEdit#ToolSearch {
     placeholder-text-color: $placeholder;
 }
 
-QComboBox { padding-right: 22px; }
+QComboBox { padding-right: 4px; combobox-popup: 0; }
+QSpinBox, QDoubleSpinBox { padding-right: 6px; }
+QComboBox:hover:!focus, QSpinBox:hover:!focus, QDoubleSpinBox:hover:!focus {
+    border-color: $handle;
+}
+
+QComboBox::drop-down,
+QSpinBox::up-button, QSpinBox::down-button,
+QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {
+    subcontrol-origin: padding;
+    width: 24px;
+    background: transparent;
+    border: none;
+}
+
+QComboBox::drop-down { subcontrol-position: center right; }
+QSpinBox::up-button, QDoubleSpinBox::up-button { subcontrol-position: top right; }
+QSpinBox::down-button, QDoubleSpinBox::down-button { subcontrol-position: bottom right; }
+
+QComboBox::down-arrow, QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {
+    image: url("$assets/chevron-down.svg");
+}
+QComboBox::down-arrow { width: 16px; height: 16px; }
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {
+    image: url("$assets/chevron-up.svg");
+}
+QSpinBox::up-arrow, QSpinBox::down-arrow,
+QDoubleSpinBox::up-arrow, QDoubleSpinBox::down-arrow {
+    width: 13px;
+    height: 13px;
+}
 
 QComboBox QAbstractItemView {
+    border: 1px solid $field_border;
+    padding: 3px;
+    outline: none;
     background: $surface;
     color: $text;
     selection-background-color: $selection;
     selection-color: $selected_text;
+}
+
+QComboBox QAbstractItemView::item {
+    min-height: 30px;
+    padding: 0 6px;
+    border-radius: 4px;
+}
+QComboBox QAbstractItemView::item:selected {
+    background: $selection;
+    color: $selected_text;
 }
 
 QSlider {

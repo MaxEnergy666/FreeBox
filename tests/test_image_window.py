@@ -1,12 +1,14 @@
 from time import monotonic, sleep
 
 from PIL import Image
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QColor, QDesktopServices
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QColorDialog, QFileDialog
 
 from freebox.main import create_app
+from freebox.tools.image.compression import COMPRESS_IMAGE_TOOL
+from freebox.tools.image.id_photo import ID_PHOTO_TOOL
 from freebox.tools.image.processing import CONVERT_IMAGE_TOOL, RESIZE_IMAGE_TOOL, ImageFormat
 from freebox.ui.main_window import MainWindow
 
@@ -17,6 +19,42 @@ def wait_for_batch(app, page):
         app.processEvents()
         sleep(0.02)
     assert page.task is None
+
+
+def test_image_options_in_narrow_window():
+    app = QApplication.instance() or create_app()
+    window = MainWindow()
+    window.resize(720, 440)
+    window.show()
+    try:
+        for tool in (CONVERT_IMAGE_TOOL, RESIZE_IMAGE_TOOL, COMPRESS_IMAGE_TOOL, ID_PHOTO_TOOL):
+            window.open_tool(tool)
+            page = window.tools[tool]
+            view = window.page_views[page]
+            if tool == CONVERT_IMAGE_TOOL:
+                combo = page.settings.format
+                view.ensureWidgetVisible(combo)
+                edge = QPoint(combo.width() - 10, combo.height() // 2)
+                QTest.mouseClick(combo, Qt.MouseButton.LeftButton, pos=edge)
+                assert combo.view().isVisible()
+                QTest.keyClick(combo.view(), Qt.Key.Key_Down)
+                QTest.keyClick(combo.view(), Qt.Key.Key_Return)
+                assert combo.currentData() == ImageFormat.JPEG
+                assert page.settings.quality.isVisible()
+            elif tool == RESIZE_IMAGE_TOOL:
+                page.settings.mode.setCurrentIndex(2)
+            elif tool == COMPRESS_IMAGE_TOOL:
+                page.settings.mode.setCurrentIndex(1)
+                page.settings.target.setCurrentIndex(page.settings.target.findData(None))
+                assert page.settings.target_unit.isVisible()
+            else:
+                page.preset.setCurrentIndex(page.preset.findData(None))
+                assert page.photo_height.isVisible()
+            app.processEvents()
+            assert view.horizontalScrollBar().maximum() == 0, tool.id
+            window.return_to_catalog()
+    finally:
+        window.close()
 
 
 def test_image_tools_process_batch_and_show_real_results(tmp_path, monkeypatch):

@@ -4,6 +4,7 @@ from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QIcon, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QBoxLayout,
+    QComboBox,
     QDialog,
     QFrame,
     QHBoxLayout,
@@ -13,6 +14,7 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QSizePolicy,
     QStackedWidget,
+    QStyledItemDelegate,
     QTreeWidget,
     QVBoxLayout,
     QWidget,
@@ -208,6 +210,8 @@ class MainWindow(QMainWindow):
         self.page_views = {self.home: self.home}
         self.stack.addWidget(self.home)
         for page in self.tools.values():
+            for combo in page.findChildren(QComboBox):
+                combo.setItemDelegate(QStyledItemDelegate(combo))
             page.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
             layout = page.layout()
             margins = layout.contentsMargins()

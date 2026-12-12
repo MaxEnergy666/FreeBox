@@ -10,14 +10,14 @@
 
 ## 获取 Windows 预览版
 
-当前开发预览为 **0.2.3**，首个正式版正在开发。本机的便携预览包位于 `.work/back-font/preview/dist/`。从源码构建后，可在 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
+当前开发预览为 **0.2.3**，首个正式版正在开发。本机的便携预览包位于 `.work/fields/final/dist/`。从源码构建后，可在 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
 
 - **FreeBox-Setup-x64.exe**。双击后按提示安装。支持选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
 - **FreeBox-Portable-x64.zip**。完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
 
 从当前源码生成的两个版本均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、PDF 压缩、图片压缩、图片格式转换、尺寸调整、证件照裁剪、图片转文字、图片去背景、二维码生成、Excel 转 CSV 和批量重命名，自带所需运行组件。文件在本机处理，无需登录。转换和导出保留原件，批量重命名经确认后修改原文件的名称。
 
-本机已核对 13 个工具页的返回入口。返回文字放大后，点击范围保持不变，返回时仍会恢复搜索和滚动位置。本轮抽测了 PDF 合并。此前的分类导航版在 Windows 11 断网沙盒核对了两种包的 13 个工具入口、项目链接和二维码导出。 [本轮抽测](docs/PROGRESS.md#2026-12-12--放大返回文字) · [此前断网验收](docs/PROGRESS.md#2026-12-10--桌面工具导航)
+本机已检查 7 个工具的 11 个下拉框，在宽窄窗口下复查鼠标和键盘选择，并抽测 PNG 转 JPG。此前的分类导航版在 Windows 11 断网沙盒核对了两种包的 13 个工具入口、项目链接和二维码导出。 [本轮抽测](docs/PROGRESS.md#2026-12-12--统一下拉框和数字输入框) · [此前断网验收](docs/PROGRESS.md#2026-12-10--桌面工具导航)
 
 预览安装包尚未签名。上一批候选包在 Windows 11 模拟网络下载后曾显示“无法验证发布者”。 [实测记录](docs/PROGRESS.md)
 
@@ -105,12 +105,14 @@
 
 原图和已有结果会保留。未设置默认保存位置时，压缩结果会保存在原图旁边。也可在工具页为本次压缩另选目录。
 
-[查看图片压缩窗口](docs/images/v0.2.3-back-font-image-compression.png)
+[查看图片压缩窗口](docs/images/v0.2.3-fields-compress.png)
 
 ## 图片格式转换和尺寸调整
 
 - **图片格式转换**。选择或拖入一批 JPG、JPEG、PNG、WebP 或 BMP，选择输出格式后开始转换。JPG 和 WebP 可调质量，转为 JPG 或 BMP 时可选透明区域的底色。PNG 和 WebP 保留透明区域。
 - **图片尺寸调整**。可指定宽高、按百分比缩放，或限制最大宽高。默认保持比例，填写两边会让图片完整放进指定尺寸。最大尺寸模式会保留已经符合限制的图片尺寸。
+
+[查看格式转换结果](docs/images/v0.2.3-fields-convert.png) · [查看尺寸调整窗口](docs/images/v0.2.3-fields-resize.png)
 
 图片工具支持单帧图片。原件和已有输出会保留。未设置默认保存位置时，结果会保存在各原图所在的文件夹。也可为本次处理自选统一位置。选中完成的条目即可打开图片或所在文件夹。
 

@@ -192,6 +192,7 @@ class IdPhotoPage(QWidget):
         self.custom = QWidget()
         custom = QHBoxLayout(self.custom)
         custom.setContentsMargins(0, 0, 0, 0)
+        custom.setSpacing(3)
         self.photo_width = self._dimension(self.tr("宽度"), ONE_INCH[0])
         self.photo_height = self._dimension(self.tr("高度"), ONE_INCH[1])
         custom.addWidget(self._buddy(self.tr("宽"), self.photo_width))

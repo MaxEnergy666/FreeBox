@@ -66,7 +66,8 @@ def theme_color(name: str) -> QColor:
 def theme_stylesheet(dark: bool) -> str:
     source = Path(__file__).parent / "styles" / "freebox.qss"
     return Template(source.read_text(encoding="utf-8")).substitute(
-        {name: values[dark] for name, values in COLORS.items()}
+        {name: values[dark] for name, values in COLORS.items()},
+        assets=(Path(__file__).parent / "assets").as_posix(),
     )
 
 
