@@ -1,6 +1,6 @@
 # FreeBox 交接
 
-更新于 2026-12-12。工作区为 `D:\Desktop\FreeBox`，主分支为 `main`，GitHub 仓库为 `MaxEnergy666/FreeBox`。以当前文件和 Git 状态为准。 [仓库](https://github.com/MaxEnergy666/FreeBox)
+更新于 2026-12-13。工作区为 `D:\Desktop\FreeBox`，主分支为 `main`，GitHub 仓库为 `MaxEnergy666/FreeBox`。以当前文件和 Git 状态为准。 [仓库](https://github.com/MaxEnergy666/FreeBox)
 
 ## 先读这些文件
 
@@ -13,9 +13,11 @@
 
 ## 当前交接点
 
-从 `bc16d92` 接续。0.2.3 统一了 7 个工具中的下拉框和数字输入框。已在本机复查 11 个下拉框和窄窗口布局，抽测 PNG 转 JPG。 [本轮实测](PROGRESS.md#2026-12-12--统一下拉框和数字输入框)
+从 `bb19d33` 接续，当前仍为 0.2.3 开发预览。完成首发前检查，**未获正式发布授权**。本机 190 项通过。两种包在 Windows 11 断网沙盒完成 13 个工具的真实操作，每种复核 28 份常规导出和改名结果。普通账户升级、新装和卸载通过。 [本轮记录及限制](PROGRESS.md#2026-12-13--首发前检查)
 
-双击 `D:\Desktop\FreeBox\.work\fields\final\dist\FreeBox\FreeBox.exe` 查看新版。源码可用 `.\.work\first-release\compat-venv\Scripts\python.exe -m freebox` 启动。上一轮包仍在 `.work/back-font/preview/dist/`。 [工具页实拍](images/v0.2.3-fields-resize.png)
+双击 `D:\Desktop\FreeBox\.work\preflight-1213\clean\dist\FreeBox\FreeBox.exe` 查看候选版。同级 `dist` 内有安装包、便携包和校验文件。源码可用 `.\.work\first-release\compat-venv\Scripts\python.exe -m freebox` 启动。上一轮包仍在 `.work/fields/final/dist/`。 [工具页实拍](images/v0.2.3-fields-resize.png)
+
+本轮材料在 `.work/preflight-1213/`。先看 `preflight-190.log`、`setup-results.json` 和 `clean-upgrade/upgrade-events.jsonl`。全量工具验证使用 `checked/dist/`，截图、原件和导出在 `full-portable/`、`extra-portable/`、`complete-installed/`。便携版取消复验在 `interrupt-portable/`。清理缓存后的包见 `clean/dist/`，逐文件核对与三个工具的复验见 `verifyclean-portable/verified.json`、`verifyclean-installed/verified.json`。复跑前复制对应的 `.wsb`，将可写证据路径改为新的空目录，保持包、样张只读与网络禁用。
 
 ## 已有功能与验收
 
@@ -130,16 +132,16 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 后续验收使用本机和 Windows 11 断网沙盒。按用户决定停止 Windows 10 复验，历史实测仍按原版本记录。
 
-1. 雾银版样式与抽测材料在 `.work/silver-preview/`。上轮分类导航验收可从 `.work/ui-catalog/` 下的测试脚本、实拍图、输出和日志复查。`capture.py` 接受一个新的输出目录，额外传入 `quick` 可跳过 Word 实际转换。该轮两种包和校验值在 `.work/ui-catalog/final-package/dist/`。断网整包记录在 `sandbox/`，两种包的导航、二维码、关于和卸载见 `sandbox-focused/`。复跑前复制相应的 `.wsb` 配置，将证据目录指向新的空目录。
-2. 在新的 Windows 11 断网沙盒中复查去背景预览后的 PNG 保存、损坏和加密 Word 的处理，以及安装版其余文件导出。普通账户升级与新装、真实系统缩放切换和跨屏移动沿用首发待办。 [两种预览包已验范围和现场](PROGRESS.md#2026-12-10--桌面工具导航)
-3. 确认微软运行库分发许可和对应源码下载。推进 GitHub 自动构建、下载入口及发布说明。正式地址上线后实测真实下载的 Windows 提示，正式发布需获得用户授权。 [产品需求](PRD.md)
+1. 先阅读[本轮验收](PROGRESS.md#2026-12-13--首发前检查)。用户希望先看文字反馈，再决定是否发布。没有单独授权时，保持开发预览，不创建版本标签或发布下载文件。
+2. 核实微软运行库分发许可，提供对应源码下载。准备 GitHub 自动构建、发布说明、已知问题和正式包校验值。实际可下载后复查浏览器和 Windows 提示。 [产品需求](PRD.md#82-github-releases)
+3. 真实系统切换缩放与跨屏移动待有相应设备时验证。搜索“二维码”可用，英文 QR 别名未覆盖。大 PDF 的取消等待时间见本轮记录。正式版本号或包内程序变化后，使用新文件重新验收。
 
 ## 可复制到新对话
 
 ```text
-请在 D:\Desktop\FreeBox 接续 FreeBox。从 12 月 12 日的下拉框预览版继续，先看最新验收记录。
+请在 D:\Desktop\FreeBox 接续 FreeBox。先阅读 12 月 13 日的首发前检查记录，并核对最新授权。没有明确的正式发布授权时，不创建正式版本、标签或下载发布。
 
 先读 AGENTS.md、docs/HANDOFF.md、docs/PRD.md、docs/ROADMAP.md、docs/PROGRESS.md 和 docs/ARCHITECTURE.md，核对当前工作区、Git 状态、工具和验收记录。保留现有文件、未提交改动和 .work 下的本机验收材料。当前是 0.2.3 开发预览，保留 13 项已有工具。音频转文字放在首发后。软件保持免费、开源、离线，原件和已有输出默认保留。
 
-先打开 .work\fields\final\dist\FreeBox\FreeBox.exe 看当前界面，按交接文档定位相关页面。仅调整样式时，在本机打开实际窗口查看效果，并随机抽测一项功能。保留 Windows 11 断网沙盒验收，Windows 10 已停止追加测试。验收后更新进度、路线图和 README 中受影响的内容与实测截图，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布前先取得我的授权。每次回复开头说明当前待办，用中文直接汇报实测结果和剩余事项。
+先打开 .work\preflight-1213\clean\dist\FreeBox\FreeBox.exe 看当前界面，按交接文档定位相关页面。仅调整样式时，在本机打开实际窗口查看效果，并随机抽测一项功能。保留 Windows 11 断网沙盒验收，Windows 10 已停止追加测试。验收后更新进度、路线图和 README 中受影响的内容与实测截图，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布前先取得我的授权。每次回复开头说明当前待办，用中文直接汇报实测结果和剩余事项。
 ```

@@ -6,6 +6,7 @@ import platform
 import shutil
 import subprocess
 import sys
+import time
 from importlib.metadata import distribution, version
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -16,6 +17,31 @@ from prepare_inno_setup import COMPILER
 from prepare_libreoffice import ROOT, RUNTIME, sha256, verify_runtime
 from prepare_tesseract import RUNTIME as OCR_RUNTIME
 from prepare_tesseract import verify_ocr_runtime
+
+
+def copy_package_notices(package: str, folder: Path) -> None:
+    info = distribution(package)
+    declared = set(info.metadata.get_all("License-File") or ())
+    copied = set()
+    for entry in info.files or ():
+        if len(entry.parts) < 2 or not entry.parts[0].endswith(".dist-info"):
+            continue
+        if ".." in entry.parts:
+            raise ValueError(f"Invalid metadata path for {package}: {entry}")
+        # Older wheels put LICENCE.rst and authors directly under dist-info.
+        relative = Path(*entry.parts[1:])
+        if relative.parts[0] == "licenses":
+            relative = relative.relative_to("licenses")
+        elif relative.as_posix() not in declared and not entry.name.lower().startswith(
+            ("license", "licence")
+        ):
+            continue
+        target = folder / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(info.locate_file(entry), target)
+        copied.add(relative.as_posix())
+    if not copied or declared - copied:
+        raise RuntimeError(f"Incomplete license files for {package}: {sorted(declared - copied)}")
 
 
 def copy_notices(bundle: Path) -> None:
@@ -38,25 +64,35 @@ def copy_notices(bundle: Path) -> None:
         "et-xmlfile",
         "numpy",
     ):
-        info = distribution(package)
-        folder = notices / package
-        folder.mkdir()
-        for entry in info.files or ():
-            if ".dist-info" not in str(entry):
-                continue
-            if "licenses" in entry.parts:
-                relative = Path(*entry.parts[entry.parts.index("licenses") + 1 :])
-            elif entry.name.lower().startswith("license"):
-                relative = Path(entry.name)
-            else:
-                continue
-            target = folder / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(info.locate_file(entry), target)
+        copy_package_notices(package, notices / package)
     runtime = distribution("onnxruntime")
     (notices / "onnxruntime").mkdir()
     for name in ("LICENSE", "ThirdPartyNotices.txt", "Privacy.md"):
         shutil.copy2(runtime.locate_file(f"onnxruntime/{name}"), notices / "onnxruntime" / name)
+
+
+def move_artifact(source: Path, target: Path) -> None:
+    # A scanner can still have the completed file open after the compiler exits.
+    deadline = time.monotonic() + 15
+    while True:
+        try:
+            source.replace(target)
+            return
+        except PermissionError as exc:
+            if getattr(exc, "winerror", None) != 32 or time.monotonic() >= deadline:
+                raise
+            time.sleep(0.5)
+
+
+def prepare_bundle_files(bundle: Path) -> None:
+    # PyInstaller copies editable install origins, including local directory names.
+    for origin in (bundle / "_internal").glob("*.dist-info/direct_url.json"):
+        origin.unlink()
+    # LibreOffice may have cached modules during an earlier conversion on this PC.
+    shutil.copytree(RUNTIME, bundle / "LibreOffice", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(OCR_RUNTIME, bundle / "Tesseract")
+    shutil.copytree(BACKGROUND_MODEL, bundle / "BackgroundModel")
+    copy_notices(bundle)
 
 
 def build_installer(dist: Path, build: Path) -> Path:
@@ -74,7 +110,7 @@ def build_installer(dist: Path, build: Path) -> Path:
         check=True,
     )
     target = dist / "FreeBox-Setup-x64.exe"
-    (staging / target.name).replace(target)
+    move_artifact(staging / target.name, target)
     return target
 
 
@@ -119,10 +155,7 @@ def main() -> None:
         env={**os.environ, "PYINSTALLER_CONFIG_DIR": str(ROOT / ".work" / "pyinstaller")},
         check=True,
     )
-    shutil.copytree(RUNTIME, bundle / "LibreOffice")
-    shutil.copytree(OCR_RUNTIME, bundle / "Tesseract")
-    shutil.copytree(BACKGROUND_MODEL, bundle / "BackgroundModel")
-    copy_notices(bundle)
+    prepare_bundle_files(bundle)
     portable = dist / "FreeBox-Portable-x64.zip"
     staging = portable.with_suffix(".partial")
     print(f"Creating {portable.name}", flush=True)
@@ -131,7 +164,7 @@ def main() -> None:
             for path in sorted(bundle.rglob("*")):
                 if path.is_file():
                     archive.write(path, path.relative_to(dist))
-        staging.replace(portable)
+        move_artifact(staging, portable)
     finally:
         staging.unlink(missing_ok=True)
     artifacts = [portable]
