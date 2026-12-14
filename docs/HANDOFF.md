@@ -13,10 +13,10 @@
 
 ## 当前交接点
 
-FreeBox 1.0.0 是首个正式版，用户已授权本次 GitHub 发布并接受 Windows 可能显示“未知发布者”。本版采用 GitHub 发布证明、SHA-256 清单和安装提示。新版本仍需另行取得发布授权。[下载和核验](../README.md#首次打开前) · [本轮记录](PROGRESS.md#freebox-100)
+FreeBox 1.0.0 已于 2026-12-14 正式发布。标签 `v1.0.0` 对应 `ffb656d`。GitHub 来源证明和 11 份附件均已核对，[下载复查](https://github.com/MaxEnergy666/FreeBox/actions/runs/49224134653)通过。用户接受 Windows 可能显示“未知发布者”。新版本仍需另行取得发布授权。[下载和核验](../README.md#首次打开前) · [本轮记录](PROGRESS.md#freebox-100)
 
 - 本机从 `.work/release-v1/dist/FreeBox/FreeBox.exe` 启动，安装版、便携版与完整校验清单在同级 `dist`。仅以 [v1.0.0](https://github.com/MaxEnergy666/FreeBox/releases/tag/v1.0.0) 发布页及对应的代码为本版依据。后续本机构建不要覆盖发布存档。
-- 最近的旧版是 `.work/preflight-1213/clean/dist/` 中的 0.2.3。历史日志、截图、导出和测试脚本保留。历史文档中提及的旧安装程序和临时环境不作为接续入口。
+- 最近的旧版是 `.work/preflight-1213/clean/dist/` 中的 0.2.3。已按授权清理更早的程序和重复环境。开发和测试统一使用 `.venv`。历史日志、截图、导出和测试脚本保留。历史文档中提及的旧安装程序和临时环境不作为接续入口。 [发布与清理明细](PROGRESS.md#公开发布与本机整理)
 - 本轮材料在 `.work/release-v1/`。检查 `tests4.log`、`stop-ygg214im/cancel.json`、`keys-150/` 和 `keys-200/`。断网结果在 `portable/`、`installed/` 和 `upgrade/`，其中 `events.jsonl` 与各自的结果文件可复验。重跑时复制相应的沙盒配置，使用新的输出目录，并保持软件包和样张只读、网络禁用。普通账户升级用两版安装程序的副本，分别命名为 `FreeBox-Setup-0.2.3-x64.exe` 和 `FreeBox-Setup-1.0.0-x64.exe`。
 - 开发期间使用项目约定的 Python 3.12 及依赖版本，详见 [README](../README.md#从源码开发)。版本变化时要更新本地安装信息，核对实际程序的“关于 FreeBox”。微软运行库使用官方 VS 2022 正式版桌面组件，重新分发前核对[随包条款](../MICROSOFT-RUNTIME.txt)与[第三方声明](../THIRD_PARTY_NOTICES.md)。
 

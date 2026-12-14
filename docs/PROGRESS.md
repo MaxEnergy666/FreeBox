@@ -33,6 +33,14 @@
 
 仅针对本机和 Windows 11 断网沙盒。没有追加 Windows 10 测试，没有运行中跨屏或更改系统缩放。文件处理时间和联网后的 Windows 信誉提示因环境而异。
 
+### 公开发布与本机整理
+
+2026-12-14 14:04（北京时间）正式发布 [FreeBox v1.0.0](https://github.com/MaxEnergy666/FreeBox/releases/tag/v1.0.0)，标签和发布证明对应 [ffb656d](https://github.com/MaxEnergy666/FreeBox/commit/ffb656d981c6b1ddefc1deb05f1c9e1070ce11c4)。发布保护已生效。此后主分支的交接记录不改变本次下载内容。
+
+- 公开页面的 11 个附件均可访问。GitHub [重新下载与核对](https://github.com/MaxEnergy666/FreeBox/actions/runs/49224134653)通过，完整核对 2 个软件包和 8 份源码。在本机从公开链接分段读取 10 份附件、完整读取校验清单，另用 GitHub 官方工具验证发布、安装包、便携包和校验清单的来源。记录见 `public.json`、`verify-remote.log`、`proof-*.json` 和 `workflow-result.log`。
+- 按用户要求，待公开下载与来源均核对通过后清理本地旧版和重复环境。清理 16 份旧程序目录、16 个旧压缩包、8 个旧安装包、18 份重复安装文件、12 处打包中间目录和 1 套重复开发环境。共 71 项，按文件大小合计 56,750,972,551 字节。原始样张、导出、日志、截图和历史测试脚本保留。清单在 `cleanup-plan.json`、`cleanup-done.txt` 与 `cleanup-results.json`。
+- 重新盘点两套完整程序及 `.venv`，复核两版安装包和便携包，重新比对 63 份构建输入和 10 份发布文件。35 项开发依赖与发布环境一致。用保留的环境再测二维码窗口、PDF 拆分与提取、打包和图片窗口，28 项通过。见 `inventory-final.log`、`env-verified.json`、`testsretained.xml` 和 `audit.json`。
+
 ## 2026-12-13 · 首发前检查
 
 检查对象是从 `bb19d33` 接续的 0.2.3 Windows x64 开发预览。保留 13 个工具。本轮只修正打包步骤，未改工具和界面，未创建正式版本或对外发布。测试资料位于 `.work/preflight-1213/`，以下本机路径均相对此目录。 [首发范围](PRD.md#30-首发范围) · [交接](HANDOFF.md#当前交接点)
