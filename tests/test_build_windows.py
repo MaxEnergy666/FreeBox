@@ -1,5 +1,6 @@
 from pathlib import Path
 from unittest.mock import Mock
+from zipfile import ZipFile
 
 import pytest
 
@@ -76,3 +77,30 @@ def test_move_artifact_retries_only_sharing_violations(builder, tmp_path, monkey
     source.replace.side_effect = [denied]
     with pytest.raises(PermissionError):
         builder.move_artifact(source, target)
+
+
+def test_only_approved_desktop_runtime_is_bundled(builder, tmp_path, monkeypatch):
+    import windows_runtime as runtime
+
+    package = tmp_path / "test.vsix"
+    with ZipFile(package, "w") as archive:
+        for name in runtime.FILES:
+            archive.writestr(runtime.DIRECTORY + name, name.encode())
+        archive.writestr("debug_nonredist/msvcp140.dll", b"debug")
+    download = Mock(return_value=package)
+    monkeypatch.setattr(runtime, "verified_download", download)
+    internal = tmp_path / "_internal"
+    numpy = internal / "numpy.libs"
+    numpy.mkdir(parents=True)
+    alias = numpy / ("msvcp140-" + "0" * 32 + ".dll")
+    names = ["ucrtbase.dll", "api-ms-win-core-file.dll", "api-ms-win-crt-math.dll"]
+    for path in [alias, internal / "vcruntime140.dll", *(internal / n for n in names)]:
+        path.write_bytes(b"from host")
+    runtime.prepare_windows_runtime(tmp_path)
+    download.assert_called_once_with(runtime.URL, runtime.SHA256)
+    assert not any((internal / n).exists() for n in names)
+    assert alias.read_bytes() == b"msvcp140.dll"
+    assert (internal / "vcruntime140.dll").read_bytes() == b"vcruntime140.dll"
+    (internal / "msvcp140d.dll").touch()
+    with pytest.raises(RuntimeError, match="msvcp140d"):
+        runtime.prepare_windows_runtime(tmp_path)

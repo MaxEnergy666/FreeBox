@@ -272,7 +272,7 @@ def compress_pdf(
     if not destination.is_dir():
         raise TaskError("找不到保存文件夹，请重新选择。")
 
-    with read_pdf(source) as (reader, info):
+    with read_pdf(source, cancellation) as (reader, info):
         if _has_signature(reader):
             raise TaskError("此 PDF 包含数字签名，压缩会影响签名，已保留原文件。")
         _check_cancelled(cancellation)

@@ -4,12 +4,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from threading import Event
 
-from pypdf import PdfWriter
-
 from freebox.core.errors import TaskCancelled, TaskError
 from freebox.core.output import write_output
 from freebox.core.tool_registry import ToolInfo
-from freebox.tools.pdf.source import read_pdf
+from freebox.tools.pdf.source import PageWriter, read_pdf
 
 MERGE_TOOL = ToolInfo(
     id="pdf-merge",
@@ -41,21 +39,21 @@ def merge_pdfs(
     if not destination.is_dir():
         raise TaskError("找不到保存文件夹，请重新选择。")
 
-    writer = PdfWriter()
+    writer = PageWriter(cancellation)
     expected_pages = 0
     for completed, path in enumerate(sources):
         if cancellation.is_set():
             raise TaskCancelled
         if report_progress is not None:
             report_progress(path, completed, len(sources))
-        with read_pdf(path) as (reader, info):
+        with read_pdf(path, cancellation) as (reader, info):
             writer.append(reader)
             expected_pages += info.pages
     if len(writer.pages) != expected_pages:
         raise TaskError("合并后的页数有误，请检查所选文件后重试。")
 
     try:
-        output = write_output(destination, filename, cancellation, writer.write)
+        output = write_output(destination, filename, cancellation, writer.write_result)
     except OSError as error:
         if error.errno == errno.ENOSPC:
             raise TaskError("磁盘空间不足，请释放空间后重试。") from error

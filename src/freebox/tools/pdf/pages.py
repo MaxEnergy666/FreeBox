@@ -10,12 +10,10 @@ from pathlib import Path
 from threading import Event
 from typing import BinaryIO
 
-from pypdf import PdfWriter
-
 from freebox.core.errors import TaskCancelled, TaskError
 from freebox.core.output import write_directory, write_output
 from freebox.core.tool_registry import ToolInfo
-from freebox.tools.pdf.source import read_pdf
+from freebox.tools.pdf.source import PageWriter, read_pdf
 
 PAGES_TOOL = ToolInfo(
     id="pdf-pages",
@@ -98,7 +96,7 @@ def process_pdf_pages(
     if not destination.is_dir():
         raise TaskError("找不到保存文件夹，请重新选择。")
 
-    with read_pdf(source) as (reader, info):
+    with read_pdf(source, cancellation) as (reader, info):
         groups = selection.groups(info.pages)
         total_files = len(groups)
         if report_progress is not None:
@@ -107,13 +105,13 @@ def process_pdf_pages(
         def write_pages(pages: Sequence[int], stream: BinaryIO) -> None:
             if cancellation.is_set():
                 raise TaskCancelled
-            writer = PdfWriter()
+            writer = PageWriter(cancellation)
             writer.append(reader, pages=list(pages))
             if len(writer.pages) != len(pages):
                 raise TaskError("生成的 PDF 页数有误，请检查所选文件后重试。")
             if cancellation.is_set():
                 raise TaskCancelled
-            writer.write(stream)
+            writer.write_result(stream)
 
         names: list[str] = []
 

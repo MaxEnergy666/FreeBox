@@ -17,6 +17,7 @@ from prepare_inno_setup import COMPILER
 from prepare_libreoffice import ROOT, RUNTIME, sha256, verify_runtime
 from prepare_tesseract import RUNTIME as OCR_RUNTIME
 from prepare_tesseract import verify_ocr_runtime
+from windows_runtime import prepare_windows_runtime
 
 
 def copy_package_notices(package: str, folder: Path) -> None:
@@ -45,7 +46,7 @@ def copy_package_notices(package: str, folder: Path) -> None:
 
 
 def copy_notices(bundle: Path) -> None:
-    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md", "MICROSOFT-RUNTIME.txt"):
         shutil.copy2(ROOT / name, bundle / name)
     license_sources = ROOT / "packaging" / "licenses"
     notices = bundle / "licenses"
@@ -119,7 +120,7 @@ def main() -> None:
     parser.add_argument("--installer", action="store_true", help="also build a per-user installer")
     options = parser.parse_args()
     if os.name != "nt" or platform.machine().lower() not in ("amd64", "x86_64"):
-        raise SystemExit("Build this preview on Windows x64 with 64-bit Python.")
+        raise SystemExit("Build FreeBox on Windows x64 with 64-bit Python.")
     if options.installer and not COMPILER.is_file():
         raise SystemExit("Run scripts/prepare_inno_setup.py to prepare the installer compiler.")
     verify_runtime(RUNTIME)
@@ -156,6 +157,7 @@ def main() -> None:
         check=True,
     )
     prepare_bundle_files(bundle)
+    prepare_windows_runtime(bundle)
     portable = dist / "FreeBox-Portable-x64.zip"
     staging = portable.with_suffix(".partial")
     print(f"Creating {portable.name}", flush=True)

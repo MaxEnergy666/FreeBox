@@ -2,9 +2,9 @@
 
 ## 方案与选型
 
-FreeBox 采用本地桌面单体。0.2.3 使用 Python 3.12、PySide6 Essentials（Qt Widgets）、LibreOffice Headless 和 PyInstaller。PDF 工具使用 pypdf，图片工具使用 Pillow。二维码生成使用 qrcode，Excel 转 CSV 使用 openpyxl，均不调用网络服务。
+FreeBox 采用本地桌面单体。1.0.0 使用 Python 3.12、PySide6 Essentials（Qt Widgets）、LibreOffice Headless 和 PyInstaller。PDF 工具使用 pypdf，图片工具使用 Pillow。二维码生成使用 qrcode，Excel 转 CSV 使用 openpyxl，均不调用网络服务。
 
-| 组件 | 0.2.3 的用途和约束 |
+| 组件 | 1.0.0 的用途和约束 |
 |---|---|
 | PySide6 Essentials 6.12.1 | 支持 Windows 10 1809+ 和 Windows 11 的 Qt Widgets，按工具需要使用 Core、Gui、Widgets。实际支持范围以干净系统测试为准。 |
 | LibreOffice 26.8.3.1 | 由上游官方 Windows x64 包提取，使用 Writer 导出 DOC 和 DOCX。体积随上游组件增加，排版与目标机器字体有关。 |
@@ -51,7 +51,11 @@ LibreOffice 读取专用配置，禁用宏执行、Writer 外部链接更新和�
 
 ## Windows 分发
 
-构建机下载并校验官方 MSI，再用 lessmsi 提取文件。预览包将 LibreOffice 程序及配套资料放在 FreeBox 可执行文件旁边。这个方案使用户能从同一目录启动和运行转换，也方便单独更新办公组件。构建脚本输出目录、便携 ZIP 和 SHA-256。更换组件版本时重新做转换、取消、中文路径和打包回归。日常运行不需要下载引擎。
+从 1.0.0 起，构建时按微软清单校验 VS 2022 正式版运行库，并用其中的桌面 x64 文件替换打包工具自动收集的不同副本。Windows 自带的 UCRT 和 API 集不进入包。安装程序展示微软运行库使用条款，便携包根目录携带同一份条款。版本、许可与对应源码见[第三方声明](../THIRD_PARTY_NOTICES.md)。
+
+在 Windows 本机打包和验收，先将实际验收的两种包、第三方源码及校验清单放入 GitHub 草稿，核对完整内容后再发布。发布证明把标签、提交和文件摘要联系起来。发布后的[自动核对](../.github/workflows/verify-release.yml)只读取和校验下载，不运行应用。该证明不提供 Windows 发布者签名。
+
+构建机下载并校验官方 MSI，再用 lessmsi 提取文件。将 LibreOffice 程序及配套资料放在 FreeBox 可执行文件旁边，方便独立更新。构建脚本生成程序目录、便携 ZIP、可选的安装程序及 SHA-256。更换组件版本时重新做转换、取消、中文路径和打包回归。日常运行不需要下载引擎。
 
 构建机用 `scripts/prepare_tesseract.py` 校验固定版本的 Tesseract、Leptonica 和两份模型的下载内容。将两套源码构建成单个 Windows x64 识别程序，不启用 LibCurl、训练工具和附加图片解码库。两份浮点模型共 27.2 MiB，随两种包放在 `FreeBox.exe` 同级的 `Tesseract` 目录。开发用组件放在 `.work/TesseractBest/`。旧整数模型在较老的模拟处理器上遇到非法指令，官方浮点模型用同一引擎和样张通过文件及二进制管道输入复验。更换版本或模型后应重跑中英混排、中文路径、取消及整包断网首用。 [当前实测](PROGRESS.md#2026-12-07--识别兼容修复与整包复验) · [第三方声明](../THIRD_PARTY_NOTICES.md) · [从源码构建](../README.md#从源码开发)
 

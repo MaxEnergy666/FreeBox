@@ -467,7 +467,7 @@ class MainWindow(QMainWindow):
         layout.setContentsMargins(28, 22, 28, 22)
         layout.setSpacing(12)
         layout.addWidget(label("FreeBox", "HomeTitle"))
-        layout.addWidget(label(self.tr("开发预览") + f"  {__version__}", "Muted"))
+        layout.addWidget(label(self.tr("版本") + f"  {__version__}", "Muted"))
         layout.addWidget(label(self.tr("免费、开源的本地个人效率工具箱。"), "SectionTitle"))
         layout.addWidget(label(self.tr("项目代码采用 MIT 许可证。"), "Muted"))
         project = label("", "ProjectLink")

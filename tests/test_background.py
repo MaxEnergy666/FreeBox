@@ -1,5 +1,6 @@
 from pathlib import Path
 from threading import Event
+from time import monotonic, sleep
 
 import pytest
 from PIL import Image, ImageDraw
@@ -102,11 +103,12 @@ def test_window_has_preview_then_saves_png(subject, tmp_path, background_model, 
     page = window.background_page
 
     def wait_for_task():
-        for _ in range(250):
-            if page.task is None:
-                return
-            QTest.qWait(40)
-        pytest.fail("The background task did not finish")
+        # Give the Python worker and the ONNX callback time outside Qt's event loop.
+        deadline = monotonic() + 10
+        while page.task is not None and monotonic() < deadline:
+            app.processEvents()
+            sleep(0.02)
+        assert page.task is None, page.summary.text()
 
     try:
         window.search.setText("图片去背景")

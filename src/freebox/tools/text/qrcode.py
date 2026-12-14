@@ -17,6 +17,7 @@ QRCODE_TOOL = ToolInfo(
     title="二维码生成",
     category="文本工具",
     description="把文字或网址生成本地二维码，保存为 PNG。",
+    aliases=("QR Code", "QRCode"),
     formats=(".png",),
     icon="image",
 )

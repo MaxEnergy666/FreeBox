@@ -27,6 +27,7 @@ def test_image_options_in_narrow_window():
     window.resize(720, 440)
     window.show()
     try:
+        assert QTest.qWaitForWindowExposed(window)
         for tool in (CONVERT_IMAGE_TOOL, RESIZE_IMAGE_TOOL, COMPRESS_IMAGE_TOOL, ID_PHOTO_TOOL):
             window.open_tool(tool)
             page = window.tools[tool]

@@ -8,29 +8,40 @@
 
 点首页右上角的 **太阳与月亮开关**。滑块在左侧时是浅色模式，在右侧时是深色模式。FreeBox 会记住上次选择。 [查看深色模式实拍](docs/images/v0.2.3-compact-switch-dark.png)
 
-## 获取 Windows 预览版
+## 下载 FreeBox 1.0.0
 
-当前开发预览为 **0.2.3**，首个正式版尚未发布。从源码构建后，可在 `dist` 选择安装版或便携版。正式安装包将通过 GitHub Releases 提供。 [本机构建](#从源码开发) · [GitHub Releases](https://github.com/MaxEnergy666/FreeBox/releases)
+适用于 Windows x64。本版在 Windows 11 上验收。请从 [GitHub 正式发布页](https://github.com/MaxEnergy666/FreeBox/releases/tag/v1.0.0) 选择一种下载方式。安装或使用前请阅读并同意 [Microsoft 运行库条款](MICROSOFT-RUNTIME.txt)。
 
-- **FreeBox-Setup-x64.exe**。双击后按提示安装。支持选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
-- **FreeBox-Portable-x64.zip**。完整解压后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
+- **[安装版](https://github.com/MaxEnergy666/FreeBox/releases/download/v1.0.0/FreeBox-Setup-x64.exe)** 可选择安装路径和添加桌面快捷方式，可在 Windows 的已安装应用中卸载。
+- **[便携版](https://github.com/MaxEnergy666/FreeBox/releases/download/v1.0.0/FreeBox-Portable-x64.zip)** 完整解压到新文件夹后双击 **FreeBox.exe**。请保留解压目录中的其他文件。
 
-从当前源码生成的两个版本均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、PDF 压缩、图片压缩、图片格式转换、尺寸调整、证件照裁剪、图片转文字、图片去背景、二维码生成、Excel 转 CSV 和批量重命名，自带所需运行组件。文件在本机处理，无需登录。转换和导出保留原件，批量重命名经确认后修改原文件的名称。
+两种版本自带所需组件，均可使用 Word 转 PDF、PDF 合并、PDF 拆分与提取、PDF 压缩、图片压缩、图片格式转换、尺寸调整、证件照裁剪、图片转文字、图片去背景、二维码生成、Excel 转 CSV 和批量重命名。文件在本机处理，无需登录。转换和导出保留原件，批量重命名经确认后修改原文件的名称。
 
-在 Windows 11 断网沙盒中，安装版和便携版分别实测了 13 个工具，各复核 28 份常规导出和批量改名结果。另用普通账户检查了从 0.2.2 升级、全新安装和卸载。样张、各轮打包变化和未覆盖的情况见[首发前检查](docs/PROGRESS.md#2026-12-13--首发前检查)。
+### 首次打开前
 
-预览安装包尚未签名。在 Windows 11 模拟网络下载时，当前安装包显示“无法验证发布者”和“未知发布者”。 [实测记录](docs/PROGRESS.md#2026-12-13--首发前检查)
+本版未使用 Windows 发布者证书签名，Windows 可能提示“未知发布者”。请确认下载页为 **MaxEnergy666/FreeBox**，在下载目录打开 PowerShell，运行对应的一行，与 [SHA256SUMS.txt](https://github.com/MaxEnergy666/FreeBox/releases/download/v1.0.0/SHA256SUMS.txt) 里同名文件的值逐字核对。如有差异或来源不明，请勿运行。无需关闭系统保护。
 
-## 首发计划
+```powershell
+Get-FileHash .\FreeBox-Setup-x64.exe -Algorithm SHA256
+Get-FileHash .\FreeBox-Portable-x64.zip -Algorithm SHA256
+```
 
-首页原型中的 11 张首发工具卡片均已实现，图片格式转换和尺寸调整也随首发提供。当前正在进行 Windows 11 首发前验收。音频转文字等功能在首发后迭代。 [首发范围](docs/PRD.md#30-首发范围) · [路线图](docs/ROADMAP.md)
+还可以[验证 GitHub 提供的发布证明](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/verify-release-integrity)。在已安装 GitHub CLI 的电脑上运行第一行，再按下载的文件选择第二或第三行。这能核实文件是否来自该次发布，Windows 仍可能提示未知发布者。
+
+```powershell
+gh release verify v1.0.0 --repo MaxEnergy666/FreeBox
+gh release verify-asset v1.0.0 .\FreeBox-Setup-x64.exe --repo MaxEnergy666/FreeBox
+gh release verify-asset v1.0.0 .\FreeBox-Portable-x64.zip --repo MaxEnergy666/FreeBox
+```
+
+[实测记录](docs/PROGRESS.md) · [后续计划](docs/ROADMAP.md) · [第三方组件与对应源码](THIRD_PARTY_NOTICES.md)
 
 ## 设置与键盘操作
 
 - 在左侧打开 **设置**，选择 **默认保存位置**。关闭后重新打开，软件会记住这个文件夹，并优先用它保存各工具的导出结果。导出时仍可以为本次任务另选位置。所选目录不可用时，恢复各工具原有的默认保存位置。
 - 打开 **全部工具** 可浏览 13 项工具。点左侧分类后，右侧只显示该分类的工具，点击整行即可打开。工具目录在宽窗口并排显示，窄窗口自动改为单列。
 - 在工具页点左上角的 **返回工具列表**，或按 **Alt+←**，回到打开工具前的位置。分类、搜索词和滚动位置都会保留。
-- 在 **关于 FreeBox** 中可查看版本和项目地址，点击地址可在浏览器中访问 GitHub。 [关于窗口](docs/images/v0.2.3-silver-about.png)
+- 在 **关于 FreeBox** 中可查看版本和项目地址，点击地址可在浏览器中访问 GitHub。 [关于窗口](docs/images/v1.0.0-about.png)
 - 按 **Ctrl+F** 搜索全部工具，按 **Enter** 打开第一项匹配结果。按 **Tab** 移到下一个输入框或按钮，按 **空格** 操作有焦点的按钮。
 
 ![新版设置页可查看、选择和清除默认保存位置](docs/images/v0.2.3-silver-settings.png)
@@ -83,7 +94,7 @@
 
 ## 二维码生成
 
-1. 打开 **二维码生成**，输入文字或网址，右侧立即显示二维码预览。
+1. 搜索 **二维码**、**QR**、**QR Code** 或 **qrcode** 打开 **二维码生成**，输入文字或网址，右侧立即显示二维码预览。
 2. 未设置默认保存位置时会保存到桌面，也可点击 **选择位置** 为本次保存另选目录，并填写 PNG 文件名。
 3. 点击 **生成二维码**。完成后可打开图片或所在文件夹。内容为空、超出容量或无法编码时会直接提示，不会生成文件。
 
@@ -172,7 +183,7 @@ py -3.12 -m venv .venv
 
 - `src/freebox` 保存应用界面和文件处理逻辑。
 - `tests` 生成测试样张并验证实际转换。
-- `scripts` 准备转换组件与安装包编译工具，生成预览包和校验文件。
+- `scripts` 准备转换组件与安装包编译工具，生成安装包、便携包和校验文件。分发前请核对 [Visual Studio 许可及再分发要求](THIRD_PARTY_NOTICES.md)。
 - `docs` 保存需求、实现决定、路线图和实测记录。
 
 FreeBox 不上传文件，也不收集使用数据。开发接续前请读 [开发约定](AGENTS.md)、[路线图](docs/ROADMAP.md) 和 [交接文档](docs/HANDOFF.md)。项目代码采用 MIT。 [项目许可证](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)

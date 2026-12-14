@@ -1,6 +1,6 @@
 # FreeBox 交接
 
-更新于 2026-12-13。工作区为 `D:\Desktop\FreeBox`，主分支为 `main`，GitHub 仓库为 `MaxEnergy666/FreeBox`。以当前文件和 Git 状态为准。 [仓库](https://github.com/MaxEnergy666/FreeBox)
+更新于 2026-12-14。工作区为 `D:\Desktop\FreeBox`，主分支为 `main`，GitHub 仓库为 `MaxEnergy666/FreeBox`。以当前文件和 Git 状态为准。 [仓库](https://github.com/MaxEnergy666/FreeBox)
 
 ## 先读这些文件
 
@@ -13,15 +13,16 @@
 
 ## 当前交接点
 
-从 `bb19d33` 接续，当前仍为 0.2.3 开发预览。完成首发前检查，**未获正式发布授权**。本机 190 项通过。两种包在 Windows 11 断网沙盒完成 13 个工具的真实操作，每种复核 28 份常规导出和改名结果。普通账户升级、新装和卸载通过。 [本轮记录及限制](PROGRESS.md#2026-12-13--首发前检查)
+FreeBox 1.0.0 是首个正式版，用户已授权本次 GitHub 发布并接受 Windows 可能显示“未知发布者”。本版采用 GitHub 发布证明、SHA-256 清单和安装提示。新版本仍需另行取得发布授权。[下载和核验](../README.md#首次打开前) · [本轮记录](PROGRESS.md#freebox-100)
 
-双击 `D:\Desktop\FreeBox\.work\preflight-1213\clean\dist\FreeBox\FreeBox.exe` 查看候选版。同级 `dist` 内有安装包、便携包和校验文件。源码可用 `.\.work\first-release\compat-venv\Scripts\python.exe -m freebox` 启动。上一轮包仍在 `.work/fields/final/dist/`。 [工具页实拍](images/v0.2.3-fields-resize.png)
-
-本轮材料在 `.work/preflight-1213/`。先看 `preflight-190.log`、`setup-results.json` 和 `clean-upgrade/upgrade-events.jsonl`。全量工具验证使用 `checked/dist/`，截图、原件和导出在 `full-portable/`、`extra-portable/`、`complete-installed/`。便携版取消复验在 `interrupt-portable/`。清理缓存后的包见 `clean/dist/`，逐文件核对与三个工具的复验见 `verifyclean-portable/verified.json`、`verifyclean-installed/verified.json`。复跑前复制对应的 `.wsb`，将可写证据路径改为新的空目录，保持包、样张只读与网络禁用。
+- 本机从 `.work/release-v1/dist/FreeBox/FreeBox.exe` 启动，安装版、便携版与完整校验清单在同级 `dist`。仅以 [v1.0.0](https://github.com/MaxEnergy666/FreeBox/releases/tag/v1.0.0) 发布页及对应的代码为本版依据。后续本机构建不要覆盖发布存档。
+- 最近的旧版是 `.work/preflight-1213/clean/dist/` 中的 0.2.3。历史日志、截图、导出和测试脚本保留。历史文档中提及的旧安装程序和临时环境不作为接续入口。
+- 本轮材料在 `.work/release-v1/`。检查 `tests4.log`、`stop-ygg214im/cancel.json`、`keys-150/` 和 `keys-200/`。断网结果在 `portable/`、`installed/` 和 `upgrade/`，其中 `events.jsonl` 与各自的结果文件可复验。重跑时复制相应的沙盒配置，使用新的输出目录，并保持软件包和样张只读、网络禁用。普通账户升级用两版安装程序的副本，分别命名为 `FreeBox-Setup-0.2.3-x64.exe` 和 `FreeBox-Setup-1.0.0-x64.exe`。
+- 开发期间使用项目约定的 Python 3.12 及依赖版本，详见 [README](../README.md#从源码开发)。版本变化时要更新本地安装信息，核对实际程序的“关于 FreeBox”。微软运行库使用官方 VS 2022 正式版桌面组件，重新分发前核对[随包条款](../MICROSOFT-RUNTIME.txt)与[第三方声明](../THIRD_PARTY_NOTICES.md)。
 
 ## 已有功能与验收
 
-当前版本为开发预览 `0.2.3`，已进入首发前集中验收。首页原型中的 11 张首发工具卡片均已实现，PDF 拆分与提取共用一个入口。图片格式转换和尺寸调整继续随首发提供。最新候选包加入默认保存位置、键盘搜索和缩放下的滚动。音频转文字安排在首发后。 [首发范围](PRD.md#30-首发范围) · [首发前实测](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)
+1.0.0 保留 13 项工具。此前各预览版的功能演进和验收范围如下。历史路径仅用于查阅记录，当前运行入口以上方交接点为准。
 
 | 版本 | 已实现和实测 |
 |---|---|
@@ -58,14 +59,15 @@ git log -5 --oneline
 .\.venv\Scripts\python.exe scripts/build_windows.py --installer
 ```
 
-改版本号后，先按 README 重新安装本项目，再构建。构建后的本机交付位于 `dist`，包括 `FreeBox-Setup-x64.exe`、`FreeBox-Portable-x64.zip` 和 `SHA256SUMS.txt`。0.2.3 原包的实际校验值如下。
+### 历史验收索引
+
+0.2.3 原包的实际校验值如下。
 
 | 文件 | SHA-256 |
 |---|---|
 | 安装包 | `3a5abe5ad072e58a869c76919624b3b046d65bda7cc1afe9a6b8f2bc0902ab31` |
 | 便携包 | `8cb249b33541806b9714671db31f7533606b2296399011ee14ab713fc2520050` |
 
-包含二维码生成和 Excel 转 CSV 的 0.2.3 预览包继续保留在 `dist`。更早的 0.2.3 原包已按用户批准的清理删除，历史校验值仍保留在上方表格。
 
 | 文件 | SHA-256 |
 |---|---|
@@ -112,36 +114,26 @@ PDF 压缩轮的便携包 SHA-256 为 `f39773b82c450d8b588b17d68282376086bb66a09
 
 图片去背景验收汇总在 `.work/background/final-verification.json`。最终便携包 SHA-256 为 `7e4e554e37c0ccf0dddf194e57045e8b42c9e388788ec779dc4e4ea28152fee8`，安装包为 `7e11069de0c8c898313baf0f3175bb6c8ca0f28f92e11c35f722f3ac3846bcd8`。窗口截图、日志和 PNG 分别存放在 `attempt-birefnet-portable/`、`attempt-birefnet-installed-active/`。较早的对照和重试记录一并保留。
 
-12 月 9 日的 0.2.3 界面预览位于 `.work/ui-refresh/candidate-final/dist/`。可运行其中的 `FreeBox/FreeBox.exe`，也可以使用同目录的安装包或完整解压便携包。上一批完整候选包位于 `.work/first-release/ocr-unicode-candidate/dist/`，两处均有校验文件。原始断网验收记录在 `.work/first-release/`。 [新界面实测](PROGRESS.md#2026-12-09--桌面界面改版) · [上一批整包验收](PROGRESS.md#2026-12-07--识别兼容修复与整包复验)
 
 2026-12-09 按用户批准的范围，清理了旧 Windows 10 模拟环境、根目录 `dist` 的旧安装包和便携包，以及若干早期构建产物。保留当时的验收日志、截图、输出、校验文件和源码副本。32 份旧沙盒配置依赖已清理的包，若需重跑，应先按历史源码重新构建对应测试包。 [清理记录](PROGRESS.md#2026-12-09--清理本机空间并保留复验入口)
 
 12 月 9 日的沙盒配置在 `.work/ui-refresh/offline-ui-confirm.wsb`。上一批完整功能和普通账户升级的对照配置分别为 `.work/first-release/win11-full-ocr-unicode-final.wsb` 与 `.work/first-release/win11-standard-ocr-unicode-final.wsb`。续测前复制配置，把写入位置改到新的验收目录。
 
-本机本轮独立构建和测试环境为 `.work/first-release/compat-venv/`。从原开发环境接续构建时，按 README 重新安装本项目的当前依赖。 [构建说明](../README.md#从源码开发)
 
 上一批候选包的校验记录是 `.work/first-release/ocr-unicode-verification.json`。该批包的缩放、设置和键盘导出证据在 `win11-full-ocr-unicode-final/`，普通账户安装、升级和卸载记录在 `win11-standard-ocr-unicode-final/`。早期运行目录保留原始失败现场，整包复验状态见进度记录。
 
 ## 文档一致性检查
 
-2026-12-09 按新版界面更新 README 的七张配图，保留此前断网实测截图和原始记录。 [本轮实测](PROGRESS.md#2026-12-09--桌面界面改版)
-
-2026-12-08 复核仓库跟踪的 Markdown 文档。README 的七张界面配图均来自最新包断网实测，包含 Windows 10 图片转文字，以及 Windows 11 首页、设置、图片去背景、图片压缩、PDF 合并和 Word 转 PDF。旧包、旧截图和本机验收材料保留。接续时核对工作区与远端 `main`。
+更新说明、下载链接、软件版本、两种包的 SHA-256 和第三方源码列表须与发布页一致。GitHub 会锁定正式发布的附件和标签，修复需使用新版本。历史验收结论以各自记录为准。
 
 ## 下一轮
 
-后续验收使用本机和 Windows 11 断网沙盒。按用户决定停止 Windows 10 复验，历史实测仍按原版本记录。
-
-1. 先阅读[本轮验收](PROGRESS.md#2026-12-13--首发前检查)。用户希望先看文字反馈，再决定是否发布。没有单独授权时，保持开发预览，不创建版本标签或发布下载文件。
-2. 核实微软运行库分发许可，提供对应源码下载。准备 GitHub 自动构建、发布说明、已知问题和正式包校验值。实际可下载后复查浏览器和 Windows 提示。 [产品需求](PRD.md#82-github-releases)
-3. 真实系统切换缩放与跨屏移动待有相应设备时验证。搜索“二维码”可用，英文 QR 别名未覆盖。大 PDF 的取消等待时间见本轮记录。正式版本号或包内程序变化后，使用新文件重新验收。
+1. 继续使用本机和 Windows 11 断网沙盒验收，不再增加 Windows 10 测试。未验收项包括实际跨屏移动和运行中更改系统缩放。
+2. 收集首版使用反馈，按 PRD 排定后续功能。若要让 Windows 显示受信任的发布者，需要由发布者完成身份核验并取得合适的签名服务或证书。
+3. 后续正式发布先取得授权。构建在本机完成，GitHub 自动检查下载文件和来源证明。发布前把测试通过的安装版、便携版、对应源码和完整校验清单同时放进草稿，核对内容后再公开。
 
 ## 可复制到新对话
 
 ```text
-请在 D:\Desktop\FreeBox 接续 FreeBox。先阅读 12 月 13 日的首发前检查记录，并核对最新授权。没有明确的正式发布授权时，不创建正式版本、标签或下载发布。
-
-先读 AGENTS.md、docs/HANDOFF.md、docs/PRD.md、docs/ROADMAP.md、docs/PROGRESS.md 和 docs/ARCHITECTURE.md，核对当前工作区、Git 状态、工具和验收记录。保留现有文件、未提交改动和 .work 下的本机验收材料。当前是 0.2.3 开发预览，保留 13 项已有工具。音频转文字放在首发后。软件保持免费、开源、离线，原件和已有输出默认保留。
-
-先打开 .work\preflight-1213\clean\dist\FreeBox\FreeBox.exe 看当前界面，按交接文档定位相关页面。仅调整样式时，在本机打开实际窗口查看效果，并随机抽测一项功能。保留 Windows 11 断网沙盒验收，Windows 10 已停止追加测试。验收后更新进度、路线图和 README 中受影响的内容与实测截图，写清提交说明，推送到 MaxEnergy666/FreeBox 并核对远端提交。正式发布前先取得我的授权。每次回复开头说明当前待办，用中文直接汇报实测结果和剩余事项。
+请在 D:\Desktop\FreeBox 继续 FreeBox。先读 AGENTS.md、docs/HANDOFF.md、docs/PRD.md、docs/ROADMAP.md、docs/PROGRESS.md 和 docs/ARCHITECTURE.md，核对 Git 与工作区。以 1.0.0 的发布记录和当前主分支为准，保留 13 个工具、未提交改动、发布包、最近的旧版和验收资料。使用本机和 Windows 11 断网沙盒，不追加 Windows 10 测试。改动后实测并更新相关记录，推送到 MaxEnergy666/FreeBox 后核对远端提交。下一次正式发布前另行取得授权。使用中文直接说明当前待办、实测结果和剩余事项。
 ```

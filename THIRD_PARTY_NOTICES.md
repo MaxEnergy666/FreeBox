@@ -2,7 +2,7 @@
 
 FreeBox 源码使用 MIT。下表记录 Windows 包内的第三方组件。打包时将声明和许可证放入 `licenses`，并保留 LibreOffice 目录原有的 `license.txt`、`LICENSE.html`、`NOTICE` 和扩展组件的声明。
 
-清单对应 0.2.3 开发预览包。此次更新了 NumPy 和 Tesseract 语言模型的对应许可文件。正式分发前仍需核对微软运行库再分发条件和对应源码下载。 [首发分发要求](docs/PRD.md#73-外部依赖管理)
+清单对应 FreeBox 1.0.0 Windows x64 安装版与便携版。第三方组件各自保留原有许可。使用或再次分发前，请阅读并同意随包的 [Microsoft 运行库条款](MICROSOFT-RUNTIME.txt)。
 
 | 组件 | 使用的许可及对应源码 |
 |---|---|
@@ -23,15 +23,20 @@ FreeBox 源码使用 MIT。下表记录 Windows 包内的第三方组件。打�
 | BiRefNet Lite 图片去背景模型 | MIT。版权归 ZhengPeng（2024）及 Studio Ludens V.O.F.（2026）。采用 Studio Ludens 的 512 × 512 ONNX 轻量版，随包保留权重和导出物的 MIT 许可证。 [上游源码](https://github.com/ZhengPeng7/BiRefNet) · [作者对权重许可的确认](https://github.com/ZhengPeng7/BiRefNet/issues/316) · [固定版本及许可](https://huggingface.co/studioludens/birefnet-lite-512/tree/962e67969ec6acec9c19fab76acee4f5e22e990c) |
 | ONNX Runtime 1.32.0（Windows x64 CPU） | MIT。采用官方 Python 二进制包，随包提供其 `LICENSE`、`ThirdPartyNotices.txt` 和 `Privacy.md`。FreeBox 仅启用本机 CPU 并关闭运行库遥测。 [预编译包及上游项目](https://pypi.org/project/onnxruntime/1.32.0/) |
 | NumPy 2.3.5（Windows x64） | BSD-3-Clause 等。随包提供 NumPy 许可证和完整的随附组件声明，包括 OpenBLAS、LAPACK 及相关运行库条款。保留对缺少 x86-64-v2 指令的处理器配置的支持。 [对应源码](https://github.com/numpy/numpy/tree/v2.3.5) · [预编译包](https://pypi.org/project/numpy/2.3.5/) |
-| Microsoft Visual C++ 和 Universal CRT 运行库 | 随 CPython、Qt 和 LibreOffice 提供的 x64 文件。分发者须用当前产物清单核对 Visual Studio 许可及允许分发的文件。 [微软分发说明](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170) · [Visual Studio 2022 分发清单](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) |
+| Microsoft Visual C++ 14.44.35211 x64 | 按 [Visual Studio Community 2022 条款](https://visualstudio.microsoft.com/license-terms/vs2022-ga-community/) 与 [微软分发清单](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) 随应用分发。仅使用微软正式版 VC/Redist 下 Microsoft.VC143.CRT 的桌面文件。NumPy 使用原导入名，文件内容不变。Universal CRT 由 Windows 提供。另行构建与分发须具备微软许可并符合其分发条件。 |
 | PyInstaller 6.22.3 | GPL 及应用打包例外。[上游条款](https://pyinstaller.org/en/stable/license.html) |
 
 lessmsi 为构建工具，使用 MIT。[源码和许可证](https://github.com/activescott/lessmsi/tree/v2.12.9)
 
-安装包使用 Inno Setup 7.1.1 生成。本轮用上游编译器的非商业模式构建开源预览包。[Inno Setup 发行版](https://github.com/jrsoftware/issrc/releases/tag/is-7_1_1) · [源码许可证](https://github.com/jrsoftware/issrc/blob/is-7_1_1/license.txt)
+安装包使用 Inno Setup 7.1.1 生成。FreeBox 是免费开源项目，使用编译器的非商业模式。[Inno Setup 发行版](https://github.com/jrsoftware/issrc/releases/tag/is-7_1_1) · [源码许可证](https://github.com/jrsoftware/issrc/blob/is-7_1_1/license.txt)
 
 ## 获取源码和替换 Qt
 
-正式发行时随包提供由项目维护的对应源码下载入口。当前对应 Qt 的 `qtbase`、`qtsvg`、`qtimageformats`，PySide 的 `pyside-setup`，以及 LibreOffice 的主体、词典、帮助和翻译源码归档。上游链接也供核对版本。 [Qt 开源分发要求](https://www.qt.io/development/open-source-lgpl-obligations) · [MPL 2.0 第 3 节](https://www.mozilla.org/en-US/MPL/2.0/#distribution-of-executable-form)
+在 [FreeBox 1.0.0 下载页](https://github.com/MaxEnergy666/FreeBox/releases/tag/v1.0.0) 展开 Assets，即可免费取得以下未修改组件对应的源码。校验值见同页的 SHA256SUMS.txt。FreeBox 自身源码见该页的 Source code。
+
+- Qt 6.12.1 及绑定：[qtbase](https://github.com/MaxEnergy666/FreeBox/releases/download/v1.0.0/qtbase-everywhere-src-6.12.1.tar.xz)、[qtsvg](https://github.com/MaxEnergy666/FreeBox/releases/download/v1.0.0/qtsvg-everywhere-src-6.12.1.tar.xz)、[qtimageformats](https://github.com/MaxEnergy666/FreeBox/releases/download/v1.0.0/qtimageformats-everywhere-src-6.12.1.tar.xz)、[PySide 和 Shiboken](https://github.com/MaxEnergy666/FreeBox/releases/download/v1.0.0/pyside-setup-everywhere-src-6.12.1.tar.xz)。
+- LibreOffice 26.8.3.1：[主体](https://github.com/MaxEnergy666/FreeBox/releases/download/v1.0.0/libreoffice-26.8.3.1.tar.xz)、[词典](https://github.com/MaxEnergy666/FreeBox/releases/download/v1.0.0/libreoffice-dictionaries-26.8.3.1.tar.xz)、[帮助](https://github.com/MaxEnergy666/FreeBox/releases/download/v1.0.0/libreoffice-help-26.8.3.1.tar.xz)、[翻译](https://github.com/MaxEnergy666/FreeBox/releases/download/v1.0.0/libreoffice-translations-26.8.3.1.tar.xz)。
+
+分发说明见 [Qt 开源分发要求](https://www.qt.io/development/open-source-lgpl-obligations) 和 [MPL 2.0 第 3 节](https://www.mozilla.org/en-US/MPL/2.0/#distribution-of-executable-form)。
 
 便携版解压后，可在应用关闭时替换 `_internal/PySide6` 和 `_internal/shiboken6` 下的兼容库与插件。安装版可备份应用目录后使用同样的方式替换。保留对应的文件名、目录层次、x64 架构和二进制接口。用户可为调试对 LGPL 组件的修改而检查这部分程序。

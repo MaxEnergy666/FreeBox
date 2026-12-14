@@ -33,9 +33,10 @@ def test_qrcode_window_generates_into_chinese_space_path(tmp_path, monkeypatch) 
     try:
         app.processEvents()
         assert window.cards[QRCODE_TOOL].isVisible()
-        window.search.setText("二维码")
-        assert window.cards[QRCODE_TOOL].isVisible()
-        assert window.empty.isHidden()
+        for term in ("二维码", "QR", "qr code", "QrCode", " QR  Code "):
+            window.search.setText(term)
+            assert window.cards[QRCODE_TOOL].isVisible()
+            assert window.empty.isHidden()
         window.search.clear()
 
         QTest.mouseClick(window.cards[QRCODE_TOOL], Qt.MouseButton.LeftButton)

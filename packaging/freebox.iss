@@ -6,6 +6,8 @@
 AppId={{213F2996-DA25-4A99-8C04-8ADF075E0D74}
 AppName=FreeBox
 AppVersion={#FreeBoxVersion}
+VersionInfoVersion={#FreeBoxVersion}
+LicenseFile=..\MICROSOFT-RUNTIME.txt
 AppPublisher=FreeBox contributors
 AppPublisherURL=https://github.com/MaxEnergy666/FreeBox
 AppSupportURL=https://github.com/MaxEnergy666/FreeBox/issues

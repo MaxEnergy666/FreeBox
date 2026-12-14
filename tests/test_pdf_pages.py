@@ -74,6 +74,38 @@ def test_rejects_bad_ranges_before_creating_output(source, ranges, message):
     assert set(source.parent.iterdir()) == {source}
 
 
+@pytest.mark.parametrize("stage", ["read", "copy", "write"])
+def test_cancel_inside_a_single_extraction(source, monkeypatch, stage):
+    from freebox.tools.pdf.source import _PdfStream
+
+    cancelled = Event()
+    calls = 0
+    target, name = {
+        "read": (_PdfStream, "read"),
+        "copy": (PdfWriter, "add_page"),
+        "write": (_PdfStream, "write"),
+    }[stage]
+    original = getattr(target, name)
+
+    def interrupt(*args, **kwargs):
+        nonlocal calls
+        result = original(*args, **kwargs)
+        calls += 1
+        if calls == 2:
+            cancelled.set()
+        return result
+
+    monkeypatch.setattr(target, name, interrupt)
+    original_bytes = source.read_bytes()
+    with pytest.raises(TaskCancelled):
+        process_pdf_pages(
+            source, source.parent, PageSelection(PageMode.EXTRACT, ranges="1-5"), cancelled
+        )
+    assert calls == 2
+    assert source.read_bytes() == original_bytes
+    assert set(source.parent.iterdir()) == {source}
+
+
 def test_cancel_after_writing_a_split_part(source):
     cancelled = Event()
     reports = []
